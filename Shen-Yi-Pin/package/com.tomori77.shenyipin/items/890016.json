@@ -63,24 +63,29 @@
             "consumeRounding": "floor",
             "support": "battleOnly"
           }
-        ]
+        ],
+        "id": "syp-890016-e1"
       },
       {
         "kind": "periodicPulse",
         "label": "轮转时：获取自身炎热层数 30% 的引雷（不消耗炎热）",
         "periodicPulse": {
           "intervalSec": 16,
-          "label": "轮转时：获取自身炎热层数 30% 的引雷（不消耗炎热）",
-          "buffGains": [
-            {
-              "buffId": "lightningCharge",
-              "countPerSourceBuffStack": {
-                "buffId": "heat",
-                "valuePerStack": 0.3
-              }
-            }
-          ]
-        }
+          "label": "轮转时：获取自身炎热层数 30% 的引雷（不消耗炎热）"
+        },
+        "id": "syp-890016-e2",
+        "executors": [
+          {
+            "trigger": "onPeriodicPulse",
+            "type": "applyBuff",
+            "buffId": "lightningCharge",
+            "countPerSourceBuffStack": {
+              "buffId": "heat",
+              "valuePerStack": 0.3
+            },
+            "executionStage": "rootSettlement"
+          }
+        ]
       }
     ]
   }

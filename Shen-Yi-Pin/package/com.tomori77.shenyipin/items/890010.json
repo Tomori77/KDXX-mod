@@ -38,12 +38,6 @@
         "periodicPulse": {
           "intervalSec": 6,
           "label": "炎热≤80：增加 30 层炎热",
-          "buffGains": [
-            {
-              "buffId": "heat",
-              "count": 30
-            }
-          ],
           "activationRequirements": {
             "buffStackThresholds": [
               {
@@ -53,7 +47,16 @@
               }
             ]
           }
-        }
+        },
+        "id": "syp-890010-e1",
+        "executors": [
+          {
+            "trigger": "onPeriodicPulse",
+            "type": "applyBuff",
+            "buffId": "heat",
+            "count": 30
+          }
+        ]
       },
       {
         "kind": "periodicPulse",
@@ -61,18 +64,6 @@
         "periodicPulse": {
           "intervalSec": 6,
           "label": "炎热≥81：增加 40 层炎热，对敌方施加 10 层灼烧",
-          "buffGains": [
-            {
-              "buffId": "heat",
-              "count": 40
-            },
-            {
-              "buffId": "burning",
-              "count": 10,
-              "target": "enemy",
-              "polarity": "detrimental"
-            }
-          ],
           "activationRequirements": {
             "buffStackThresholds": [
               {
@@ -82,7 +73,24 @@
               }
             ]
           }
-        }
+        },
+        "id": "syp-890010-e2",
+        "executors": [
+          {
+            "trigger": "onPeriodicPulse",
+            "type": "applyBuff",
+            "buffId": "heat",
+            "count": 40
+          },
+          {
+            "trigger": "onPeriodicPulse",
+            "type": "applyBuff",
+            "buffId": "burning",
+            "count": 10,
+            "targetActor": "enemy",
+            "polarity": "detrimental"
+          }
+        ]
       }
     ]
   }

@@ -38,12 +38,6 @@
         "periodicPulse": {
           "intervalSec": 6,
           "label": "露水≤80：增加 25 层露水",
-          "buffGains": [
-            {
-              "buffId": "dew",
-              "count": 25
-            }
-          ],
           "activationRequirements": {
             "buffStackThresholds": [
               {
@@ -53,7 +47,16 @@
               }
             ]
           }
-        }
+        },
+        "id": "syp-890001-e1",
+        "executors": [
+          {
+            "trigger": "onPeriodicPulse",
+            "type": "applyBuff",
+            "buffId": "dew",
+            "count": 25
+          }
+        ]
       },
       {
         "kind": "periodicPulse",
@@ -61,22 +64,6 @@
         "periodicPulse": {
           "intervalSec": 6,
           "label": "露水≥81：增加 35 层露水、10 层寒冷，对敌施加 5 层冰霜",
-          "buffGains": [
-            {
-              "buffId": "dew",
-              "count": 35
-            },
-            {
-              "buffId": "cold",
-              "count": 10
-            },
-            {
-              "buffId": "frost",
-              "count": 5,
-              "target": "enemy",
-              "polarity": "detrimental"
-            }
-          ],
           "activationRequirements": {
             "buffStackThresholds": [
               {
@@ -86,7 +73,30 @@
               }
             ]
           }
-        }
+        },
+        "id": "syp-890001-e2",
+        "executors": [
+          {
+            "trigger": "onPeriodicPulse",
+            "type": "applyBuff",
+            "buffId": "dew",
+            "count": 35
+          },
+          {
+            "trigger": "onPeriodicPulse",
+            "type": "applyBuff",
+            "buffId": "cold",
+            "count": 10
+          },
+          {
+            "trigger": "onPeriodicPulse",
+            "type": "applyBuff",
+            "buffId": "frost",
+            "count": 5,
+            "targetActor": "enemy",
+            "polarity": "detrimental"
+          }
+        ]
       }
     ]
   }

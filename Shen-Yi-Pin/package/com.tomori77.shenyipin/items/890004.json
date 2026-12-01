@@ -38,20 +38,6 @@
         "periodicPulse": {
           "intervalSec": 8,
           "label": "轮转时：每有 1 件相邻水属性道具，获得 10 层露水、10 层寒冷、10 层护甲",
-          "buffGains": [
-            {
-              "buffId": "dew",
-              "count": 10
-            },
-            {
-              "buffId": "cold",
-              "count": 10
-            },
-            {
-              "buffId": "armor",
-              "count": 10
-            }
-          ],
           "scaling": {
             "mode": "count",
             "source": "adjacentItems",
@@ -59,7 +45,28 @@
               "water"
             ]
           }
-        }
+        },
+        "id": "syp-890004-e1",
+        "executors": [
+          {
+            "trigger": "onPeriodicPulse",
+            "type": "applyBuff",
+            "buffId": "dew",
+            "count": 10
+          },
+          {
+            "trigger": "onPeriodicPulse",
+            "type": "applyBuff",
+            "buffId": "cold",
+            "count": 10
+          },
+          {
+            "trigger": "onPeriodicPulse",
+            "type": "applyBuff",
+            "buffId": "armor",
+            "count": 10
+          }
+        ]
       }
     ]
   }

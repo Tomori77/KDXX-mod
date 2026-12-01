@@ -29,14 +29,11 @@
       "unlockLayer": 2,
       "rewardKind": "choice",
       "triggerMode": "active",
-      "role": "offense",
-      "activeCast": {
-        "cooldownSec": 5
-      }
+      "role": "offense"
     },
     "effectList": [
       {
-        "kind": "effectNote",
+        "kind": "eventEffect",
         "label": "长按释放，消耗 5 点法力，<battle>对敌方造成 20 点伤害，并按敌方每层冰霜额外造成 1 点伤害</battle>",
         "executors": [
           {
@@ -60,7 +57,11 @@
               }
             ]
           }
-        ]
+        ],
+        "active": {
+          "cooldownSec": 5
+        },
+        "id": "syp-890002-e1"
       }
     ]
   }

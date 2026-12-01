@@ -37,34 +37,66 @@
         "label": "轮转时：每层炎热获取 5 再生、1 气血、1 体力、1 蓝量（不消耗炎热）",
         "periodicPulse": {
           "intervalSec": 10,
-          "label": "轮转时：每层炎热获取 5 再生、1 气血、1 体力、1 蓝量（不消耗炎热）",
-          "buffGains": [
-            {
-              "buffId": "regeneration",
-              "countPerSourceBuffStack": {
-                "buffId": "heat",
-                "valuePerStack": 5
-              }
+          "label": "轮转时：每层炎热获取 5 再生、1 气血、1 体力、1 蓝量（不消耗炎热）"
+        },
+        "id": "syp-890015-e1",
+        "executors": [
+          {
+            "trigger": "onPeriodicPulse",
+            "type": "applyBuff",
+            "buffId": "regeneration",
+            "countPerSourceBuffStack": {
+              "buffId": "heat",
+              "valuePerStack": 5
+            },
+            "executionStage": "rootSettlement"
+          },
+          {
+            "trigger": "onPeriodicPulse",
+            "type": "modifyPlayerPrimaryStat",
+            "stat": "health",
+            "amountExpression": {
+              "terms": [
+                {
+                  "buffId": "heat",
+                  "multiplier": 1,
+                  "source": "buffStacks"
+                }
+              ],
+              "rounding": "floor"
             }
-          ],
-          "primaryStatGainsPerBuffStack": {
-            "buffId": "heat",
-            "gains": [
-              {
-                "stat": "health",
-                "valuePerStack": 1
-              },
-              {
-                "stat": "stamina",
-                "valuePerStack": 1
-              },
-              {
-                "stat": "mana",
-                "valuePerStack": 1
-              }
-            ]
+          },
+          {
+            "trigger": "onPeriodicPulse",
+            "type": "modifyPlayerPrimaryStat",
+            "stat": "stamina",
+            "amountExpression": {
+              "terms": [
+                {
+                  "buffId": "heat",
+                  "multiplier": 1,
+                  "source": "buffStacks"
+                }
+              ],
+              "rounding": "floor"
+            }
+          },
+          {
+            "trigger": "onPeriodicPulse",
+            "type": "modifyPlayerPrimaryStat",
+            "stat": "mana",
+            "amountExpression": {
+              "terms": [
+                {
+                  "buffId": "heat",
+                  "multiplier": 1,
+                  "source": "buffStacks"
+                }
+              ],
+              "rounding": "floor"
+            }
           }
-        }
+        ]
       }
     ]
   }

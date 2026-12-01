@@ -43,20 +43,6 @@
         "periodicPulse": {
           "intervalSec": 12,
           "label": "轮转时：每有 1 件相邻水属性道具，自身获得 30 层露水、10 层闪避、10 层敏捷",
-          "buffGains": [
-            {
-              "buffId": "dew",
-              "count": 30
-            },
-            {
-              "buffId": "dodge",
-              "count": 10
-            },
-            {
-              "buffId": "agile",
-              "count": 10
-            }
-          ],
           "scaling": {
             "mode": "count",
             "source": "adjacentItems",
@@ -90,8 +76,27 @@
             "targetActor": "enemy",
             "polarity": "detrimental",
             "support": "battleOnly"
+          },
+          {
+            "trigger": "onPeriodicPulse",
+            "type": "applyBuff",
+            "buffId": "dew",
+            "count": 30
+          },
+          {
+            "trigger": "onPeriodicPulse",
+            "type": "applyBuff",
+            "buffId": "dodge",
+            "count": 10
+          },
+          {
+            "trigger": "onPeriodicPulse",
+            "type": "applyBuff",
+            "buffId": "agile",
+            "count": 10
           }
-        ]
+        ],
+        "id": "syp-890009-e1"
       }
     ]
   }

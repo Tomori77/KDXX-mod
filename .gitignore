@@ -10,3 +10,7 @@
 .DS_Store
 Thumbs.db
 *.log
+
+# 迁移/排查用一次性脚本，不入库
+/_*.py
+/_*.ps1

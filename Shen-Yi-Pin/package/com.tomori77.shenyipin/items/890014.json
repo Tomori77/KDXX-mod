@@ -54,7 +54,8 @@
               "valuePerStack": 2
             }
           }
-        }
+        },
+        "id": "syp-890014-e1"
       },
       {
         "kind": "periodicPulse",
@@ -70,7 +71,8 @@
               "valuePerStack": 2
             }
           }
-        }
+        },
+        "id": "syp-890014-e2"
       }
     ]
   }

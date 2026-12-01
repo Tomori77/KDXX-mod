@@ -37,19 +37,23 @@
         "label": "轮转时：按自身每层炎热，对敌方施加 2 层灼烧（不消耗炎热）",
         "periodicPulse": {
           "intervalSec": 10,
-          "label": "轮转时：按自身每层炎热，对敌方施加 2 层灼烧（不消耗炎热）",
-          "buffGains": [
-            {
-              "buffId": "burning",
-              "target": "enemy",
-              "polarity": "detrimental",
-              "countPerSourceBuffStack": {
-                "buffId": "heat",
-                "valuePerStack": 2
-              }
-            }
-          ]
-        }
+          "label": "轮转时：按自身每层炎热，对敌方施加 2 层灼烧（不消耗炎热）"
+        },
+        "id": "syp-890012-e1",
+        "executors": [
+          {
+            "trigger": "onPeriodicPulse",
+            "type": "applyBuff",
+            "buffId": "burning",
+            "countPerSourceBuffStack": {
+              "buffId": "heat",
+              "valuePerStack": 2
+            },
+            "targetActor": "enemy",
+            "polarity": "detrimental",
+            "executionStage": "rootSettlement"
+          }
+        ]
       }
     ]
   }

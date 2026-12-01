@@ -34,14 +34,11 @@
       "unlockLayer": 5,
       "rewardKind": "choice",
       "triggerMode": "active",
-      "role": "control",
-      "activeCast": {
-        "cooldownSec": 16
-      }
+      "role": "control"
     },
     "effectList": [
       {
-        "kind": "effectNote",
+        "kind": "eventEffect",
         "label": "长按释放，<battle>冻结敌方全部道具 5 秒，消耗敌方 50% 露水，对敌方施加 30 层乱流</battle>，自身获得 100 层寒冷",
         "executors": [
           {
@@ -78,7 +75,11 @@
             "amount": 100,
             "targetActor": "self"
           }
-        ]
+        ],
+        "active": {
+          "cooldownSec": 16
+        },
+        "id": "syp-890005-e1"
       }
     ]
   }

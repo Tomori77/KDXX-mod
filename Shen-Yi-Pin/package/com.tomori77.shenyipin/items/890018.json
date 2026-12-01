@@ -61,7 +61,8 @@
             }
           },
           "singletonByTemplate": true
-        }
+        },
+        "id": "syp-890018-e1"
       },
       {
         "kind": "triggered",
@@ -162,7 +163,8 @@
               }
             }
           }
-        ]
+        ],
+        "id": "syp-890018-e2"
       }
     ]
   }

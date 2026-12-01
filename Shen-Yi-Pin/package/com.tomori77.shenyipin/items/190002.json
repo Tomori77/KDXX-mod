@@ -33,7 +33,8 @@
           "buffId": "heat",
           "value": 20,
           "label": "炎热层数上限 +20"
-        }
+        },
+        "id": "syp-190002-e1"
       },
       {
         "kind": "passive",
@@ -43,7 +44,8 @@
           "buffId": "dodge",
           "value": 5,
           "label": "闪避层数上限 +5"
-        }
+        },
+        "id": "syp-190002-e2"
       },
       {
         "kind": "triggered",
@@ -54,7 +56,8 @@
           "type": "gainCultivation",
           "amount": 0,
           "amountPerEventBuffStack": 8
-        }
+        },
+        "id": "syp-190002-e3"
       },
       {
         "kind": "triggered",
@@ -65,7 +68,8 @@
           "type": "gainCultivation",
           "amount": 0,
           "amountPerEventBuffStack": 8
-        }
+        },
+        "id": "syp-190002-e4"
       },
       {
         "kind": "scriptureProgression",
@@ -82,7 +86,8 @@
                       "buffId": "heat",
                       "value": 20,
                       "label": "炎热层数上限 +20"
-                    }
+                    },
+                    "id": "syp-190002-L1-e1"
                   },
                   {
                     "kind": "passive",
@@ -92,7 +97,8 @@
                       "buffId": "dodge",
                       "value": 5,
                       "label": "闪避层数上限 +5"
-                    }
+                    },
+                    "id": "syp-190002-L1-e2"
                   },
                   {
                     "kind": "triggered",
@@ -103,7 +109,8 @@
                       "type": "gainCultivation",
                       "amount": 0,
                       "amountPerEventBuffStack": 8
-                    }
+                    },
+                    "id": "syp-190002-L1-e3"
                   },
                   {
                     "kind": "triggered",
@@ -114,7 +121,8 @@
                       "type": "gainCultivation",
                       "amount": 0,
                       "amountPerEventBuffStack": 8
-                    }
+                    },
+                    "id": "syp-190002-L1-e4"
                   }
                 ]
               }
@@ -130,7 +138,8 @@
                       "buffId": "heat",
                       "value": 30,
                       "label": "炎热层数上限 +30"
-                    }
+                    },
+                    "id": "syp-190002-L2-e1"
                   },
                   {
                     "kind": "passive",
@@ -140,7 +149,8 @@
                       "buffId": "dodge",
                       "value": 15,
                       "label": "闪避层数上限 +15"
-                    }
+                    },
+                    "id": "syp-190002-L2-e2"
                   },
                   {
                     "kind": "triggered",
@@ -151,7 +161,8 @@
                       "type": "gainCultivation",
                       "amount": 0,
                       "amountPerEventBuffStack": 12
-                    }
+                    },
+                    "id": "syp-190002-L2-e3"
                   },
                   {
                     "kind": "triggered",
@@ -162,7 +173,8 @@
                       "type": "gainCultivation",
                       "amount": 0,
                       "amountPerEventBuffStack": 12
-                    }
+                    },
+                    "id": "syp-190002-L2-e4"
                   }
                 ]
               },
@@ -186,7 +198,8 @@
                       "buffId": "heat",
                       "value": 40,
                       "label": "炎热层数上限 +40"
-                    }
+                    },
+                    "id": "syp-190002-L3-e1"
                   },
                   {
                     "kind": "passive",
@@ -196,7 +209,8 @@
                       "buffId": "dodge",
                       "value": 25,
                       "label": "闪避层数上限 +25"
-                    }
+                    },
+                    "id": "syp-190002-L3-e2"
                   },
                   {
                     "kind": "triggered",
@@ -207,7 +221,8 @@
                       "type": "gainCultivation",
                       "amount": 0,
                       "amountPerEventBuffStack": 18
-                    }
+                    },
+                    "id": "syp-190002-L3-e3"
                   },
                   {
                     "kind": "triggered",
@@ -218,7 +233,8 @@
                       "type": "gainCultivation",
                       "amount": 0,
                       "amountPerEventBuffStack": 18
-                    }
+                    },
+                    "id": "syp-190002-L3-e4"
                   }
                 ]
               },
@@ -242,7 +258,8 @@
                       "buffId": "heat",
                       "value": 50,
                       "label": "炎热层数上限 +50"
-                    }
+                    },
+                    "id": "syp-190002-L4-e1"
                   },
                   {
                     "kind": "passive",
@@ -252,7 +269,8 @@
                       "buffId": "dodge",
                       "value": 35,
                       "label": "闪避层数上限 +35"
-                    }
+                    },
+                    "id": "syp-190002-L4-e2"
                   },
                   {
                     "kind": "triggered",
@@ -263,7 +281,8 @@
                       "type": "gainCultivation",
                       "amount": 0,
                       "amountPerEventBuffStack": 24
-                    }
+                    },
+                    "id": "syp-190002-L4-e3"
                   },
                   {
                     "kind": "triggered",
@@ -274,7 +293,8 @@
                       "type": "gainCultivation",
                       "amount": 0,
                       "amountPerEventBuffStack": 24
-                    }
+                    },
+                    "id": "syp-190002-L4-e4"
                   }
                 ]
               },
@@ -298,7 +318,8 @@
                       "buffId": "heat",
                       "value": 60,
                       "label": "炎热层数上限 +60"
-                    }
+                    },
+                    "id": "syp-190002-L5-e1"
                   },
                   {
                     "kind": "passive",
@@ -308,7 +329,8 @@
                       "buffId": "dodge",
                       "value": 45,
                       "label": "闪避层数上限 +45"
-                    }
+                    },
+                    "id": "syp-190002-L5-e2"
                   },
                   {
                     "kind": "triggered",
@@ -319,7 +341,8 @@
                       "type": "gainCultivation",
                       "amount": 0,
                       "amountPerEventBuffStack": 30
-                    }
+                    },
+                    "id": "syp-190002-L5-e3"
                   },
                   {
                     "kind": "triggered",
@@ -330,7 +353,8 @@
                       "type": "gainCultivation",
                       "amount": 0,
                       "amountPerEventBuffStack": 30
-                    }
+                    },
+                    "id": "syp-190002-L5-e4"
                   }
                 ]
               },
@@ -354,7 +378,8 @@
                       "buffId": "heat",
                       "value": 70,
                       "label": "炎热层数上限 +70"
-                    }
+                    },
+                    "id": "syp-190002-L6-e1"
                   },
                   {
                     "kind": "passive",
@@ -364,7 +389,8 @@
                       "buffId": "dodge",
                       "value": 55,
                       "label": "闪避层数上限 +55"
-                    }
+                    },
+                    "id": "syp-190002-L6-e2"
                   },
                   {
                     "kind": "triggered",
@@ -375,7 +401,8 @@
                       "type": "gainCultivation",
                       "amount": 0,
                       "amountPerEventBuffStack": 36
-                    }
+                    },
+                    "id": "syp-190002-L6-e3"
                   },
                   {
                     "kind": "triggered",
@@ -386,7 +413,8 @@
                       "type": "gainCultivation",
                       "amount": 0,
                       "amountPerEventBuffStack": 36
-                    }
+                    },
+                    "id": "syp-190002-L6-e4"
                   }
                 ]
               },
@@ -400,7 +428,8 @@
               "breakthroughCooldownSec": 60
             }
           ]
-        }
+        },
+        "id": "syp-190002-e5"
       }
     ],
     "price": 35

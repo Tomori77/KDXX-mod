@@ -41,14 +41,11 @@
       "unlockLayer": 5,
       "rewardKind": "choice",
       "triggerMode": "active",
-      "role": "support",
-      "activeCast": {
-        "cooldownSec": 10
-      }
+      "role": "support"
     },
     "effectList": [
       {
-        "kind": "effectNote",
+        "kind": "eventEffect",
         "label": "长按释放：10 秒内所有修为获取 +100%（×2）",
         "executors": [
           {
@@ -58,20 +55,25 @@
             "durationSec": 10,
             "support": "cultivationOnly"
           }
-        ]
+        ],
+        "active": {
+          "cooldownSec": 10
+        },
+        "id": "syp-890008-e1"
       },
       {
-        "kind": "passive",
+        "id": "syp-890008-e2",
+        "kind": "triggered",
         "label": "所有道具获得露水时，额外获得 10 层露水",
-        "passiveEffect": {
-          "type": "buffGainMirror",
-          "sourceBuffId": "dew",
-          "targetBuffId": "dew",
-          "countPerGain": 10,
-          "sourceTarget": {
-            "type": "any"
-          },
-          "label": "所有道具获得露水时，额外获得 10 层露水"
+        "triggeredEffect": {
+          "trigger": "onBuffGain",
+          "eventBuffId": "dew",
+          "type": "applyBuff",
+          "buffId": "dew",
+          "count": 10,
+          "targetActor": "self",
+          "support": "common",
+          "causalGroup": "com.tomori77.shenyipin.buffgainmirror"
         }
       }
     ]
