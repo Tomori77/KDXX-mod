@@ -235,7 +235,30 @@
                 "requiredCultivation": 10000
               },
               "effects": {
-                "effectList": []
+                "effectList": [
+                  {
+                    "id": "syp-190001-L5-e1",
+                    "kind": "passive",
+                    "label": "露水层数上限 +20",
+                    "passiveEffect": {
+                      "type": "buffStackCapBonus",
+                      "buffId": "dew",
+                      "value": 20,
+                      "label": "露水层数上限 +20"
+                    }
+                  },
+                  {
+                    "id": "syp-190001-L5-e2",
+                    "kind": "passive",
+                    "label": "寒冷层数上限 +20",
+                    "passiveEffect": {
+                      "type": "buffStackCapBonus",
+                      "buffId": "cold",
+                      "value": 20,
+                      "label": "寒冷层数上限 +20"
+                    }
+                  }
+                ]
               },
               "breakthroughTargetProgress": 10000,
               "breakthroughTimeLimitSec": 60,

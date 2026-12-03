@@ -40,7 +40,7 @@
       {
         "id": "syp-890005-e1",
         "kind": "eventEffect",
-        "label": "长按释放：消耗自身全部寒冷，冻结敌方全部道具 2 秒，并消耗敌方全部露水与寒冷。",
+        "label": "长按释放：消耗自身一半寒冷（向下取整），冻结敌方全部道具 5 秒，并消耗敌方全部露水与寒冷。",
         "active": {
           "cooldownSec": 16
         },
@@ -49,7 +49,7 @@
             "trigger": "onActiveSpellCast",
             "type": "consumeBuffStacks",
             "sourceBuffId": "cold",
-            "consumeRatio": 1,
+            "consumeRatio": 0.5,
             "consumeRounding": "floor",
             "support": "battleOnly"
           },
@@ -60,7 +60,7 @@
             "amount": 1,
             "targetActor": "enemy",
             "targetSelection": "all",
-            "durationSec": 2,
+            "durationSec": 5,
             "support": "battleOnly"
           },
           {

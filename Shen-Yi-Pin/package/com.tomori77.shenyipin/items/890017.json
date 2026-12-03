@@ -4,7 +4,7 @@
     "numericId": 890017,
     "iconBasename": "shenyipin-fire-chiyan-huahuo",
     "name": "赤炎化火",
-    "description": "荧惑烬火典第五层招式。赤炎化火，炎息附于每一次伤害。",
+    "description": "荧惑烬火典第五层招式。赤炎化火，炎息附于每一次伤害；炎热炽盛时还能增幅所有道具的炎热与灼烧。",
     "isPublished": true,
     "isObtainable": true,
     "category": "spell",
@@ -165,6 +165,51 @@
             }
           }
         ]
+      },
+      {
+        "id": "syp-890017-e3",
+        "kind": "passive",
+        "label": "自身炎热超过 100 层时，所有道具获得的炎热层数 +10。",
+        "passiveEffect": {
+          "type": "buffGainFlatModifier",
+          "buffId": "heat",
+          "value": 10,
+          "polarity": "beneficial",
+          "sourceDirections": [],
+          "label": "自身炎热超过 100 层时，所有道具获得的炎热层数 +10。",
+          "activationRequirements": {
+            "buffStackThresholds": [
+              {
+                "buffId": "heat",
+                "comparator": "atLeast",
+                "count": 101
+              }
+            ]
+          }
+        }
+      },
+      {
+        "id": "syp-890017-e4",
+        "kind": "passive",
+        "label": "自身炎热超过 100 层时，所有道具施加的灼烧层数 +15。",
+        "passiveEffect": {
+          "type": "buffGainFlatModifier",
+          "buffId": "burning",
+          "targetActor": "enemy",
+          "value": 15,
+          "polarity": "detrimental",
+          "sourceDirections": [],
+          "label": "自身炎热超过 100 层时，所有道具施加的灼烧层数 +15。",
+          "activationRequirements": {
+            "buffStackThresholds": [
+              {
+                "buffId": "heat",
+                "comparator": "atLeast",
+                "count": 101
+              }
+            ]
+          }
+        }
       }
     ]
   }

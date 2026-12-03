@@ -200,7 +200,30 @@
                 "requiredCultivation": 12000
               },
               "effects": {
-                "effectList": []
+                "effectList": [
+                  {
+                    "id": "syp-190002-L5-e1",
+                    "kind": "passive",
+                    "label": "炎热层数上限 +20",
+                    "passiveEffect": {
+                      "type": "buffStackCapBonus",
+                      "buffId": "heat",
+                      "value": 20,
+                      "label": "炎热层数上限 +20"
+                    }
+                  },
+                  {
+                    "id": "syp-190002-L5-e2",
+                    "kind": "passive",
+                    "label": "再生层数上限 +20",
+                    "passiveEffect": {
+                      "type": "buffStackCapBonus",
+                      "buffId": "regeneration",
+                      "value": 20,
+                      "label": "再生层数上限 +20"
+                    }
+                  }
+                ]
               },
               "breakthroughTargetProgress": 12000,
               "breakthroughTimeLimitSec": 60,
