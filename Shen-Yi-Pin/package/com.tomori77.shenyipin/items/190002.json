@@ -26,50 +26,16 @@
     },
     "effectList": [
       {
-        "kind": "passive",
-        "label": "炎热层数上限 +20",
-        "passiveEffect": {
-          "type": "buffStackCapBonus",
-          "buffId": "heat",
-          "value": 20,
-          "label": "炎热层数上限 +20"
-        },
-        "id": "syp-190002-e1"
-      },
-      {
-        "kind": "passive",
-        "label": "闪避层数上限 +5",
-        "passiveEffect": {
-          "type": "buffStackCapBonus",
-          "buffId": "dodge",
-          "value": 5,
-          "label": "闪避层数上限 +5"
-        },
-        "id": "syp-190002-e2"
-      },
-      {
+        "id": "syp-190002-root-gain",
         "kind": "triggered",
-        "label": "每生成 1 层炎热，获得 8 点修为",
+        "label": "每获得 1 层炎热，获得 4 点修为，炎热满层时不再获得修为",
         "triggeredEffect": {
           "trigger": "onBuffGain",
           "eventBuffId": "heat",
           "type": "gainCultivation",
           "amount": 0,
-          "amountPerEventBuffStack": 8
-        },
-        "id": "syp-190002-e3"
-      },
-      {
-        "kind": "triggered",
-        "label": "每消耗 1 层炎热，获得 8 点修为",
-        "triggeredEffect": {
-          "trigger": "onBuffConsumed",
-          "eventBuffId": "heat",
-          "type": "gainCultivation",
-          "amount": 0,
-          "amountPerEventBuffStack": 8
-        },
-        "id": "syp-190002-e4"
+          "amountPerEventBuffStack": 4
+        }
       },
       {
         "id": "syp-190002-e5",
@@ -77,157 +43,314 @@
         "scriptureProgression": {
           "layers": [
             {
-              "requirements": {
-                "requiredRealmId": "qiRefining",
-                "requiredRealmLayer": 3
-              },
               "effects": {
-                "effectList": []
+                "effectList": [
+                  {
+                    "id": "syp-190002-L1-e1",
+                    "kind": "triggered",
+                    "label": "每获得 1 层炎热，获得 4 点修为，炎热满层时不再获得修为",
+                    "triggeredEffect": {
+                      "trigger": "onBuffGain",
+                      "eventBuffId": "heat",
+                      "type": "gainCultivation",
+                      "amount": 0,
+                      "amountPerEventBuffStack": 4
+                    }
+                  },
+                  {
+                    "id": "syp-190002-L1-e2",
+                    "kind": "triggered",
+                    "label": "每消耗 1 层炎热，获得 4 点修为",
+                    "triggeredEffect": {
+                      "trigger": "onBuffConsumed",
+                      "eventBuffId": "heat",
+                      "type": "gainCultivation",
+                      "amount": 0,
+                      "amountPerEventBuffStack": 4
+                    }
+                  }
+                ]
               }
             },
             {
-              "requirements": {
-                "requiredRealmId": "qiRefining",
-                "requiredRealmLayer": 3,
-                "requiredCultivation": 1000
-              },
               "effects": {
                 "effectList": [
                   {
                     "id": "syp-190002-L2-e1",
-                    "kind": "passive",
-                    "label": "炎热层数上限 +5",
-                    "passiveEffect": {
-                      "type": "buffStackCapBonus",
-                      "buffId": "heat",
-                      "value": 5,
-                      "label": "炎热层数上限 +5"
+                    "kind": "triggered",
+                    "label": "每获得 1 层炎热，获得 6 点修为，炎热满层时不再获得修为",
+                    "triggeredEffect": {
+                      "trigger": "onBuffGain",
+                      "eventBuffId": "heat",
+                      "type": "gainCultivation",
+                      "amount": 0,
+                      "amountPerEventBuffStack": 6
                     }
                   },
                   {
                     "id": "syp-190002-L2-e2",
-                    "kind": "passive",
-                    "label": "再生层数上限 +5",
-                    "passiveEffect": {
-                      "type": "buffStackCapBonus",
+                    "kind": "triggered",
+                    "label": "每消耗 1 层炎热，获得 6 点修为",
+                    "triggeredEffect": {
+                      "trigger": "onBuffConsumed",
+                      "eventBuffId": "heat",
+                      "type": "gainCultivation",
+                      "amount": 0,
+                      "amountPerEventBuffStack": 6
+                    }
+                  },
+                  {
+                    "id": "syp-190002-L2-e3",
+                    "kind": "triggered",
+                    "label": "突破至第2层时，炎热层数上限永久 +5",
+                    "triggeredEffect": {
+                      "trigger": "onScriptureLayerBreakthrough",
+                      "type": "increaseBuffStackCap",
+                      "buffId": "heat",
+                      "delta": 5,
+                      "eventSource": {
+                        "target": {
+                          "type": "self"
+                        }
+                      },
+                      "support": "cultivationOnly"
+                    }
+                  },
+                  {
+                    "id": "syp-190002-L2-e4",
+                    "kind": "triggered",
+                    "label": "突破至第2层时，再生层数上限永久 +5",
+                    "triggeredEffect": {
+                      "trigger": "onScriptureLayerBreakthrough",
+                      "type": "increaseBuffStackCap",
                       "buffId": "regeneration",
-                      "value": 5,
-                      "label": "再生层数上限 +5"
+                      "delta": 5,
+                      "eventSource": {
+                        "target": {
+                          "type": "self"
+                        }
+                      },
+                      "support": "cultivationOnly"
                     }
                   }
                 ]
               },
               "breakthroughTargetProgress": 1000,
               "breakthroughTimeLimitSec": 60,
-              "breakthroughCooldownSec": 60
+              "breakthroughCooldownSec": 60,
+              "requirements": {
+                "requiredCultivation": 1000
+              }
             },
             {
-              "requirements": {
-                "requiredRealmId": "qiRefining",
-                "requiredRealmLayer": 3,
-                "requiredCultivation": 3000
-              },
               "effects": {
                 "effectList": [
                   {
                     "id": "syp-190002-L3-e1",
-                    "kind": "passive",
-                    "label": "炎热层数上限 +10",
-                    "passiveEffect": {
-                      "type": "buffStackCapBonus",
-                      "buffId": "heat",
-                      "value": 10,
-                      "label": "炎热层数上限 +10"
+                    "kind": "triggered",
+                    "label": "每获得 1 层炎热，获得 8 点修为，炎热满层时不再获得修为",
+                    "triggeredEffect": {
+                      "trigger": "onBuffGain",
+                      "eventBuffId": "heat",
+                      "type": "gainCultivation",
+                      "amount": 0,
+                      "amountPerEventBuffStack": 8
                     }
                   },
                   {
                     "id": "syp-190002-L3-e2",
-                    "kind": "passive",
-                    "label": "再生层数上限 +10",
-                    "passiveEffect": {
-                      "type": "buffStackCapBonus",
+                    "kind": "triggered",
+                    "label": "每消耗 1 层炎热，获得 8 点修为",
+                    "triggeredEffect": {
+                      "trigger": "onBuffConsumed",
+                      "eventBuffId": "heat",
+                      "type": "gainCultivation",
+                      "amount": 0,
+                      "amountPerEventBuffStack": 8
+                    }
+                  },
+                  {
+                    "id": "syp-190002-L3-e3",
+                    "kind": "triggered",
+                    "label": "突破至第3层时，炎热层数上限永久 +10",
+                    "triggeredEffect": {
+                      "trigger": "onScriptureLayerBreakthrough",
+                      "type": "increaseBuffStackCap",
+                      "buffId": "heat",
+                      "delta": 10,
+                      "eventSource": {
+                        "target": {
+                          "type": "self"
+                        }
+                      },
+                      "support": "cultivationOnly"
+                    }
+                  },
+                  {
+                    "id": "syp-190002-L3-e4",
+                    "kind": "triggered",
+                    "label": "突破至第3层时，再生层数上限永久 +10",
+                    "triggeredEffect": {
+                      "trigger": "onScriptureLayerBreakthrough",
+                      "type": "increaseBuffStackCap",
                       "buffId": "regeneration",
-                      "value": 10,
-                      "label": "再生层数上限 +10"
+                      "delta": 10,
+                      "eventSource": {
+                        "target": {
+                          "type": "self"
+                        }
+                      },
+                      "support": "cultivationOnly"
                     }
                   }
                 ]
               },
               "breakthroughTargetProgress": 3000,
               "breakthroughTimeLimitSec": 60,
-              "breakthroughCooldownSec": 60
+              "breakthroughCooldownSec": 60,
+              "requirements": {
+                "requiredCultivation": 3000
+              }
             },
             {
-              "requirements": {
-                "requiredRealmId": "qiRefining",
-                "requiredRealmLayer": 3,
-                "requiredCultivation": 7000
-              },
               "effects": {
                 "effectList": [
                   {
                     "id": "syp-190002-L4-e1",
-                    "kind": "passive",
-                    "label": "炎热层数上限 +15",
-                    "passiveEffect": {
-                      "type": "buffStackCapBonus",
-                      "buffId": "heat",
-                      "value": 15,
-                      "label": "炎热层数上限 +15"
+                    "kind": "triggered",
+                    "label": "每获得 1 层炎热，获得 10 点修为，炎热满层时不再获得修为",
+                    "triggeredEffect": {
+                      "trigger": "onBuffGain",
+                      "eventBuffId": "heat",
+                      "type": "gainCultivation",
+                      "amount": 0,
+                      "amountPerEventBuffStack": 10
                     }
                   },
                   {
                     "id": "syp-190002-L4-e2",
-                    "kind": "passive",
-                    "label": "再生层数上限 +15",
-                    "passiveEffect": {
-                      "type": "buffStackCapBonus",
+                    "kind": "triggered",
+                    "label": "每消耗 1 层炎热，获得 10 点修为",
+                    "triggeredEffect": {
+                      "trigger": "onBuffConsumed",
+                      "eventBuffId": "heat",
+                      "type": "gainCultivation",
+                      "amount": 0,
+                      "amountPerEventBuffStack": 10
+                    }
+                  },
+                  {
+                    "id": "syp-190002-L4-e3",
+                    "kind": "triggered",
+                    "label": "突破至第4层时，炎热层数上限永久 +15",
+                    "triggeredEffect": {
+                      "trigger": "onScriptureLayerBreakthrough",
+                      "type": "increaseBuffStackCap",
+                      "buffId": "heat",
+                      "delta": 15,
+                      "eventSource": {
+                        "target": {
+                          "type": "self"
+                        }
+                      },
+                      "support": "cultivationOnly"
+                    }
+                  },
+                  {
+                    "id": "syp-190002-L4-e4",
+                    "kind": "triggered",
+                    "label": "突破至第4层时，再生层数上限永久 +15",
+                    "triggeredEffect": {
+                      "trigger": "onScriptureLayerBreakthrough",
+                      "type": "increaseBuffStackCap",
                       "buffId": "regeneration",
-                      "value": 15,
-                      "label": "再生层数上限 +15"
+                      "delta": 15,
+                      "eventSource": {
+                        "target": {
+                          "type": "self"
+                        }
+                      },
+                      "support": "cultivationOnly"
                     }
                   }
                 ]
               },
               "breakthroughTargetProgress": 7000,
               "breakthroughTimeLimitSec": 60,
-              "breakthroughCooldownSec": 60
+              "breakthroughCooldownSec": 60,
+              "requirements": {
+                "requiredCultivation": 7000
+              }
             },
             {
-              "requirements": {
-                "requiredRealmId": "qiRefining",
-                "requiredRealmLayer": 3,
-                "requiredCultivation": 12000
-              },
               "effects": {
                 "effectList": [
                   {
                     "id": "syp-190002-L5-e1",
-                    "kind": "passive",
-                    "label": "炎热层数上限 +20",
-                    "passiveEffect": {
-                      "type": "buffStackCapBonus",
-                      "buffId": "heat",
-                      "value": 20,
-                      "label": "炎热层数上限 +20"
+                    "kind": "triggered",
+                    "label": "每获得 1 层炎热，获得 12 点修为，炎热满层时不再获得修为",
+                    "triggeredEffect": {
+                      "trigger": "onBuffGain",
+                      "eventBuffId": "heat",
+                      "type": "gainCultivation",
+                      "amount": 0,
+                      "amountPerEventBuffStack": 12
                     }
                   },
                   {
                     "id": "syp-190002-L5-e2",
-                    "kind": "passive",
-                    "label": "再生层数上限 +20",
-                    "passiveEffect": {
-                      "type": "buffStackCapBonus",
+                    "kind": "triggered",
+                    "label": "每消耗 1 层炎热，获得 12 点修为",
+                    "triggeredEffect": {
+                      "trigger": "onBuffConsumed",
+                      "eventBuffId": "heat",
+                      "type": "gainCultivation",
+                      "amount": 0,
+                      "amountPerEventBuffStack": 12
+                    }
+                  },
+                  {
+                    "id": "syp-190002-L5-e3",
+                    "kind": "triggered",
+                    "label": "突破至第5层时，炎热层数上限永久 +20",
+                    "triggeredEffect": {
+                      "trigger": "onScriptureLayerBreakthrough",
+                      "type": "increaseBuffStackCap",
+                      "buffId": "heat",
+                      "delta": 20,
+                      "eventSource": {
+                        "target": {
+                          "type": "self"
+                        }
+                      },
+                      "support": "cultivationOnly"
+                    }
+                  },
+                  {
+                    "id": "syp-190002-L5-e4",
+                    "kind": "triggered",
+                    "label": "突破至第5层时，再生层数上限永久 +20",
+                    "triggeredEffect": {
+                      "trigger": "onScriptureLayerBreakthrough",
+                      "type": "increaseBuffStackCap",
                       "buffId": "regeneration",
-                      "value": 20,
-                      "label": "再生层数上限 +20"
+                      "delta": 20,
+                      "eventSource": {
+                        "target": {
+                          "type": "self"
+                        }
+                      },
+                      "support": "cultivationOnly"
                     }
                   }
                 ]
               },
               "breakthroughTargetProgress": 12000,
               "breakthroughTimeLimitSec": 60,
-              "breakthroughCooldownSec": 60
+              "breakthroughCooldownSec": 60,
+              "requirements": {
+                "requiredCultivation": 12000
+              }
             }
           ]
         }
