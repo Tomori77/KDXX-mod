@@ -1,11 +1,11 @@
 {
   "id": "com.tomori77.shenyipin",
   "name": "神一品",
-  "version": "1.5.0",
+  "version": "1.6.0",
   "modApiVersion": 2,
   "saveCompatibility": {
     "compatibleFrom": ">=1.4.0 <2.0.0",
-    "contentRevision": 4
+    "contentRevision": 5
   },
   "enabled": true,
   "author": "Tomori77",
@@ -14,6 +14,10 @@
     "items": {
       "schemaVersion": 10,
       "path": "items"
+    },
+    "bazaars": {
+      "schemaVersion": 1,
+      "path": "bazaars"
     }
   },
   "compatibility": {

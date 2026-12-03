@@ -1,0 +1,201 @@
+{
+  "modApiVersion": 2,
+  "packages": [
+    {
+      "manifest": {
+        "id": "com.tomori77.shenyipin",
+        "name": "神一品",
+        "version": "1.6.0",
+        "modApiVersion": 2,
+        "domains": {
+          "bazaars": {
+            "schemaVersion": 1,
+            "path": "bazaars"
+          },
+          "items": {
+            "schemaVersion": 10,
+            "path": "items"
+          }
+        },
+        "enabled": true,
+        "author": "Tomori77",
+        "description": "神一品·功法系列：已收录水属性《沧溟帝水经·残卷》与火属性《荧惑烬火典·残卷》两部功法，各 6 重境界、各 9 门配套招式。",
+        "compatibility": {
+          "contentEditions": [
+            "playtest"
+          ]
+        },
+        "saveCompatibility": {
+          "compatibleFrom": ">=1.4.0 <2.0.0",
+          "contentRevision": 5
+        }
+      },
+      "fingerprint": {
+        "id": "com.tomori77.shenyipin",
+        "version": "1.6.0",
+        "contentCompatibility": {
+          "schemaVersion": 1,
+          "fixedHash": "767b14935f7956e4b39616281d231cdbd65f765618ac66db19f8ea1062271502",
+          "entries": {
+            "items:190001": "3df2a988a708d764d7b0a828ed4db89b1134fa9eb60f8cf4f8a7ec4084dbb997",
+            "items:190002": "2b49a2ba2ae332818265231775f052d1d49a37fe47b409466aa03a76bfa46083",
+            "items:890001": "fba30a3411afd947b372e392d7b61f8ffa4245bbad24b34656e8e2eb39e8156b",
+            "items:890002": "245c69fb49ab8aef09c28a25619a3f172c8035ae7f526f55a923889ec6169bad",
+            "items:890003": "5711ac6361731c7468c8e52b633aa817315d8ca62d6fcc1eec5d5945283af01f",
+            "items:890004": "61f17c6850d855814126d860d710ca992ef623897cf18f1eadfb0297b45009f0",
+            "items:890005": "7401890aa105b830093e22f3c1a24a363c9c9d294437e91928f0c035f737c6ff",
+            "items:890006": "0cedde2d1d56e71cd769132bed807cee9d5d224b063086560d10c4145c670794",
+            "items:890007": "89d1cdef265ddc800368f71ed1178f9dde3f95a45b236f5fb549afd91e74a1e2",
+            "items:890008": "30df93901ce8988a9f465d72172596302bcd40f925cf7d0d51c9379b5f88797b",
+            "items:890009": "4226d8ea732dba498c2b281de6e26e4240496f200755353d991d4f226f9c888c",
+            "items:890010": "9e2474293ba02cff037138e8a82708342b27d536cf895fd13b9d739d4202af37",
+            "items:890011": "b9caf9ecfb9d97401e6fcfc412a386060cafb18d990844eef3db5cbe4de962eb",
+            "items:890012": "14500c2ee98e5d28afa25564efec85cb0698767161fb570e27ebb2443b767efc",
+            "items:890013": "d3708401dc0833409bc8ed69395f42bce1cb4c36fe27be1f4cc7426efe7c0bab",
+            "items:890014": "1d11faf68966ccc44ef0601c4a0d96ba81e513baba552a18632950ba1a59d650",
+            "items:890015": "dc8e3e4eaa4ce3df0dbdf1c33a898a3ee8678731c1a65648da028f584edd47c7",
+            "items:890016": "c863ec7276ceb80ada4699d116876f038cc1d5dc92654ca218a8eb004cb4e98f",
+            "items:890017": "6e7794fe25cae7c2e9c2608578a795111930b9a5bc3eba9590c6eb511904e743",
+            "items:890018": "9695a946d0c697531444fef339b6c0742b4787b096dc22c8533002dc21e97f74",
+            "bazaars:com.tomori77.shenyipin:scripture-stall": "b24c23864f47d0e93a7289da122338f8b80042d9cf9e7a3f611c644333910df4"
+          },
+          "protectedEntries": {
+            "items:190001": "0ac6adddbeca3c1b99263e234df31245dcbd5cfd57c85f773f67ec347618b7c5",
+            "items:190002": "9acb782f543b0061a6b217fe5accba0300bdab1206284fb34f7c11ead33f7f87",
+            "items:890001": "04767c1ce0ffd12fbbe002c854efe9e5cb6db89806b39c51f70ec5f9d2701362",
+            "items:890002": "04767c1ce0ffd12fbbe002c854efe9e5cb6db89806b39c51f70ec5f9d2701362",
+            "items:890003": "5ae213f83e759089f2069a162d1ae1f234c3430ac717f522425cd4f7c2b9a9f6",
+            "items:890004": "5ae213f83e759089f2069a162d1ae1f234c3430ac717f522425cd4f7c2b9a9f6",
+            "items:890005": "ac306653bf8b681e65fa903d9597755f31e763772a1100f573999773b2731349",
+            "items:890006": "72e6ae944cc530093a4e1ebdbe894ed32ce02e0e1cf15d06c848d9899ea1c2d5",
+            "items:890007": "72e6ae944cc530093a4e1ebdbe894ed32ce02e0e1cf15d06c848d9899ea1c2d5",
+            "items:890008": "ac306653bf8b681e65fa903d9597755f31e763772a1100f573999773b2731349",
+            "items:890009": "f3c5a4e7b878a2dac667b7e9c4c46dc2c63260a0873b9fc92265281b1a3113cd",
+            "items:890010": "caca0f6fca743b2874a4d8a1783f9249586ff584a8e68e1a07d458ea9e8e4246",
+            "items:890011": "caca0f6fca743b2874a4d8a1783f9249586ff584a8e68e1a07d458ea9e8e4246",
+            "items:890012": "4b0bde3a9c564bdeb696e986840012a5328e10d4a4bd3218f7a6b60eaa41e0ef",
+            "items:890013": "4b0bde3a9c564bdeb696e986840012a5328e10d4a4bd3218f7a6b60eaa41e0ef",
+            "items:890014": "b9f75e7694d188b2e808799b14e4c6733c1990dade8cc9aa8115dddecdad7611",
+            "items:890015": "b9f75e7694d188b2e808799b14e4c6733c1990dade8cc9aa8115dddecdad7611",
+            "items:890016": "26e30181b358b897821955c36c2bf1a5004595e33f46ec9501d48bf8758f65b3",
+            "items:890017": "26e30181b358b897821955c36c2bf1a5004595e33f46ec9501d48bf8758f65b3",
+            "items:890018": "3e01df5b9bc41543160c14e80d39f45f0d4c422a0c967be63766f403362117a5"
+          }
+        },
+        "contentHash": "8398f1fb18fa686b626d8ab8e4fbff5f4dbb49d87b8c80bd5bdb92ef10f87f1d",
+        "compatibilityHash": "6480de7ae2502db03b66642849cbeb599c9c2bf08317507d0d95cf9eab32b3be",
+        "progressionHash": "b638abeafc3c9f1012592c2488e9615b7ce2ad3d1da22c3fb89ed66435892795",
+        "saveImpact": "additive",
+        "contentRevision": 5,
+        "domains": [
+          {
+            "id": "bazaars",
+            "schemaVersion": 1
+          },
+          {
+            "id": "items",
+            "schemaVersion": 10
+          }
+        ]
+      }
+    }
+  ],
+  "discovered": [
+    {
+      "comprehensionExemptItemIds": [],
+      "directoryName": "com.tomori77.shenyipin",
+      "id": "com.tomori77.shenyipin",
+      "name": "神一品",
+      "version": "1.6.0",
+      "author": "Tomori77",
+      "enabled": true,
+      "loaded": true,
+      "resources": {
+        "packageBytes": 19050852,
+        "imageBytes": 18966329,
+        "imageFiles": 40
+      },
+      "fingerprint": {
+        "id": "com.tomori77.shenyipin",
+        "version": "1.6.0",
+        "contentCompatibility": {
+          "schemaVersion": 1,
+          "fixedHash": "767b14935f7956e4b39616281d231cdbd65f765618ac66db19f8ea1062271502",
+          "entries": {
+            "items:190001": "3df2a988a708d764d7b0a828ed4db89b1134fa9eb60f8cf4f8a7ec4084dbb997",
+            "items:190002": "2b49a2ba2ae332818265231775f052d1d49a37fe47b409466aa03a76bfa46083",
+            "items:890001": "fba30a3411afd947b372e392d7b61f8ffa4245bbad24b34656e8e2eb39e8156b",
+            "items:890002": "245c69fb49ab8aef09c28a25619a3f172c8035ae7f526f55a923889ec6169bad",
+            "items:890003": "5711ac6361731c7468c8e52b633aa817315d8ca62d6fcc1eec5d5945283af01f",
+            "items:890004": "61f17c6850d855814126d860d710ca992ef623897cf18f1eadfb0297b45009f0",
+            "items:890005": "7401890aa105b830093e22f3c1a24a363c9c9d294437e91928f0c035f737c6ff",
+            "items:890006": "0cedde2d1d56e71cd769132bed807cee9d5d224b063086560d10c4145c670794",
+            "items:890007": "89d1cdef265ddc800368f71ed1178f9dde3f95a45b236f5fb549afd91e74a1e2",
+            "items:890008": "30df93901ce8988a9f465d72172596302bcd40f925cf7d0d51c9379b5f88797b",
+            "items:890009": "4226d8ea732dba498c2b281de6e26e4240496f200755353d991d4f226f9c888c",
+            "items:890010": "9e2474293ba02cff037138e8a82708342b27d536cf895fd13b9d739d4202af37",
+            "items:890011": "b9caf9ecfb9d97401e6fcfc412a386060cafb18d990844eef3db5cbe4de962eb",
+            "items:890012": "14500c2ee98e5d28afa25564efec85cb0698767161fb570e27ebb2443b767efc",
+            "items:890013": "d3708401dc0833409bc8ed69395f42bce1cb4c36fe27be1f4cc7426efe7c0bab",
+            "items:890014": "1d11faf68966ccc44ef0601c4a0d96ba81e513baba552a18632950ba1a59d650",
+            "items:890015": "dc8e3e4eaa4ce3df0dbdf1c33a898a3ee8678731c1a65648da028f584edd47c7",
+            "items:890016": "c863ec7276ceb80ada4699d116876f038cc1d5dc92654ca218a8eb004cb4e98f",
+            "items:890017": "6e7794fe25cae7c2e9c2608578a795111930b9a5bc3eba9590c6eb511904e743",
+            "items:890018": "9695a946d0c697531444fef339b6c0742b4787b096dc22c8533002dc21e97f74",
+            "bazaars:com.tomori77.shenyipin:scripture-stall": "b24c23864f47d0e93a7289da122338f8b80042d9cf9e7a3f611c644333910df4"
+          },
+          "protectedEntries": {
+            "items:190001": "0ac6adddbeca3c1b99263e234df31245dcbd5cfd57c85f773f67ec347618b7c5",
+            "items:190002": "9acb782f543b0061a6b217fe5accba0300bdab1206284fb34f7c11ead33f7f87",
+            "items:890001": "04767c1ce0ffd12fbbe002c854efe9e5cb6db89806b39c51f70ec5f9d2701362",
+            "items:890002": "04767c1ce0ffd12fbbe002c854efe9e5cb6db89806b39c51f70ec5f9d2701362",
+            "items:890003": "5ae213f83e759089f2069a162d1ae1f234c3430ac717f522425cd4f7c2b9a9f6",
+            "items:890004": "5ae213f83e759089f2069a162d1ae1f234c3430ac717f522425cd4f7c2b9a9f6",
+            "items:890005": "ac306653bf8b681e65fa903d9597755f31e763772a1100f573999773b2731349",
+            "items:890006": "72e6ae944cc530093a4e1ebdbe894ed32ce02e0e1cf15d06c848d9899ea1c2d5",
+            "items:890007": "72e6ae944cc530093a4e1ebdbe894ed32ce02e0e1cf15d06c848d9899ea1c2d5",
+            "items:890008": "ac306653bf8b681e65fa903d9597755f31e763772a1100f573999773b2731349",
+            "items:890009": "f3c5a4e7b878a2dac667b7e9c4c46dc2c63260a0873b9fc92265281b1a3113cd",
+            "items:890010": "caca0f6fca743b2874a4d8a1783f9249586ff584a8e68e1a07d458ea9e8e4246",
+            "items:890011": "caca0f6fca743b2874a4d8a1783f9249586ff584a8e68e1a07d458ea9e8e4246",
+            "items:890012": "4b0bde3a9c564bdeb696e986840012a5328e10d4a4bd3218f7a6b60eaa41e0ef",
+            "items:890013": "4b0bde3a9c564bdeb696e986840012a5328e10d4a4bd3218f7a6b60eaa41e0ef",
+            "items:890014": "b9f75e7694d188b2e808799b14e4c6733c1990dade8cc9aa8115dddecdad7611",
+            "items:890015": "b9f75e7694d188b2e808799b14e4c6733c1990dade8cc9aa8115dddecdad7611",
+            "items:890016": "26e30181b358b897821955c36c2bf1a5004595e33f46ec9501d48bf8758f65b3",
+            "items:890017": "26e30181b358b897821955c36c2bf1a5004595e33f46ec9501d48bf8758f65b3",
+            "items:890018": "3e01df5b9bc41543160c14e80d39f45f0d4c422a0c967be63766f403362117a5"
+          }
+        },
+        "contentHash": "8398f1fb18fa686b626d8ab8e4fbff5f4dbb49d87b8c80bd5bdb92ef10f87f1d",
+        "compatibilityHash": "6480de7ae2502db03b66642849cbeb599c9c2bf08317507d0d95cf9eab32b3be",
+        "progressionHash": "b638abeafc3c9f1012592c2488e9615b7ce2ad3d1da22c3fb89ed66435892795",
+        "saveImpact": "additive",
+        "contentRevision": 5,
+        "domains": [
+          {
+            "id": "bazaars",
+            "schemaVersion": 1
+          },
+          {
+            "id": "items",
+            "schemaVersion": 10
+          }
+        ]
+      },
+      "canAdoptIntoExistingSave": false,
+      "saveCompatibility": {
+        "compatibleFrom": ">=1.4.0 <2.0.0",
+        "contentRevision": 5
+      },
+      "issues": []
+    }
+  ],
+  "reportUpdatedAt": "2026-12-03T16:13:45.623Z",
+  "runtimeIssues": [],
+  "validatorInvocation": {
+    "id": "PocketCultivation-ModValidator-a5b0efa46f1d4cf1b89fcc994d5f1b13",
+    "modDirectory": "D:\\1orca\\KDXXmod\\shenyipin-items10\\Shen-Yi-Pin\\package\\com.tomori77.shenyipin",
+    "exitCode": 0
+  }
+}

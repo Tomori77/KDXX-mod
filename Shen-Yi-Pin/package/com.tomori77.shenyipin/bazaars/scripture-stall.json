@@ -1,0 +1,38 @@
+{
+  "id": "com.tomori77.shenyipin:scripture-stall",
+  "officialVenues": {
+    "includeNodeIds": [
+      "river-market-town"
+    ]
+  },
+  "name": "神一品·功法铺",
+  "npcName": "神一品掌柜",
+  "description": "专售神一品水火两部功法残卷，货源由本铺长期备下。",
+  "refreshDays": 30,
+  "offers": [
+    {
+      "id": "cangming",
+      "label": "沧溟帝水经·残卷",
+      "templateNumericId": 190001,
+      "count": 1,
+      "stock": 1,
+      "restockable": true,
+      "cost": {
+        "type": "spiritStones",
+        "amount": 35
+      }
+    },
+    {
+      "id": "yinghuo",
+      "label": "荧惑烬火典·残卷",
+      "templateNumericId": 190002,
+      "count": 1,
+      "stock": 1,
+      "restockable": true,
+      "cost": {
+        "type": "spiritStones",
+        "amount": 35
+      }
+    }
+  ]
+}
