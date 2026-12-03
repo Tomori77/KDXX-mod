@@ -33,13 +33,22 @@
     },
     "effectList": [
       {
+        "id": "syp-890012-e1",
         "kind": "periodicPulse",
-        "label": "轮转时：按自身每层炎热，对敌方施加 2 层灼烧（不消耗炎热）",
+        "label": "轮转时：按自身每层炎热，对敌方施加 2 层灼烧（不消耗炎热）。",
         "periodicPulse": {
           "intervalSec": 10,
-          "label": "轮转时：按自身每层炎热，对敌方施加 2 层灼烧（不消耗炎热）"
+          "label": "轮转时：按自身每层炎热，对敌方施加 2 层灼烧（不消耗炎热）。",
+          "activationRequirements": {
+            "buffStackThresholds": [
+              {
+                "buffId": "heat",
+                "comparator": "atMost",
+                "count": 100
+              }
+            ]
+          }
         },
-        "id": "syp-890012-e1",
         "executors": [
           {
             "trigger": "onPeriodicPulse",
@@ -51,7 +60,41 @@
             },
             "targetActor": "enemy",
             "polarity": "detrimental",
-            "executionStage": "rootSettlement"
+            "executionStage": "rootSettlement",
+            "support": "battleOnly"
+          }
+        ]
+      },
+      {
+        "id": "syp-890012-e2",
+        "kind": "periodicPulse",
+        "label": "轮转时：炎热超过 100 层时，每层对敌方施加 3 层灼烧（不消耗炎热）。",
+        "periodicPulse": {
+          "intervalSec": 10,
+          "label": "轮转时：炎热超过 100 层时，每层对敌方施加 3 层灼烧（不消耗炎热）。",
+          "activationRequirements": {
+            "buffStackThresholds": [
+              {
+                "buffId": "heat",
+                "comparator": "atLeast",
+                "count": 101
+              }
+            ]
+          }
+        },
+        "executors": [
+          {
+            "trigger": "onPeriodicPulse",
+            "type": "applyBuff",
+            "buffId": "burning",
+            "countPerSourceBuffStack": {
+              "buffId": "heat",
+              "valuePerStack": 3
+            },
+            "targetActor": "enemy",
+            "polarity": "detrimental",
+            "executionStage": "rootSettlement",
+            "support": "battleOnly"
           }
         ]
       }

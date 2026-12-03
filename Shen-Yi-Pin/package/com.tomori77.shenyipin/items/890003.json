@@ -33,28 +33,47 @@
     },
     "effectList": [
       {
+        "id": "syp-890003-e1",
         "kind": "eventEffect",
-        "label": "长按释放，消耗 9 层露水，<battle>对敌方造成 35 点伤害 ×3 次</battle>，自身全部道具加速 10 秒，<battle>对敌方施加 9 层乱流</battle>",
+        "label": "长按释放：消耗 9 层露水，对敌方造成 35 点伤害 3 次，使自身全部道具加速 10 秒，对敌方施加 9 层乱流。",
+        "active": {
+          "cooldownSec": 10
+        },
+        "activationRequirements": {
+          "buffStackThresholds": [
+            {
+              "buffId": "dew",
+              "comparator": "atLeast",
+              "count": 9
+            }
+          ]
+        },
         "executors": [
           {
             "trigger": "onActiveSpellCast",
             "type": "damageHealth",
             "amount": 35,
             "repeatCount": 3,
-            "consumeSourceBuffStacksPerTriggeredDamage": {
-              "buffId": "dew",
-              "requiredStacks": 9,
-              "maxStacks": 9
-            }
+            "targetActor": "enemy",
+            "support": "battleOnly"
+          },
+          {
+            "trigger": "onActiveSpellCast",
+            "type": "consumeBuffStacks",
+            "sourceBuffId": "dew",
+            "requiredStacks": 9,
+            "maxStacks": 9,
+            "support": "battleOnly"
           },
           {
             "trigger": "onActiveSpellCast",
             "type": "itemRuntimeStatus",
-            "amount": 9007199254740991,
             "itemRuntimeStatus": "haste",
+            "amount": 1,
             "targetActor": "self",
             "targetSelection": "all",
-            "durationSec": 10
+            "durationSec": 10,
+            "support": "battleOnly"
           },
           {
             "trigger": "onActiveSpellCast",
@@ -64,11 +83,7 @@
             "targetActor": "enemy",
             "support": "battleOnly"
           }
-        ],
-        "active": {
-          "cooldownSec": 10
-        },
-        "id": "syp-890003-e1"
+        ]
       }
     ]
   }

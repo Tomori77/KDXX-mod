@@ -1,15 +1,15 @@
 {
   "id": "com.tomori77.shenyipin",
   "name": "神一品",
-  "version": "1.6.0",
+  "version": "2.0.0",
   "modApiVersion": 2,
   "saveCompatibility": {
     "compatibleFrom": ">=1.4.0 <2.0.0",
-    "contentRevision": 5
+    "contentRevision": 6
   },
   "enabled": true,
   "author": "Tomori77",
-  "description": "神一品·功法系列：已收录水属性《沧溟帝水经·残卷》与火属性《荧惑烬火典·残卷》两部功法，各 6 重境界、各 9 门配套招式。",
+  "description": "神一品·功法系列：水、火两部功法各 5 重境界、8 门配套招式，共 16 式。",
   "domains": {
     "items": {
       "schemaVersion": 10,

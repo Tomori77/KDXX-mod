@@ -28,69 +28,61 @@
       "sourceScriptureNumericId": 190001,
       "unlockLayer": 4,
       "rewardKind": "choice",
-      "triggerMode": "conditional",
+      "triggerMode": "active",
       "role": "support"
     },
     "effectList": [
       {
-        "kind": "triggered",
-        "label": "水属性招式释放后，冻结敌方最大道具 3 秒",
-        "triggeredEffect": {
-          "trigger": "onActiveSpellCast",
-          "type": "itemRuntimeStatus",
-          "itemRuntimeStatus": "freeze",
-          "durationSec": 3,
-          "targetActor": "enemy",
-          "targetScope": "enemyLargest",
-          "amount": 1,
-          "support": "battleOnly",
-          "eventSource": {
-            "target": {
-              "type": "any"
-            },
-            "filter": {
-              "categories": [
-                "spell"
-              ],
-              "elements": [
-                "water"
-              ]
-            }
-          }
+        "id": "syp-890006-e1",
+        "kind": "eventEffect",
+        "label": "长按释放：消耗自身全部露水，冻结敌方最大道具 3 秒，并使自身水属性道具加速 1 秒。",
+        "active": {
+          "cooldownSec": 12
         },
-        "id": "syp-890006-e1"
-      },
-      {
-        "kind": "triggered",
-        "label": "水属性招式释放后，自身水属性道具加速 1 秒",
-        "triggeredEffect": {
-          "trigger": "onActiveSpellCast",
-          "type": "itemRuntimeStatus",
-          "itemRuntimeStatus": "haste",
-          "durationSec": 1,
-          "targetActor": "self",
-          "targetScope": "selfAll",
-          "targetFilter": {
-            "elements": [
-              "water"
-            ]
+        "activationRequirements": {
+          "buffStackThresholds": [
+            {
+              "buffId": "dew",
+              "comparator": "atLeast",
+              "count": 1
+            }
+          ]
+        },
+        "executors": [
+          {
+            "trigger": "onActiveSpellCast",
+            "type": "consumeBuffStacks",
+            "sourceBuffId": "dew",
+            "consumeRatio": 1,
+            "consumeRounding": "floor",
+            "support": "battleOnly"
           },
-          "amount": 1,
-          "eventSource": {
-            "target": {
-              "type": "any"
-            },
-            "filter": {
-              "categories": [
-                "spell"
-              ],
+          {
+            "trigger": "onActiveSpellCast",
+            "type": "itemRuntimeStatus",
+            "itemRuntimeStatus": "freeze",
+            "amount": 1,
+            "targetActor": "enemy",
+            "targetScope": "enemyLargest",
+            "durationSec": 3,
+            "support": "battleOnly"
+          },
+          {
+            "trigger": "onActiveSpellCast",
+            "type": "itemRuntimeStatus",
+            "itemRuntimeStatus": "haste",
+            "amount": 1,
+            "targetActor": "self",
+            "targetScope": "selfAll",
+            "targetFilter": {
               "elements": [
                 "water"
               ]
-            }
+            },
+            "durationSec": 1,
+            "support": "battleOnly"
           }
-        },
-        "id": "syp-890006-e2"
+        ]
       }
     ]
   }

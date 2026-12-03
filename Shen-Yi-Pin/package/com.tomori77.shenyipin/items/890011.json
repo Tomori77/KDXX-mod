@@ -33,34 +33,32 @@
     },
     "effectList": [
       {
+        "id": "syp-890011-e1",
         "kind": "eventEffect",
-        "label": "长按释放：消耗 5 层炎热，对敌方造成 50 点伤害，并按敌方每层灼烧额外造成 1 点伤害；每有 1 件相邻火属性道具，额外释放一次",
+        "label": "长按释放：每有相邻火/木属性道具时额外释放一次，每次消耗 5 层炎热，对敌方造成 50 点伤害。",
+        "active": {
+          "cooldownSec": 5
+        },
         "executors": [
           {
             "trigger": "onActiveSpellCast",
             "type": "damageHealth",
             "amount": 50,
             "targetActor": "enemy",
-            "amountPerTargetBuffStack": {
-              "buffId": "burning",
-              "valuePerStack": 1
-            },
             "additionalExecutionsPerAdjacentMatchingItem": {
               "elements": [
-                "fire"
+                "fire",
+                "wood"
               ]
             },
             "consumeSourceBuffStacksPerTriggeredDamage": {
               "buffId": "heat",
               "requiredStacks": 5,
               "maxStacks": 5
-            }
+            },
+            "support": "battleOnly"
           }
-        ],
-        "active": {
-          "cooldownSec": 5
-        },
-        "id": "syp-890011-e1"
+        ]
       }
     ]
   }

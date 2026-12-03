@@ -45,10 +45,6 @@
       "toNumericId": 890008
     },
     {
-      "fromNumericId": 890009,
-      "toNumericId": 890009
-    },
-    {
       "fromNumericId": 890010,
       "toNumericId": 890010
     },
@@ -79,10 +75,6 @@
     {
       "fromNumericId": 890017,
       "toNumericId": 890017
-    },
-    {
-      "fromNumericId": 890018,
-      "toNumericId": 890018
     }
   ]
 }

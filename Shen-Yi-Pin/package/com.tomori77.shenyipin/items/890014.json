@@ -33,11 +33,12 @@
     },
     "effectList": [
       {
+        "id": "syp-890014-e1",
         "kind": "periodicPulse",
-        "label": "轮转时：对敌造成其灼烧层数×20 伤害，并抽取其灼烧层数×2 的体力（不消耗灼烧）",
+        "label": "轮转时：对敌方造成灼烧层数×20 的伤害，并抽取其灼烧层数×2 的体力（不消耗灼烧）。",
         "periodicPulse": {
           "intervalSec": 15,
-          "label": "轮转时：对敌造成其灼烧层数×20 伤害，并抽取其灼烧层数×2 的体力（不消耗灼烧）",
+          "label": "轮转时：对敌方造成灼烧层数×20 的伤害，并抽取其灼烧层数×2 的体力（不消耗灼烧）。",
           "damageHealth": {
             "target": "enemy",
             "amount": 0,
@@ -54,15 +55,15 @@
               "valuePerStack": 2
             }
           }
-        },
-        "id": "syp-890014-e1"
+        }
       },
       {
+        "id": "syp-890014-e2",
         "kind": "periodicPulse",
-        "label": "轮转时：抽取敌方其灼烧层数×2 的法力（不消耗灼烧）",
+        "label": "轮转时：抽取敌方灼烧层数×2 的法力（不消耗灼烧）。",
         "periodicPulse": {
           "intervalSec": 15,
-          "label": "轮转时：抽取敌方其灼烧层数×2 的法力（不消耗灼烧）",
+          "label": "轮转时：抽取敌方灼烧层数×2 的法力（不消耗灼烧）。",
           "drainPrimaryStat": {
             "target": "enemy",
             "stat": "mana",
@@ -71,8 +72,7 @@
               "valuePerStack": 2
             }
           }
-        },
-        "id": "syp-890014-e2"
+        }
       }
     ]
   }

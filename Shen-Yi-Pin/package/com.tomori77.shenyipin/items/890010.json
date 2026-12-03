@@ -33,48 +33,48 @@
     },
     "effectList": [
       {
+        "id": "syp-890010-e1",
         "kind": "periodicPulse",
-        "label": "炎热≤80：增加 30 层炎热",
+        "label": "轮转时：再生少于 20 层时，增加 20 层炎热。",
         "periodicPulse": {
           "intervalSec": 6,
-          "label": "炎热≤80：增加 30 层炎热",
+          "label": "轮转时：再生少于 20 层时，增加 20 层炎热。",
           "activationRequirements": {
             "buffStackThresholds": [
               {
-                "buffId": "heat",
+                "buffId": "regeneration",
                 "comparator": "atMost",
-                "count": 80
+                "count": 19
               }
             ]
           }
         },
-        "id": "syp-890010-e1",
         "executors": [
           {
             "trigger": "onPeriodicPulse",
             "type": "applyBuff",
             "buffId": "heat",
-            "count": 30
+            "count": 20
           }
         ]
       },
       {
+        "id": "syp-890010-e2",
         "kind": "periodicPulse",
-        "label": "炎热≥81：增加 40 层炎热，对敌方施加 10 层灼烧",
+        "label": "轮转时：再生超过 80 层时，增加 40 层炎热，对敌方施加 15 层灼烧。",
         "periodicPulse": {
           "intervalSec": 6,
-          "label": "炎热≥81：增加 40 层炎热，对敌方施加 10 层灼烧",
+          "label": "轮转时：再生超过 80 层时，增加 40 层炎热，对敌方施加 15 层灼烧。",
           "activationRequirements": {
             "buffStackThresholds": [
               {
-                "buffId": "heat",
+                "buffId": "regeneration",
                 "comparator": "atLeast",
                 "count": 81
               }
             ]
           }
         },
-        "id": "syp-890010-e2",
         "executors": [
           {
             "trigger": "onPeriodicPulse",
@@ -86,9 +86,10 @@
             "trigger": "onPeriodicPulse",
             "type": "applyBuff",
             "buffId": "burning",
-            "count": 10,
+            "count": 15,
             "targetActor": "enemy",
-            "polarity": "detrimental"
+            "polarity": "detrimental",
+            "support": "battleOnly"
           }
         ]
       }
