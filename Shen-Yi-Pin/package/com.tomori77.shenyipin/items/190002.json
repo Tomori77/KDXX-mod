@@ -70,7 +70,8 @@
                     }
                   }
                 ]
-              }
+              },
+              "breakthroughCooldownSec": 15
             },
             {
               "effects": {
