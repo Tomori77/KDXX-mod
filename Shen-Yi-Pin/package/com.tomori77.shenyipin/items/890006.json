@@ -35,7 +35,7 @@
       {
         "id": "syp-890006-e1",
         "kind": "triggered",
-        "label": "单次获得超过 30 层露水时，自身露水层数上限 +10，并对敌方造成其露水层数×2 的伤害。",
+        "label": "单次获得超过 30 层露水时，自身露水层数上限 +2，并对敌方造成其露水层数×2 的伤害。",
         "triggeredEffect": {
           "trigger": "onBuffGain",
           "eventBuffId": "dew",
@@ -63,7 +63,7 @@
             "minEventBuffGain": 31,
             "type": "increaseBuffStackCap",
             "buffId": "dew",
-            "delta": 10,
+            "delta": 2,
             "support": "common"
           }
         ]
