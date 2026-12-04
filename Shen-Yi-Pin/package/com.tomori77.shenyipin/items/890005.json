@@ -4,7 +4,7 @@
     "numericId": 890005,
     "iconBasename": "shenyipin-wanliu-chengbing",
     "name": "万流成冰",
-    "description": "沧溟帝水经第五层招式。万流归一，尽作寒冰，凝敌于阵。",
+    "description": "沧溟帝水经第四层招式。万流归一，尽作寒冰，凝敌于阵前。",
     "isPublished": true,
     "isObtainable": true,
     "category": "spell",
@@ -31,24 +31,33 @@
     },
     "spell": {
       "sourceScriptureNumericId": 190001,
-      "unlockLayer": 5,
+      "unlockLayer": 4,
       "rewardKind": "choice",
       "triggerMode": "active",
-      "role": "control",
-      "activeCast": {
-        "cooldownSec": 16
-      }
+      "role": "control"
     },
     "effectList": [
       {
-        "kind": "effectNote",
-        "label": "长按释放，<battle>冻结敌方全部道具 5 秒，消耗敌方 50% 露水，对敌方施加 30 层乱流</battle>，自身获得 100 层寒冷",
+        "id": "syp-890005-e1",
+        "kind": "eventEffect",
+        "label": "长按释放：消耗自身一半寒冷（向下取整），冻结敌方全部道具 5 秒，并消耗敌方全部露水与寒冷。",
+        "active": {
+          "cooldownSec": 16
+        },
         "executors": [
           {
             "trigger": "onActiveSpellCast",
+            "type": "consumeBuffStacks",
+            "sourceBuffId": "cold",
+            "consumeRatio": 0.5,
+            "consumeRounding": "floor",
+            "support": "battleOnly"
+          },
+          {
+            "trigger": "onActiveSpellCast",
             "type": "itemRuntimeStatus",
-            "amount": 9007199254740991,
             "itemRuntimeStatus": "freeze",
+            "amount": 1,
             "targetActor": "enemy",
             "targetSelection": "all",
             "durationSec": 5,
@@ -59,24 +68,18 @@
             "type": "consumeBuffStacks",
             "sourceBuffId": "dew",
             "consumeTargetActor": "enemy",
-            "consumeRatio": 0.5,
+            "consumeRatio": 1,
             "consumeRounding": "floor",
             "support": "battleOnly"
           },
           {
             "trigger": "onActiveSpellCast",
-            "type": "buffGain",
-            "buffId": "turbulence",
-            "amount": 30,
-            "targetActor": "enemy",
+            "type": "consumeBuffStacks",
+            "sourceBuffId": "cold",
+            "consumeTargetActor": "enemy",
+            "consumeRatio": 1,
+            "consumeRounding": "floor",
             "support": "battleOnly"
-          },
-          {
-            "trigger": "onActiveSpellCast",
-            "type": "buffGain",
-            "buffId": "cold",
-            "amount": 100,
-            "targetActor": "self"
           }
         ]
       }

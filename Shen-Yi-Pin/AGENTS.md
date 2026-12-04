@@ -1,5 +1,7 @@
 # Pocket Cultivation AI Mod 工程约束
 
+> **开工先读 `docs\PROJECT.md`。**
+
 本目录是独立开发工程。只允许把 `package/<mod-id>/` 部署为成品 Mod；工程文档、工具、验证报告、缓存和 SDK 不得复制进游戏 Mods 目录。
 
 ## 开始前

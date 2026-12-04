@@ -2,9 +2,9 @@
   "mode": "add",
   "item": {
     "numericId": 890008,
-    "iconBasename": "shenyipin-cangming-tuna",
-    "name": "沧溟吐纳",
-    "description": "沧溟帝水经第五层招式。吐纳之间，露自四方生，修自周身长。",
+    "iconBasename": "shenyipin-cangming-huashui",
+    "name": "沧溟化水",
+    "description": "沧溟帝水经第五层招式。身与境同化，凡水皆为我用。",
     "isPublished": true,
     "isObtainable": true,
     "category": "spell",
@@ -13,16 +13,9 @@
     "shape": [
       [
         1,
-        1,
         1
       ],
       [
-        1,
-        1,
-        1
-      ],
-      [
-        1,
         1,
         1
       ]
@@ -40,39 +33,63 @@
       "sourceScriptureNumericId": 190001,
       "unlockLayer": 5,
       "rewardKind": "choice",
-      "triggerMode": "active",
-      "role": "support",
-      "activeCast": {
-        "cooldownSec": 10
-      }
+      "triggerMode": "rotation",
+      "role": "control"
     },
     "effectList": [
       {
-        "kind": "effectNote",
-        "label": "长按释放：10 秒内所有修为获取 +100%（×2）",
+        "id": "syp-890008-e1",
+        "kind": "periodicPulse",
+        "label": "轮转时：每有 1 件相邻水属性道具，自身获得 10 层露水、1 层闪避、1 层敏捷，对敌方施加 10 层冰霜与 5 层乱流。",
+        "periodicPulse": {
+          "intervalSec": 12,
+          "label": "轮转时：每有 1 件相邻水属性道具，自身获得 10 层露水、1 层闪避、1 层敏捷，对敌方施加 10 层冰霜与 5 层乱流。",
+          "scaling": {
+            "mode": "count",
+            "source": "adjacentItems",
+            "elements": [
+              "water"
+            ]
+          }
+        },
         "executors": [
           {
-            "trigger": "onActiveSpellCast",
-            "type": "temporaryAllCultivationGainMultiplier",
-            "amount": 2,
-            "durationSec": 10,
-            "support": "cultivationOnly"
+            "trigger": "onPeriodicPulse",
+            "type": "applyBuff",
+            "buffId": "dew",
+            "count": 10
+          },
+          {
+            "trigger": "onPeriodicPulse",
+            "type": "applyBuff",
+            "buffId": "dodge",
+            "count": 1
+          },
+          {
+            "trigger": "onPeriodicPulse",
+            "type": "applyBuff",
+            "buffId": "agile",
+            "count": 1
+          },
+          {
+            "trigger": "onPeriodicPulse",
+            "type": "applyBuff",
+            "buffId": "frost",
+            "count": 10,
+            "targetActor": "enemy",
+            "polarity": "detrimental",
+            "support": "battleOnly"
+          },
+          {
+            "trigger": "onPeriodicPulse",
+            "type": "applyBuff",
+            "buffId": "turbulence",
+            "count": 5,
+            "targetActor": "enemy",
+            "polarity": "detrimental",
+            "support": "battleOnly"
           }
         ]
-      },
-      {
-        "kind": "passive",
-        "label": "所有道具获得露水时，额外获得 10 层露水",
-        "passiveEffect": {
-          "type": "buffGainMirror",
-          "sourceBuffId": "dew",
-          "targetBuffId": "dew",
-          "countPerGain": 10,
-          "sourceTarget": {
-            "type": "any"
-          },
-          "label": "所有道具获得露水时，额外获得 10 层露水"
-        }
       }
     ]
   }

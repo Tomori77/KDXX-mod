@@ -33,38 +33,50 @@
     },
     "effectList": [
       {
+        "id": "syp-890015-e1",
         "kind": "periodicPulse",
-        "label": "轮转时：每层炎热获取 5 再生、1 气血、1 体力、1 蓝量（不消耗炎热）",
+        "label": "轮转时：消耗自身一半炎热，每层炎热获得 3 层再生、恢复 2 点气血，并使自身全部道具加速 3 秒。",
         "periodicPulse": {
-          "intervalSec": 10,
-          "label": "轮转时：每层炎热获取 5 再生、1 气血、1 体力、1 蓝量（不消耗炎热）",
-          "buffGains": [
+          "intervalSec": 9,
+          "label": "轮转时：消耗自身一半炎热，每层炎热获得 3 层再生、恢复 2 点气血，并使自身全部道具加速 3 秒。"
+        },
+        "activationRequirements": {
+          "buffStackThresholds": [
             {
-              "buffId": "regeneration",
-              "countPerSourceBuffStack": {
-                "buffId": "heat",
-                "valuePerStack": 5
-              }
+              "buffId": "heat",
+              "comparator": "atLeast",
+              "count": 1
             }
-          ],
-          "primaryStatGainsPerBuffStack": {
-            "buffId": "heat",
-            "gains": [
-              {
-                "stat": "health",
-                "valuePerStack": 1
-              },
-              {
-                "stat": "stamina",
-                "valuePerStack": 1
-              },
-              {
-                "stat": "mana",
-                "valuePerStack": 1
-              }
-            ]
+          ]
+        },
+        "executors": [
+          {
+            "trigger": "onPeriodicPulse",
+            "type": "consumeBuffStacks",
+            "sourceBuffId": "heat",
+            "consumeRatio": 0.5,
+            "consumeRounding": "floor",
+            "selfBuffGainPerStack": {
+              "buffId": "regeneration",
+              "countPerStack": 3
+            },
+            "primaryStatGainPerStack": {
+              "stat": "health",
+              "amount": 2
+            },
+            "support": "battleOnly"
+          },
+          {
+            "trigger": "onPeriodicPulse",
+            "type": "itemRuntimeStatus",
+            "itemRuntimeStatus": "haste",
+            "amount": 1,
+            "targetActor": "self",
+            "durationSec": 3,
+            "support": "battleOnly",
+            "targetScope": "selfAll"
           }
-        }
+        ]
       }
     ]
   }

@@ -4,7 +4,7 @@
     "numericId": 890006,
     "iconBasename": "shenyipin-cangming-xiao",
     "name": "沧溟啸",
-    "description": "沧溟帝水经第四层招式。长啸引潮，寒随声至，敌阵为之凝滞。",
+    "description": "沧溟帝水经第四层招式。长啸引潮，露涌则伤敌。",
     "isPublished": true,
     "isObtainable": true,
     "category": "spell",
@@ -33,62 +33,40 @@
     },
     "effectList": [
       {
+        "id": "syp-890006-e1",
         "kind": "triggered",
-        "label": "水属性招式释放后，冻结敌方最大道具 3 秒",
+        "label": "单次获得超过 30 层露水时，自身露水层数上限 +2，并对敌方造成其露水层数×2 的伤害。",
         "triggeredEffect": {
-          "trigger": "onActiveSpellCast",
-          "type": "itemRuntimeStatus",
-          "itemRuntimeStatus": "freeze",
-          "durationSec": 3,
-          "targetActor": "enemy",
-          "targetScope": "enemyLargest",
-          "amount": 1,
-          "support": "battleOnly",
-          "eventSource": {
-            "target": {
-              "type": "any"
-            },
-            "filter": {
-              "categories": [
-                "spell"
-              ],
-              "elements": [
-                "water"
-              ]
-            }
-          }
-        }
-      },
-      {
-        "kind": "triggered",
-        "label": "水属性招式释放后，自身水属性道具加速 1 秒",
-        "triggeredEffect": {
-          "trigger": "onActiveSpellCast",
-          "type": "itemRuntimeStatus",
-          "itemRuntimeStatus": "haste",
-          "durationSec": 1,
-          "targetActor": "self",
-          "targetScope": "selfAll",
-          "targetFilter": {
-            "elements": [
-              "water"
-            ]
+          "trigger": "onBuffGain",
+          "eventBuffId": "dew",
+          "minEventBuffGain": 31,
+          "type": "battleDamageHealth",
+          "amount": 0,
+          "amountExpression": {
+            "terms": [
+              {
+                "buffId": "dew",
+                "source": "buffStacks",
+                "targetActor": "enemy",
+                "multiplier": 2
+              }
+            ],
+            "rounding": "floor"
           },
-          "amount": 1,
-          "eventSource": {
-            "target": {
-              "type": "any"
-            },
-            "filter": {
-              "categories": [
-                "spell"
-              ],
-              "elements": [
-                "water"
-              ]
-            }
+          "targetActor": "enemy",
+          "support": "battleOnly"
+        },
+        "executors": [
+          {
+            "trigger": "onBuffGain",
+            "eventBuffId": "dew",
+            "minEventBuffGain": 31,
+            "type": "increaseBuffStackCap",
+            "buffId": "dew",
+            "delta": 2,
+            "support": "common"
           }
-        }
+        ]
       }
     ]
   }

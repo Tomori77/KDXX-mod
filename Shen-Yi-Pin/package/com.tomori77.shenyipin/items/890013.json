@@ -38,18 +38,16 @@
     },
     "effectList": [
       {
+        "id": "syp-890013-e1",
         "kind": "triggered",
-        "label": "周围火属性道具造成伤害时，对敌方施加自身炎热层数一半的灼烧",
+        "label": "周围火属性道具使用时，对敌方施加 5 层灼烧。",
         "triggeredEffect": {
-          "trigger": "onBattleHealthDamageDealt",
+          "trigger": "onItemUse",
           "type": "applyBuff",
           "buffId": "burning",
+          "count": 5,
           "targetActor": "enemy",
           "polarity": "detrimental",
-          "countPerSourceBuffStack": {
-            "buffId": "heat",
-            "countPerStack": 0.5
-          },
           "support": "battleOnly",
           "eventSource": {
             "target": {
@@ -64,24 +62,23 @@
         }
       },
       {
+        "id": "syp-890013-e2",
         "kind": "triggered",
-        "label": "火属性招式释放时，对敌方随机一件道具减速 3 秒",
+        "label": "周围火属性道具使用时，使敌方随机一件道具减速 3 秒。",
         "triggeredEffect": {
-          "trigger": "onActiveSpellCast",
+          "trigger": "onItemUse",
           "type": "itemRuntimeStatus",
           "itemRuntimeStatus": "slow",
           "durationSec": 3,
           "targetActor": "enemy",
           "targetScope": "enemyRandom",
           "amount": 1,
+          "support": "battleOnly",
           "eventSource": {
             "target": {
-              "type": "any"
+              "type": "adjacent"
             },
             "filter": {
-              "categories": [
-                "spell"
-              ],
               "elements": [
                 "fire"
               ]

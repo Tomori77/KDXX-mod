@@ -38,11 +38,24 @@
     },
     "effectList": [
       {
+        "id": "syp-890016-e1",
         "kind": "periodicPulse",
-        "label": "轮转时：消耗敌方 90% 的凝金与护甲",
+        "label": "轮转时：消耗敌方 50% 的凝金、护甲与坚硬，使敌方所有武器冻结 5 秒。",
         "periodicPulse": {
           "intervalSec": 16,
-          "label": "轮转时：消耗敌方 90% 的凝金与护甲"
+          "label": "轮转时：消耗敌方 50% 的凝金、护甲与坚硬，使敌方所有武器冻结 5 秒。",
+          "itemRuntimeStatusEffects": [
+            {
+              "itemRuntimeStatus": "freeze",
+              "durationSec": 5,
+              "targetScope": "enemyAll",
+              "targetFilter": {
+                "features": [
+                  "weapon"
+                ]
+              }
+            }
+          ]
         },
         "executors": [
           {
@@ -50,7 +63,7 @@
             "type": "consumeBuffStacks",
             "sourceBuffId": "condensedMetal",
             "consumeTargetActor": "enemy",
-            "consumeRatio": 0.9,
+            "consumeRatio": 0.5,
             "consumeRounding": "floor",
             "support": "battleOnly"
           },
@@ -59,28 +72,20 @@
             "type": "consumeBuffStacks",
             "sourceBuffId": "armor",
             "consumeTargetActor": "enemy",
-            "consumeRatio": 0.9,
+            "consumeRatio": 0.5,
+            "consumeRounding": "floor",
+            "support": "battleOnly"
+          },
+          {
+            "trigger": "onPeriodicPulse",
+            "type": "consumeBuffStacks",
+            "sourceBuffId": "sturdy",
+            "consumeTargetActor": "enemy",
+            "consumeRatio": 0.5,
             "consumeRounding": "floor",
             "support": "battleOnly"
           }
         ]
-      },
-      {
-        "kind": "periodicPulse",
-        "label": "轮转时：获取自身炎热层数 30% 的引雷（不消耗炎热）",
-        "periodicPulse": {
-          "intervalSec": 16,
-          "label": "轮转时：获取自身炎热层数 30% 的引雷（不消耗炎热）",
-          "buffGains": [
-            {
-              "buffId": "lightningCharge",
-              "countPerSourceBuffStack": {
-                "buffId": "heat",
-                "valuePerStack": 0.3
-              }
-            }
-          ]
-        }
       }
     ]
   }

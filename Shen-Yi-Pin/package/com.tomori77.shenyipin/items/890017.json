@@ -2,9 +2,9 @@
   "mode": "add",
   "item": {
     "numericId": 890017,
-    "iconBasename": "shenyipin-fire-chiyan-tuna",
-    "name": "赤炎吐纳",
-    "description": "荧惑烬火典第五层招式。吐纳之间，炎息归元。",
+    "iconBasename": "shenyipin-fire-chiyan-huahuo",
+    "name": "赤炎化火",
+    "description": "荧惑烬火典第五层招式。赤炎化火，炎息附于每一次伤害；炎热炽盛时还能增幅所有道具的炎热与灼烧。",
     "isPublished": true,
     "isObtainable": true,
     "category": "spell",
@@ -13,9 +13,16 @@
     "shape": [
       [
         1,
+        1,
         1
       ],
       [
+        1,
+        1,
+        1
+      ],
+      [
+        1,
         1,
         1
       ]
@@ -33,38 +40,175 @@
       "sourceScriptureNumericId": 190002,
       "unlockLayer": 5,
       "rewardKind": "choice",
-      "triggerMode": "active",
-      "role": "support",
-      "activeCast": {
-        "cooldownSec": 10
-      }
+      "triggerMode": "conditional",
+      "role": "offense"
     },
     "effectList": [
       {
-        "kind": "effectNote",
-        "label": "长按释放：10 秒内所有修为获取 +200%（×3）",
+        "id": "syp-890017-e1",
+        "kind": "triggered",
+        "label": "对敌方造成伤害时，附加自身炎热层数的伤害。",
+        "triggeredEffect": {
+          "trigger": "onBattleHealthDamageDealt",
+          "type": "battleDamageHealth",
+          "amount": 0,
+          "amountPerSourceBuffStack": {
+            "buffId": "heat",
+            "valuePerStack": 1
+          },
+          "eventSource": {
+            "target": {
+              "type": "any"
+            }
+          },
+          "singletonByTemplate": true,
+          "support": "battleOnly"
+        }
+      },
+      {
+        "id": "syp-890017-e2",
+        "kind": "triggered",
+        "label": "每获取 50 层炎热：自身增加 15 层引雷、15 层护甲、10 层坚硬，对敌方施加 50 层禁疗、25 层麻痹。",
+        "triggeredEffect": {
+          "trigger": "onBuffGain",
+          "eventBuffId": "heat",
+          "type": "applyBuff",
+          "buffId": "lightningCharge",
+          "count": 15,
+          "targetActor": "self",
+          "support": "common",
+          "charge": {
+            "threshold": 50,
+            "source": {
+              "trigger": "onBuffGain",
+              "buffIds": [
+                "heat"
+              ]
+            }
+          }
+        },
         "executors": [
           {
-            "trigger": "onActiveSpellCast",
-            "type": "temporaryAllCultivationGainMultiplier",
-            "amount": 3,
-            "durationSec": 10,
-            "support": "cultivationOnly"
+            "trigger": "onBuffGain",
+            "eventBuffId": "heat",
+            "type": "applyBuff",
+            "buffId": "armor",
+            "count": 15,
+            "targetActor": "self",
+            "polarity": "beneficial",
+            "support": "common",
+            "charge": {
+              "threshold": 50,
+              "source": {
+                "trigger": "onBuffGain",
+                "buffIds": [
+                  "heat"
+                ]
+              }
+            }
+          },
+          {
+            "trigger": "onBuffGain",
+            "eventBuffId": "heat",
+            "type": "applyBuff",
+            "buffId": "sturdy",
+            "count": 10,
+            "targetActor": "self",
+            "polarity": "beneficial",
+            "support": "common",
+            "charge": {
+              "threshold": 50,
+              "source": {
+                "trigger": "onBuffGain",
+                "buffIds": [
+                  "heat"
+                ]
+              }
+            }
+          },
+          {
+            "trigger": "onBuffGain",
+            "eventBuffId": "heat",
+            "type": "applyBuff",
+            "buffId": "antiHeal",
+            "count": 50,
+            "targetActor": "enemy",
+            "polarity": "detrimental",
+            "support": "battleOnly",
+            "charge": {
+              "threshold": 50,
+              "source": {
+                "trigger": "onBuffGain",
+                "buffIds": [
+                  "heat"
+                ]
+              }
+            }
+          },
+          {
+            "trigger": "onBuffGain",
+            "eventBuffId": "heat",
+            "type": "applyBuff",
+            "buffId": "paralysis",
+            "count": 25,
+            "targetActor": "enemy",
+            "polarity": "detrimental",
+            "support": "battleOnly",
+            "charge": {
+              "threshold": 50,
+              "source": {
+                "trigger": "onBuffGain",
+                "buffIds": [
+                  "heat"
+                ]
+              }
+            }
           }
         ]
       },
       {
+        "id": "syp-890017-e3",
         "kind": "passive",
-        "label": "所有道具获得炎热时，额外获得 10 层炎热",
+        "label": "自身炎热超过 100 层时，所有道具获得的炎热层数 +10。",
         "passiveEffect": {
-          "type": "buffGainMirror",
-          "sourceBuffId": "heat",
-          "targetBuffId": "heat",
-          "countPerGain": 10,
-          "sourceTarget": {
-            "type": "any"
-          },
-          "label": "所有道具获得炎热时，额外获得 10 层炎热"
+          "type": "buffGainFlatModifier",
+          "buffId": "heat",
+          "value": 10,
+          "polarity": "beneficial",
+          "sourceDirections": [],
+          "label": "自身炎热超过 100 层时，所有道具获得的炎热层数 +10。",
+          "activationRequirements": {
+            "buffStackThresholds": [
+              {
+                "buffId": "heat",
+                "comparator": "atLeast",
+                "count": 101
+              }
+            ]
+          }
+        }
+      },
+      {
+        "id": "syp-890017-e4",
+        "kind": "passive",
+        "label": "自身炎热超过 100 层时，所有道具施加的灼烧层数 +15。",
+        "passiveEffect": {
+          "type": "buffGainFlatModifier",
+          "buffId": "burning",
+          "targetActor": "enemy",
+          "value": 15,
+          "polarity": "detrimental",
+          "sourceDirections": [],
+          "label": "自身炎热超过 100 层时，所有道具施加的灼烧层数 +15。",
+          "activationRequirements": {
+            "buffStackThresholds": [
+              {
+                "buffId": "heat",
+                "comparator": "atLeast",
+                "count": 101
+              }
+            ]
+          }
         }
       }
     ]

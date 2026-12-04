@@ -4,7 +4,7 @@
     "numericId": 890007,
     "iconBasename": "shenyipin-huisheng-jue",
     "name": "回生诀",
-    "description": "沧溟帝水经第四层招式。露盈则生，气随露复，绵绵不绝。",
+    "description": "沧溟帝水经第五层招式。露盈则生，气随露复，绵绵不绝。",
     "isPublished": true,
     "isObtainable": true,
     "category": "spell",
@@ -26,46 +26,67 @@
     },
     "spell": {
       "sourceScriptureNumericId": 190001,
-      "unlockLayer": 4,
+      "unlockLayer": 5,
       "rewardKind": "choice",
       "triggerMode": "rotation",
       "role": "support"
     },
     "effectList": [
       {
+        "id": "syp-890007-e1",
         "kind": "periodicPulse",
-        "label": "轮转时：每层露水回复 5 气血 / 3 体力 / 3 蓝量，并获得露水层数一半的再生（不消耗露水）",
+        "label": "轮转时：每层露水回复 4 点气血、2 点体力、2 点法力（不消耗露水）。",
         "periodicPulse": {
           "intervalSec": 10,
-          "label": "轮转时：每层露水回复 5 气血 / 3 体力 / 3 蓝量，并获得露水层数一半的再生（不消耗露水）",
-          "primaryStatGainPerBuffStack": {
-            "buffId": "dew",
+          "label": "轮转时：每层露水回复 4 点气血、2 点体力、2 点法力（不消耗露水）。"
+        },
+        "executors": [
+          {
+            "trigger": "onPeriodicPulse",
+            "type": "modifyPlayerPrimaryStat",
             "stat": "health",
-            "valuePerStack": 5
-          },
-          "primaryStatGainsPerBuffStack": {
-            "buffId": "dew",
-            "gains": [
-              {
-                "stat": "stamina",
-                "valuePerStack": 3
-              },
-              {
-                "stat": "mana",
-                "valuePerStack": 3
-              }
-            ]
-          },
-          "buffGains": [
-            {
-              "buffId": "regeneration",
-              "countPerSourceBuffStack": {
-                "buffId": "dew",
-                "valuePerStack": 0.5
-              }
+            "amountExpression": {
+              "terms": [
+                {
+                  "buffId": "dew",
+                  "multiplier": 4,
+                  "source": "buffStacks"
+                }
+              ],
+              "rounding": "floor"
             }
-          ]
-        }
+          },
+          {
+            "trigger": "onPeriodicPulse",
+            "type": "modifyPlayerPrimaryStat",
+            "stat": "stamina",
+            "amountExpression": {
+              "terms": [
+                {
+                  "buffId": "dew",
+                  "multiplier": 2,
+                  "source": "buffStacks"
+                }
+              ],
+              "rounding": "floor"
+            }
+          },
+          {
+            "trigger": "onPeriodicPulse",
+            "type": "modifyPlayerPrimaryStat",
+            "stat": "mana",
+            "amountExpression": {
+              "terms": [
+                {
+                  "buffId": "dew",
+                  "multiplier": 2,
+                  "source": "buffStacks"
+                }
+              ],
+              "rounding": "floor"
+            }
+          }
+        ]
       }
     ]
   }

@@ -1,13 +1,19 @@
-# Monorepo 本地临时内容，不纳入版本控制
-/mods-lab/
-/_tmp_main.js
-
-# docs 默认本地；仅提交 God-panel 文档
+# docs 默认本地，不入库（公共文档与 Mod 文档均本地维护）
 /docs/*
-!/docs/God-panel/
+/Shen-Yi-Pin/docs/
+
+# 本地 Mod 包备份，不入库
+/备份/
+
+# 公共工具中的大体积缓存 / 模型 / 虚拟环境，不入库
+/tools/Upload/
+/tools/BiRefNet_HR-matting/
 
 # 通用
 .DS_Store
 Thumbs.db
 *.log
-.workbuddy-ai
+*.bak
+*.tmp
+*.swp
+*~

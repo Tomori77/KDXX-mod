@@ -29,35 +29,69 @@
       "unlockLayer": 2,
       "rewardKind": "choice",
       "triggerMode": "active",
-      "role": "offense",
-      "activeCast": {
-        "cooldownSec": 5
-      }
+      "role": "offense"
     },
     "effectList": [
       {
-        "kind": "effectNote",
-        "label": "长按释放：消耗 5 层炎热，对敌方造成 50 点伤害，并按敌方每层灼烧额外造成 1 点伤害；每有 1 件相邻火属性道具，额外释放一次",
+        "id": "syp-890011-e1",
+        "kind": "eventEffect",
+        "label": "长按释放：每有相邻 1 件火属性道具额外释放 1 次，每有相邻 1 件木属性道具额外释放 2 次；每次消耗 5 层炎热，对敌方造成 50 点伤害。",
+        "active": {
+          "cooldownSec": 5
+        },
         "executors": [
           {
             "trigger": "onActiveSpellCast",
             "type": "damageHealth",
             "amount": 50,
             "targetActor": "enemy",
-            "amountPerTargetBuffStack": {
-              "buffId": "burning",
-              "valuePerStack": 1
-            },
-            "consumeSourceBuffStacks": {
-              "buffId": "heat",
-              "requiredStacks": 5,
-              "maxStacks": 5
-            },
             "additionalExecutionsPerAdjacentMatchingItem": {
               "elements": [
                 "fire"
               ]
-            }
+            },
+            "consumeSourceBuffStacksPerTriggeredDamage": {
+              "buffId": "heat",
+              "requiredStacks": 5,
+              "maxStacks": 5
+            },
+            "support": "battleOnly"
+          },
+          {
+            "trigger": "onActiveSpellCast",
+            "type": "damageHealth",
+            "amount": 50,
+            "targetActor": "enemy",
+            "repeatCount": 0,
+            "additionalExecutionsPerAdjacentMatchingItem": {
+              "elements": [
+                "wood"
+              ]
+            },
+            "consumeSourceBuffStacksPerTriggeredDamage": {
+              "buffId": "heat",
+              "requiredStacks": 5,
+              "maxStacks": 5
+            },
+            "support": "battleOnly"
+          },
+          {
+            "trigger": "onActiveSpellCast",
+            "type": "damageHealth",
+            "amount": 50,
+            "targetActor": "enemy",
+            "repeatCount": 0,
+            "additionalExecutionsPerAdjacentMatchingItem": {
+              "elements": [
+                "wood"
+              ]
+            },
+            "consumeSourceBuffStacksPerTriggeredDamage": {
+              "buffId": "heat",
+              "requiredStacks": 5,
+              "maxStacks": 5
+            },
+            "support": "battleOnly"
           }
         ]
       }

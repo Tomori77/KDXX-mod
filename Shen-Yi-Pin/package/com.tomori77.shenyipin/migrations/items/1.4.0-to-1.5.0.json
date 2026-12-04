@@ -1,0 +1,80 @@
+{
+  "schemaVersion": 2,
+  "sourceContentHash": "291005f53bd3343a2d96c63d4247a64c98348a28366c96d0970157fc82611b65",
+  "fromVersion": "1.4.0",
+  "toVersion": "1.5.0",
+  "renames": [
+    {
+      "fromNumericId": 190001,
+      "toNumericId": 190001
+    },
+    {
+      "fromNumericId": 190002,
+      "toNumericId": 190002
+    },
+    {
+      "fromNumericId": 890001,
+      "toNumericId": 890001
+    },
+    {
+      "fromNumericId": 890002,
+      "toNumericId": 890002
+    },
+    {
+      "fromNumericId": 890003,
+      "toNumericId": 890003
+    },
+    {
+      "fromNumericId": 890004,
+      "toNumericId": 890004
+    },
+    {
+      "fromNumericId": 890005,
+      "toNumericId": 890005
+    },
+    {
+      "fromNumericId": 890006,
+      "toNumericId": 890006
+    },
+    {
+      "fromNumericId": 890007,
+      "toNumericId": 890007
+    },
+    {
+      "fromNumericId": 890008,
+      "toNumericId": 890008
+    },
+    {
+      "fromNumericId": 890010,
+      "toNumericId": 890010
+    },
+    {
+      "fromNumericId": 890011,
+      "toNumericId": 890011
+    },
+    {
+      "fromNumericId": 890012,
+      "toNumericId": 890012
+    },
+    {
+      "fromNumericId": 890013,
+      "toNumericId": 890013
+    },
+    {
+      "fromNumericId": 890014,
+      "toNumericId": 890014
+    },
+    {
+      "fromNumericId": 890015,
+      "toNumericId": 890015
+    },
+    {
+      "fromNumericId": 890016,
+      "toNumericId": 890016
+    },
+    {
+      "fromNumericId": 890017,
+      "toNumericId": 890017
+    }
+  ]
+}

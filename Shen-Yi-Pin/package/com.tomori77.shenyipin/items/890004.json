@@ -4,7 +4,7 @@
     "numericId": 890004,
     "iconBasename": "shenyipin-bichao-yin",
     "name": "碧潮引",
-    "description": "沧溟帝水经第三层招式。潮生碧色，水盛则露、寒、甲皆盈。",
+    "description": "沧溟帝水经第三层招式。潮生碧色，水盛则露、再生与护甲皆盈。",
     "isPublished": true,
     "isObtainable": true,
     "category": "spell",
@@ -33,25 +33,12 @@
     },
     "effectList": [
       {
+        "id": "syp-890004-e1",
         "kind": "periodicPulse",
-        "label": "轮转时：每有 1 件相邻水属性道具，获得 10 层露水、10 层寒冷、10 层护甲",
+        "label": "轮转时：每有 1 件相邻水属性道具，获得 8 层露水、3 层再生、3 层护甲。",
         "periodicPulse": {
           "intervalSec": 8,
-          "label": "轮转时：每有 1 件相邻水属性道具，获得 10 层露水、10 层寒冷、10 层护甲",
-          "buffGains": [
-            {
-              "buffId": "dew",
-              "count": 10
-            },
-            {
-              "buffId": "cold",
-              "count": 10
-            },
-            {
-              "buffId": "armor",
-              "count": 10
-            }
-          ],
+          "label": "轮转时：每有 1 件相邻水属性道具，获得 8 层露水、3 层再生、3 层护甲。",
           "scaling": {
             "mode": "count",
             "source": "adjacentItems",
@@ -59,7 +46,27 @@
               "water"
             ]
           }
-        }
+        },
+        "executors": [
+          {
+            "trigger": "onPeriodicPulse",
+            "type": "applyBuff",
+            "buffId": "dew",
+            "count": 8
+          },
+          {
+            "trigger": "onPeriodicPulse",
+            "type": "applyBuff",
+            "buffId": "regeneration",
+            "count": 3
+          },
+          {
+            "trigger": "onPeriodicPulse",
+            "type": "applyBuff",
+            "buffId": "armor",
+            "count": 3
+          }
+        ]
       }
     ]
   }
