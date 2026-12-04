@@ -50,11 +50,14 @@
                 "fire"
               ]
             },
-            "consumeSourceBuffStacksPerTriggeredDamage": {
-              "buffId": "heat",
-              "requiredStacks": 5,
-              "maxStacks": 5
-            },
+            "consumeBuffStacks": [
+              {
+                "buffId": "heat",
+                "targetActor": "self",
+                "requiredStacks": 5,
+                "maxStacks": 5
+              }
+            ],
             "support": "battleOnly"
           },
           {
@@ -68,11 +71,14 @@
                 "wood"
               ]
             },
-            "consumeSourceBuffStacksPerTriggeredDamage": {
-              "buffId": "heat",
-              "requiredStacks": 5,
-              "maxStacks": 5
-            },
+            "consumeBuffStacks": [
+              {
+                "buffId": "heat",
+                "targetActor": "self",
+                "requiredStacks": 5,
+                "maxStacks": 5
+              }
+            ],
             "support": "battleOnly"
           },
           {
@@ -86,11 +92,14 @@
                 "wood"
               ]
             },
-            "consumeSourceBuffStacksPerTriggeredDamage": {
-              "buffId": "heat",
-              "requiredStacks": 5,
-              "maxStacks": 5
-            },
+            "consumeBuffStacks": [
+              {
+                "buffId": "heat",
+                "targetActor": "self",
+                "requiredStacks": 5,
+                "maxStacks": 5
+              }
+            ],
             "support": "battleOnly"
           }
         ]

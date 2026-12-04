@@ -64,7 +64,7 @@
               "stat": "health",
               "amount": 2
             },
-            "support": "battleOnly"
+            "support": "common"
           },
           {
             "trigger": "onPeriodicPulse",
@@ -72,9 +72,9 @@
             "itemRuntimeStatus": "haste",
             "amount": 1,
             "targetActor": "self",
+            "targetScope": "selfAll",
             "durationSec": 3,
-            "support": "battleOnly",
-            "targetScope": "selfAll"
+            "support": "common"
           }
         ]
       }
