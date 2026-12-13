@@ -1,11 +1,11 @@
 {
   "id": "com.tomori77.shenyipin",
   "name": "神一品",
-  "version": "2.3.2",
+  "version": "2.3.3",
   "modApiVersion": 2,
   "saveCompatibility": {
     "compatibleFrom": ">=1.4.0 <2.0.0",
-    "contentRevision": 15
+    "contentRevision": 16
   },
   "enabled": true,
   "author": "Tomori77",

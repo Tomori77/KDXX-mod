@@ -79,25 +79,25 @@
                   {
                     "id": "syp-190001-L2-e1",
                     "kind": "triggered",
-                    "label": "每获得 1 层露水，获得 6 点修为，露水满层时不再获得修为",
+                    "label": "每获得 1 层露水，获得 8 点修为，露水满层时不再获得修为",
                     "triggeredEffect": {
                       "trigger": "onBuffGain",
                       "eventBuffId": "dew",
                       "type": "gainCultivation",
                       "amount": 0,
-                      "amountPerEventBuffStack": 6
+                      "amountPerEventBuffStack": 8
                     }
                   },
                   {
                     "id": "syp-190001-L2-e2",
                     "kind": "triggered",
-                    "label": "每消耗 1 层露水，获得 6 点修为",
+                    "label": "每消耗 1 层露水，获得 8 点修为",
                     "triggeredEffect": {
                       "trigger": "onBuffConsumed",
                       "eventBuffId": "dew",
                       "type": "gainCultivation",
                       "amount": 0,
-                      "amountPerEventBuffStack": 6
+                      "amountPerEventBuffStack": 8
                     }
                   },
                   {
@@ -149,25 +149,25 @@
                   {
                     "id": "syp-190001-L3-e1",
                     "kind": "triggered",
-                    "label": "每获得 1 层露水，获得 8 点修为，露水满层时不再获得修为",
+                    "label": "每获得 1 层露水，获得 16 点修为，露水满层时不再获得修为",
                     "triggeredEffect": {
                       "trigger": "onBuffGain",
                       "eventBuffId": "dew",
                       "type": "gainCultivation",
                       "amount": 0,
-                      "amountPerEventBuffStack": 8
+                      "amountPerEventBuffStack": 16
                     }
                   },
                   {
                     "id": "syp-190001-L3-e2",
                     "kind": "triggered",
-                    "label": "每消耗 1 层露水，获得 8 点修为",
+                    "label": "每消耗 1 层露水，获得 16 点修为",
                     "triggeredEffect": {
                       "trigger": "onBuffConsumed",
                       "eventBuffId": "dew",
                       "type": "gainCultivation",
                       "amount": 0,
-                      "amountPerEventBuffStack": 8
+                      "amountPerEventBuffStack": 16
                     }
                   },
                   {
@@ -219,25 +219,25 @@
                   {
                     "id": "syp-190001-L4-e1",
                     "kind": "triggered",
-                    "label": "每获得 1 层露水，获得 10 点修为，露水满层时不再获得修为",
+                    "label": "每获得 1 层露水，获得 20 点修为，露水满层时不再获得修为",
                     "triggeredEffect": {
                       "trigger": "onBuffGain",
                       "eventBuffId": "dew",
                       "type": "gainCultivation",
                       "amount": 0,
-                      "amountPerEventBuffStack": 10
+                      "amountPerEventBuffStack": 20
                     }
                   },
                   {
                     "id": "syp-190001-L4-e2",
                     "kind": "triggered",
-                    "label": "每消耗 1 层露水，获得 10 点修为",
+                    "label": "每消耗 1 层露水，获得 20 点修为",
                     "triggeredEffect": {
                       "trigger": "onBuffConsumed",
                       "eventBuffId": "dew",
                       "type": "gainCultivation",
                       "amount": 0,
-                      "amountPerEventBuffStack": 10
+                      "amountPerEventBuffStack": 20
                     }
                   },
                   {
@@ -289,25 +289,25 @@
                   {
                     "id": "syp-190001-L5-e1",
                     "kind": "triggered",
-                    "label": "每获得 1 层露水，获得 12 点修为，露水满层时不再获得修为",
+                    "label": "每获得 1 层露水，获得 20 点修为，露水满层时不再获得修为",
                     "triggeredEffect": {
                       "trigger": "onBuffGain",
                       "eventBuffId": "dew",
                       "type": "gainCultivation",
                       "amount": 0,
-                      "amountPerEventBuffStack": 12
+                      "amountPerEventBuffStack": 20
                     }
                   },
                   {
                     "id": "syp-190001-L5-e2",
                     "kind": "triggered",
-                    "label": "每消耗 1 层露水，获得 12 点修为",
+                    "label": "每消耗 1 层露水，获得 20 点修为",
                     "triggeredEffect": {
                       "trigger": "onBuffConsumed",
                       "eventBuffId": "dew",
                       "type": "gainCultivation",
                       "amount": 0,
-                      "amountPerEventBuffStack": 12
+                      "amountPerEventBuffStack": 20
                     }
                   },
                   {
