@@ -50,18 +50,21 @@
         "executors": [
           {
             "trigger": "onPeriodicPulse",
+            "executionStage": "rootSettlement",
             "type": "applyBuff",
             "buffId": "dew",
             "count": 8
           },
           {
             "trigger": "onPeriodicPulse",
+            "executionStage": "rootSettlement",
             "type": "applyBuff",
             "buffId": "regeneration",
             "count": 3
           },
           {
             "trigger": "onPeriodicPulse",
+            "executionStage": "rootSettlement",
             "type": "applyBuff",
             "buffId": "armor",
             "count": 3

@@ -35,7 +35,7 @@
       {
         "id": "syp-890002-e1",
         "kind": "eventEffect",
-        "label": "长按释放：消耗 3 层露水，对敌方造成 20 点伤害；若敌方带有冰霜，则造成 40 点伤害。",
+        "label": "长按释放：消耗 3 层露水，<battle>对敌方造成 20 点伤害；若敌方带有冰霜，则造成 40 点伤害</battle>。",
         "active": {
           "cooldownSec": 5
         },
@@ -67,7 +67,7 @@
             "sourceBuffId": "dew",
             "requiredStacks": 3,
             "maxStacks": 3,
-            "support": "battleOnly"
+            "support": "common"
           }
         ]
       }

@@ -4,7 +4,7 @@
     "numericId": 890001,
     "iconBasename": "shenyipin-yinlu",
     "name": "引露",
-    "description": "沧溟帝水经第二层招式。露水未满时，引气凝露。",
+    "description": "沧溟帝水经第二层招式。露水未满时引气凝露；露水充盈时凝露为霖、化霜伤敌。",
     "isPublished": true,
     "isObtainable": true,
     "category": "spell",
@@ -55,6 +55,43 @@
             "type": "applyBuff",
             "buffId": "dew",
             "count": 30
+          }
+        ]
+      },
+      {
+        "id": "syp-890001-e2",
+        "kind": "periodicPulse",
+        "label": "轮转时：露水超过 20 层时，获取 60 层露水，给予敌方 20 层冰霜。",
+        "periodicPulse": {
+          "intervalSec": 6,
+          "label": "轮转时：露水超过 20 层时，获取 60 层露水，给予敌方 20 层冰霜。",
+          "activationRequirements": {
+            "buffStackThresholds": [
+              {
+                "buffId": "dew",
+                "comparator": "atLeast",
+                "count": 21
+              }
+            ]
+          }
+        },
+        "executors": [
+          {
+            "trigger": "onPeriodicPulse",
+            "executionStage": "rootSettlement",
+            "type": "applyBuff",
+            "buffId": "dew",
+            "count": 60
+          },
+          {
+            "trigger": "onPeriodicPulse",
+            "executionStage": "rootSettlement",
+            "type": "applyBuff",
+            "buffId": "frost",
+            "count": 20,
+            "targetActor": "enemy",
+            "polarity": "detrimental",
+            "support": "battleOnly"
           }
         ]
       }

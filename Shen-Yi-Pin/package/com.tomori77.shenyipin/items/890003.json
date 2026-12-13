@@ -35,7 +35,7 @@
       {
         "id": "syp-890003-e1",
         "kind": "eventEffect",
-        "label": "长按释放：消耗 9 层露水，对敌方造成 35 点伤害 3 次，使自身全部道具加速 10 秒，对敌方施加 9 层乱流。",
+        "label": "长按释放：消耗 9 层露水，<battle>对敌方造成 35 点伤害 3 次，并施加 9 层乱流</battle>，使自身全部道具加速 10 秒。",
         "active": {
           "cooldownSec": 10
         },
@@ -63,17 +63,17 @@
             "sourceBuffId": "dew",
             "requiredStacks": 9,
             "maxStacks": 9,
-            "support": "battleOnly"
+            "support": "common"
           },
           {
             "trigger": "onActiveSpellCast",
             "type": "itemRuntimeStatus",
             "itemRuntimeStatus": "haste",
-            "amount": 1,
+            "amount": 9007199254740991,
             "targetActor": "self",
             "targetSelection": "all",
             "durationSec": 10,
-            "support": "battleOnly"
+            "support": "common"
           },
           {
             "trigger": "onActiveSpellCast",

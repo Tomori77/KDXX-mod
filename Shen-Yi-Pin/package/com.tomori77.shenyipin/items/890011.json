@@ -35,7 +35,7 @@
       {
         "id": "syp-890011-e1",
         "kind": "eventEffect",
-        "label": "长按释放：每有相邻 1 件火属性道具额外释放 1 次，每有相邻 1 件木属性道具额外释放 2 次；每次消耗 5 层炎热，对敌方造成 50 点伤害。",
+        "label": "长按释放：每有相邻 1 件火属性道具额外释放 1 次，每有相邻 1 件木属性道具额外释放 2 次；每次消耗 5 层炎热，<battle>对敌方造成 50 点伤害</battle>。",
         "active": {
           "cooldownSec": 5
         },
@@ -58,7 +58,7 @@
                 "maxStacks": 5
               }
             ],
-            "support": "battleOnly"
+            "support": "common"
           },
           {
             "trigger": "onActiveSpellCast",
@@ -79,7 +79,7 @@
                 "maxStacks": 5
               }
             ],
-            "support": "battleOnly"
+            "support": "common"
           },
           {
             "trigger": "onActiveSpellCast",
@@ -100,7 +100,7 @@
                 "maxStacks": 5
               }
             ],
-            "support": "battleOnly"
+            "support": "common"
           }
         ]
       }
