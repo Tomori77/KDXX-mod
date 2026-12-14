@@ -1,0 +1,292 @@
+{
+  "mode": "add",
+  "item": {
+    "numericId": 890053,
+    "iconBasename": "shenyipin-taiji-liangyi",
+    "name": "太极两仪图",
+    "description": "五纬轮转典第四层招式。混元所至，两仪相济：护甲坚壁益固，敌身轮印反哺气血。",
+    "isPublished": true,
+    "isObtainable": true,
+    "category": "spell",
+    "grade": "spirit",
+    "element": "none",
+    "baseElements": [
+      "metal",
+      "wood",
+      "water",
+      "fire",
+      "earth"
+    ],
+    "shape": [
+      [
+        1,
+        1
+      ],
+      [
+        1,
+        1
+      ]
+    ],
+    "tags": [
+      "shenyipin",
+      "fiveelements"
+    ],
+    "distribution": {
+      "channels": [
+        "scriptureSpellReward"
+      ]
+    },
+    "spell": {
+      "sourceScriptureNumericId": 190006,
+      "unlockLayer": 4,
+      "rewardKind": "choice",
+      "triggerMode": "conditional",
+      "role": "defense"
+    },
+    "effectList": [
+      {
+        "id": "syp-890053-e1",
+        "kind": "eventEffect",
+        "label": "每获取 1 层混元：获得 10 层护甲与 5 层坚硬；敌方每有 1 层轮印，回复 50 点气血、20 点体力与 20 点法力。",
+        "executors": [
+          {
+            "trigger": "onBuffGain",
+            "eventBuffId": "com.tomori77.shenyipin.core:hunyuan",
+            "eventActor": "self",
+            "type": "applyBuff",
+            "buffId": "armor",
+            "countPerEventBuffStack": 10,
+            "support": "common"
+          },
+          {
+            "trigger": "onBuffGain",
+            "eventBuffId": "com.tomori77.shenyipin.core:hunyuan",
+            "eventActor": "self",
+            "type": "applyBuff",
+            "buffId": "sturdy",
+            "countPerEventBuffStack": 5,
+            "support": "common"
+          },
+          {
+            "trigger": "onBuffGain",
+            "eventBuffId": "com.tomori77.shenyipin.core:hunyuan",
+            "eventActor": "self",
+            "type": "modifyPlayerPrimaryStat",
+            "stat": "health",
+            "delta": 0,
+            "support": "common",
+            "amountExpression": {
+              "constant": 0,
+              "rounding": "floor",
+              "terms": [
+                {
+                  "source": "buffStacks",
+                  "buffId": "com.tomori77.shenyipin.core:lunyin",
+                  "targetActor": "enemy",
+                  "multiplier": 50
+                }
+              ]
+            }
+          },
+          {
+            "trigger": "onBuffGain",
+            "eventBuffId": "com.tomori77.shenyipin.core:hunyuan",
+            "eventActor": "self",
+            "type": "modifyPlayerPrimaryStat",
+            "stat": "stamina",
+            "delta": 0,
+            "support": "common",
+            "amountExpression": {
+              "constant": 0,
+              "rounding": "floor",
+              "terms": [
+                {
+                  "source": "buffStacks",
+                  "buffId": "com.tomori77.shenyipin.core:lunyin",
+                  "targetActor": "enemy",
+                  "multiplier": 20
+                }
+              ]
+            }
+          },
+          {
+            "trigger": "onBuffGain",
+            "eventBuffId": "com.tomori77.shenyipin.core:hunyuan",
+            "eventActor": "self",
+            "type": "modifyPlayerPrimaryStat",
+            "stat": "mana",
+            "delta": 0,
+            "support": "common",
+            "amountExpression": {
+              "constant": 0,
+              "rounding": "floor",
+              "terms": [
+                {
+                  "source": "buffStacks",
+                  "buffId": "com.tomori77.shenyipin.core:lunyin",
+                  "targetActor": "enemy",
+                  "multiplier": 20
+                }
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "id": "syp-890053-hunyuan-cap-dew",
+        "kind": "passive",
+        "label": "周围道具获取混元时，露水层数上限 +10（至多 60）。",
+        "passiveEffect": {
+          "type": "buffStackCapBonus",
+          "buffId": "dew",
+          "value": 0,
+          "label": "周围道具获取混元时，露水层数上限 +10（至多 60）。"
+        },
+        "growth": {
+          "lifecycle": "singleGame",
+          "support": "common",
+          "trigger": "onBuffGain",
+          "eventBuffId": "com.tomori77.shenyipin.core:hunyuan",
+          "eventSource": {
+            "target": {
+              "type": "adjacent"
+            }
+          },
+          "bindings": [
+            {
+              "path": "passiveEffect.value",
+              "delta": 10,
+              "maxValue": 60,
+              "label": "露水层数上限",
+              "textOccurrence": 0
+            }
+          ]
+        }
+      },
+      {
+        "id": "syp-890053-hunyuan-cap-heat",
+        "kind": "passive",
+        "label": "周围道具获取混元时，炎热层数上限 +10（至多 60）。",
+        "passiveEffect": {
+          "type": "buffStackCapBonus",
+          "buffId": "heat",
+          "value": 0,
+          "label": "周围道具获取混元时，炎热层数上限 +10（至多 60）。"
+        },
+        "growth": {
+          "lifecycle": "singleGame",
+          "support": "common",
+          "trigger": "onBuffGain",
+          "eventBuffId": "com.tomori77.shenyipin.core:hunyuan",
+          "eventSource": {
+            "target": {
+              "type": "adjacent"
+            }
+          },
+          "bindings": [
+            {
+              "path": "passiveEffect.value",
+              "delta": 10,
+              "maxValue": 60,
+              "label": "炎热层数上限",
+              "textOccurrence": 0
+            }
+          ]
+        }
+      },
+      {
+        "id": "syp-890053-hunyuan-cap-regeneration",
+        "kind": "passive",
+        "label": "周围道具获取混元时，再生层数上限 +10（至多 60）。",
+        "passiveEffect": {
+          "type": "buffStackCapBonus",
+          "buffId": "regeneration",
+          "value": 0,
+          "label": "周围道具获取混元时，再生层数上限 +10（至多 60）。"
+        },
+        "growth": {
+          "lifecycle": "singleGame",
+          "support": "common",
+          "trigger": "onBuffGain",
+          "eventBuffId": "com.tomori77.shenyipin.core:hunyuan",
+          "eventSource": {
+            "target": {
+              "type": "adjacent"
+            }
+          },
+          "bindings": [
+            {
+              "path": "passiveEffect.value",
+              "delta": 10,
+              "maxValue": 60,
+              "label": "再生层数上限",
+              "textOccurrence": 0
+            }
+          ]
+        }
+      },
+      {
+        "id": "syp-890053-hunyuan-cap-condensedMetal",
+        "kind": "passive",
+        "label": "周围道具获取混元时，凝金层数上限 +10（至多 60）。",
+        "passiveEffect": {
+          "type": "buffStackCapBonus",
+          "buffId": "condensedMetal",
+          "value": 0,
+          "label": "周围道具获取混元时，凝金层数上限 +10（至多 60）。"
+        },
+        "growth": {
+          "lifecycle": "singleGame",
+          "support": "common",
+          "trigger": "onBuffGain",
+          "eventBuffId": "com.tomori77.shenyipin.core:hunyuan",
+          "eventSource": {
+            "target": {
+              "type": "adjacent"
+            }
+          },
+          "bindings": [
+            {
+              "path": "passiveEffect.value",
+              "delta": 10,
+              "maxValue": 60,
+              "label": "凝金层数上限",
+              "textOccurrence": 0
+            }
+          ]
+        }
+      },
+      {
+        "id": "syp-890053-hunyuan-cap-heavy",
+        "kind": "passive",
+        "label": "周围道具获取混元时，蓄势层数上限 +10（至多 60）。",
+        "passiveEffect": {
+          "type": "buffStackCapBonus",
+          "buffId": "heavy",
+          "value": 0,
+          "label": "周围道具获取混元时，蓄势层数上限 +10（至多 60）。"
+        },
+        "growth": {
+          "lifecycle": "singleGame",
+          "support": "common",
+          "trigger": "onBuffGain",
+          "eventBuffId": "com.tomori77.shenyipin.core:hunyuan",
+          "eventSource": {
+            "target": {
+              "type": "adjacent"
+            }
+          },
+          "bindings": [
+            {
+              "path": "passiveEffect.value",
+              "delta": 10,
+              "maxValue": 60,
+              "label": "蓄势层数上限",
+              "textOccurrence": 0
+            }
+          ]
+        }
+      }
+    ]
+  }
+}

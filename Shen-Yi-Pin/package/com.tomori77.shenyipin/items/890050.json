@@ -1,0 +1,112 @@
+{
+  "mode": "add",
+  "item": {
+    "numericId": 890050,
+    "iconBasename": "shenyipin-hunyuan-yiji",
+    "name": "混元一击",
+    "description": "五纬轮转典第二层招式。散混元为一线，五系所积皆作锋芒。",
+    "isPublished": true,
+    "isObtainable": true,
+    "category": "spell",
+    "grade": "spirit",
+    "element": "none",
+    "baseElements": [
+      "metal",
+      "wood",
+      "water",
+      "fire",
+      "earth"
+    ],
+    "shape": [
+      [
+        1
+      ]
+    ],
+    "tags": [
+      "shenyipin",
+      "fiveelements"
+    ],
+    "distribution": {
+      "channels": [
+        "scriptureSpellReward"
+      ]
+    },
+    "spell": {
+      "sourceScriptureNumericId": 190006,
+      "unlockLayer": 2,
+      "rewardKind": "choice",
+      "triggerMode": "rotation",
+      "role": "offense"
+    },
+    "effectList": [
+      {
+        "id": "syp-890050-e1",
+        "kind": "periodicPulse",
+        "label": "轮转时：消耗全部混元，对敌方造成自身凝金、再生、露水、炎热、蓄势层数之和×（混元层数/3）的伤害。",
+        "periodicPulse": {
+          "intervalSec": 5,
+          "label": "混元一击"
+        },
+        "executors": [
+          {
+            "trigger": "onPeriodicPulse",
+            "type": "battleDamageHealth",
+            "amount": 0,
+            "targetActor": "enemy",
+            "mitigation": "standard",
+            "support": "battleOnly",
+            "amountExpression": {
+              "constant": 0,
+              "rounding": "floor",
+              "terms": [
+                {
+                  "source": "buffStacks",
+                  "buffId": "condensedMetal",
+                  "targetActor": "self",
+                  "multiplier": 1
+                },
+                {
+                  "source": "buffStacks",
+                  "buffId": "regeneration",
+                  "targetActor": "self",
+                  "multiplier": 1
+                },
+                {
+                  "source": "buffStacks",
+                  "buffId": "dew",
+                  "targetActor": "self",
+                  "multiplier": 1
+                },
+                {
+                  "source": "buffStacks",
+                  "buffId": "heat",
+                  "targetActor": "self",
+                  "multiplier": 1
+                },
+                {
+                  "source": "buffStacks",
+                  "buffId": "heavy",
+                  "targetActor": "self",
+                  "multiplier": 1
+                }
+              ]
+            },
+            "scaling": {
+              "mode": "count",
+              "source": "buffStacks",
+              "buffId": "com.tomori77.shenyipin.core:hunyuan",
+              "countDivisor": 3
+            }
+          },
+          {
+            "trigger": "onPeriodicPulse",
+            "type": "consumeBuffStacks",
+            "sourceBuffId": "com.tomori77.shenyipin.core:hunyuan",
+            "consumeRatio": 1,
+            "support": "common"
+          }
+        ]
+      }
+    ]
+  }
+}

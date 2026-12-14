@@ -1,0 +1,195 @@
+{
+  "mode": "add",
+  "item": {
+    "numericId": 890054,
+    "iconBasename": "shenyipin-wanxiang-guiyuan",
+    "name": "万象归元",
+    "description": "五纬轮转典第四层招式。散尽五系、夺敌之利，万象归元而轮印落于敌身。",
+    "isPublished": true,
+    "isObtainable": true,
+    "category": "spell",
+    "grade": "spirit",
+    "element": "none",
+    "baseElements": [
+      "metal",
+      "wood",
+      "water",
+      "fire",
+      "earth"
+    ],
+    "shape": [
+      [
+        1,
+        1
+      ],
+      [
+        1,
+        1
+      ]
+    ],
+    "tags": [
+      "shenyipin",
+      "fiveelements"
+    ],
+    "distribution": {
+      "channels": [
+        "scriptureSpellReward"
+      ]
+    },
+    "spell": {
+      "sourceScriptureNumericId": 190006,
+      "unlockLayer": 4,
+      "rewardKind": "choice",
+      "triggerMode": "active",
+      "role": "control"
+    },
+    "effectList": [
+      {
+        "id": "syp-890054-e1",
+        "kind": "eventEffect",
+        "label": "长按释放：清除自身全部五系增益层数，消除敌方增益，10 秒内敌方生成的 buff 全数镜像予自身，对敌方施加 10 层轮印。",
+        "active": {
+          "cooldownSec": 20
+        },
+        "executors": [
+          {
+            "trigger": "onActiveSpellCast",
+            "type": "removeBuffStacks",
+            "targetActor": "self",
+            "buffId": "dew",
+            "amount": 18000,
+            "support": "common"
+          },
+          {
+            "trigger": "onActiveSpellCast",
+            "type": "removeBuffStacks",
+            "targetActor": "self",
+            "buffId": "heat",
+            "amount": 18000,
+            "support": "common"
+          },
+          {
+            "trigger": "onActiveSpellCast",
+            "type": "removeBuffStacks",
+            "targetActor": "self",
+            "buffId": "condensedMetal",
+            "amount": 18000,
+            "support": "common"
+          },
+          {
+            "trigger": "onActiveSpellCast",
+            "type": "removeBuffStacks",
+            "targetActor": "self",
+            "buffId": "regeneration",
+            "amount": 18000,
+            "support": "common"
+          },
+          {
+            "trigger": "onActiveSpellCast",
+            "type": "removeBuffStacks",
+            "targetActor": "self",
+            "buffId": "heavy",
+            "amount": 18000,
+            "support": "common"
+          },
+          {
+            "trigger": "onActiveSpellCast",
+            "type": "buffGain",
+            "buffId": "com.tomori77.shenyipin.core:lunyin",
+            "amount": 10,
+            "targetActor": "enemy",
+            "support": "battleOnly"
+          },
+          {
+            "trigger": "onActiveSpellCast",
+            "type": "temporaryEnemyBuffGainMirror",
+            "amount": 1,
+            "durationSec": 10,
+            "fixedBuffStar": 1,
+            "support": "battleOnly"
+          },
+          {
+            "trigger": "onActiveSpellCast",
+            "type": "removeBuffStacks",
+            "targetActor": "enemy",
+            "buffId": "dew",
+            "amount": 18000,
+            "support": "battleOnly"
+          },
+          {
+            "trigger": "onActiveSpellCast",
+            "type": "removeBuffStacks",
+            "targetActor": "enemy",
+            "buffId": "heat",
+            "amount": 18000,
+            "support": "battleOnly"
+          },
+          {
+            "trigger": "onActiveSpellCast",
+            "type": "removeBuffStacks",
+            "targetActor": "enemy",
+            "buffId": "armor",
+            "amount": 18000,
+            "support": "battleOnly"
+          },
+          {
+            "trigger": "onActiveSpellCast",
+            "type": "removeBuffStacks",
+            "targetActor": "enemy",
+            "buffId": "regeneration",
+            "amount": 18000,
+            "support": "battleOnly"
+          },
+          {
+            "trigger": "onActiveSpellCast",
+            "type": "removeBuffStacks",
+            "targetActor": "enemy",
+            "buffId": "condensedMetal",
+            "amount": 18000,
+            "support": "battleOnly"
+          },
+          {
+            "trigger": "onActiveSpellCast",
+            "type": "removeBuffStacks",
+            "targetActor": "enemy",
+            "buffId": "heavy",
+            "amount": 18000,
+            "support": "battleOnly"
+          },
+          {
+            "trigger": "onActiveSpellCast",
+            "type": "removeBuffStacks",
+            "targetActor": "enemy",
+            "buffId": "sturdy",
+            "amount": 18000,
+            "support": "battleOnly"
+          },
+          {
+            "trigger": "onActiveSpellCast",
+            "type": "removeBuffStacks",
+            "targetActor": "enemy",
+            "buffId": "dodge",
+            "amount": 18000,
+            "support": "battleOnly"
+          },
+          {
+            "trigger": "onActiveSpellCast",
+            "type": "removeBuffStacks",
+            "targetActor": "enemy",
+            "buffId": "agile",
+            "amount": 18000,
+            "support": "battleOnly"
+          },
+          {
+            "trigger": "onActiveSpellCast",
+            "type": "removeBuffStacks",
+            "targetActor": "enemy",
+            "buffId": "cold",
+            "amount": 18000,
+            "support": "battleOnly"
+          }
+        ]
+      }
+    ]
+  }
+}

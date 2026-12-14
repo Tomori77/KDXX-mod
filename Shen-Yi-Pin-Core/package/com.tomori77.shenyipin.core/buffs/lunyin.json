@@ -1,0 +1,12 @@
+{
+  "id": "com.tomori77.shenyipin.core:lunyin",
+  "label": "轮印",
+  "description": "周天轮转之印。敌方每次被施加轮印时，受到「轮印层数 × 星级倍率 × 施术者储物袋道具数」的伤害（灵品 1 星倍率 4）；不会自然消失，也不随结算消耗。",
+  "polarity": "detrimental",
+  "consumeOn": "manual",
+  "defaultDurationMs": 86400000,
+  "maxStacks": 10000,
+  "defaultStackCap": 10000,
+  "color": "#a855f7",
+  "effectList": []
+}

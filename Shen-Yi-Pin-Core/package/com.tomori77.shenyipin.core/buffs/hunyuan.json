@@ -1,0 +1,12 @@
+{
+  "id": "com.tomori77.shenyipin.core:hunyuan",
+  "label": "混元",
+  "description": "五气归一之象。五行余韵化为混元，可消耗以施术、放大伤势、增益己身。单次获得凝金、再生、露水、炎热、蓄势达到 20 层时，凝聚 1 层混元。",
+  "polarity": "beneficial",
+  "consumeOn": "time",
+  "defaultDurationMs": 8000,
+  "maxStacks": 10000,
+  "defaultStackCap": 20,
+  "color": "#facc15",
+  "effectList": []
+}

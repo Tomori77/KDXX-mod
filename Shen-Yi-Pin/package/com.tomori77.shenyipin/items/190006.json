@@ -1,0 +1,763 @@
+{
+  "mode": "add",
+  "item": {
+    "numericId": 190006,
+    "iconBasename": "shenyipin-scripture-fiveelements",
+    "name": "神一品·五纬轮转典·残章",
+    "description": "灵品五行功法残章。四层功法，入门即需炼气三层；以混元为枢：五气朝元充能蓄守御，混元一击引五系爆发，周天纳元采相邻之元，五行归一借轮印重创，太极两仪护身，万象归元吞纳万象。",
+    "isPublished": true,
+    "isObtainable": true,
+    "category": "scripture",
+    "grade": "spirit",
+    "element": "none",
+    "baseElements": [
+      "metal",
+      "wood",
+      "water",
+      "fire",
+      "earth"
+    ],
+    "shape": [
+      [
+        1,
+        1
+      ],
+      [
+        1,
+        1
+      ]
+    ],
+    "tags": [
+      "shenyipin",
+      "fiveelements"
+    ],
+    "distribution": {
+      "channels": [
+        "bazaar"
+      ]
+    },
+    "effectList": [
+      {
+        "id": "syp-190006-root-gain",
+        "kind": "triggered",
+        "label": "每获取 1 层混元，获得 40 点修为",
+        "triggeredEffect": {
+          "trigger": "onBuffGain",
+          "eventBuffId": "com.tomori77.shenyipin.core:hunyuan",
+          "type": "gainCultivation",
+          "amount": 0,
+          "amountPerEventBuffStack": 40
+        }
+      },
+      {
+        "id": "syp-190006-e7",
+        "kind": "scriptureProgression",
+        "scriptureProgression": {
+          "layers": [
+            {
+              "effects": {
+                "effectList": [
+                  {
+                    "id": "syp-190006-L1-e1",
+                    "kind": "triggered",
+                    "label": "每获取 1 层混元，获得 40 点修为",
+                    "triggeredEffect": {
+                      "trigger": "onBuffGain",
+                      "eventBuffId": "com.tomori77.shenyipin.core:hunyuan",
+                      "type": "gainCultivation",
+                      "amount": 0,
+                      "amountPerEventBuffStack": 40
+                    }
+                  },
+                  {
+                    "id": "syp-190006-L1-e2",
+                    "kind": "passive",
+                    "label": "混元层数上限 +30",
+                    "passiveEffect": {
+                      "type": "buffStackCapBonus",
+                      "buffId": "com.tomori77.shenyipin.core:hunyuan",
+                      "value": 30
+                    }
+                  },
+                  {
+                    "id": "syp-190006-L1-e5",
+                    "kind": "triggered",
+                    "label": "每累计获取 30 层混元，恢复 30 点精血。",
+                    "triggeredEffect": {
+                      "trigger": "onBuffGain",
+                      "eventBuffId": "com.tomori77.shenyipin.core:hunyuan",
+                      "type": "modifyPlayerPrimaryStat",
+                      "stat": "bloodEssence",
+                      "delta": 30,
+                      "support": "common",
+                      "charge": {
+                        "threshold": 30,
+                        "countPerEvent": 1
+                      }
+                    }
+                  },
+                  {
+                    "id": "syp-190006-L1-l1",
+                    "kind": "triggered",
+                    "label": "每单次获取达到 20 层凝金时，获取 1 层混元。",
+                    "triggeredEffect": {
+                      "trigger": "onBuffGain",
+                      "eventBuffId": "condensedMetal",
+                      "minEventBuffGain": 20,
+                      "type": "applyBuff",
+                      "buffId": "com.tomori77.shenyipin.core:hunyuan",
+                      "countPerEventBuffStack": 0.05,
+                      "support": "common"
+                    }
+                  },
+                  {
+                    "id": "syp-190006-L1-l2",
+                    "kind": "triggered",
+                    "label": "每单次获取达到 20 层再生时，获取 1 层混元。",
+                    "triggeredEffect": {
+                      "trigger": "onBuffGain",
+                      "eventBuffId": "regeneration",
+                      "minEventBuffGain": 20,
+                      "type": "applyBuff",
+                      "buffId": "com.tomori77.shenyipin.core:hunyuan",
+                      "countPerEventBuffStack": 0.05,
+                      "support": "common"
+                    }
+                  },
+                  {
+                    "id": "syp-190006-L1-l3",
+                    "kind": "triggered",
+                    "label": "每单次获取达到 20 层露水时，获取 1 层混元。",
+                    "triggeredEffect": {
+                      "trigger": "onBuffGain",
+                      "eventBuffId": "dew",
+                      "minEventBuffGain": 20,
+                      "type": "applyBuff",
+                      "buffId": "com.tomori77.shenyipin.core:hunyuan",
+                      "countPerEventBuffStack": 0.05,
+                      "support": "common"
+                    }
+                  },
+                  {
+                    "id": "syp-190006-L1-l4",
+                    "kind": "triggered",
+                    "label": "每单次获取达到 20 层炎热时，获取 1 层混元。",
+                    "triggeredEffect": {
+                      "trigger": "onBuffGain",
+                      "eventBuffId": "heat",
+                      "minEventBuffGain": 20,
+                      "type": "applyBuff",
+                      "buffId": "com.tomori77.shenyipin.core:hunyuan",
+                      "countPerEventBuffStack": 0.05,
+                      "support": "common"
+                    }
+                  },
+                  {
+                    "id": "syp-190006-L1-l5",
+                    "kind": "triggered",
+                    "label": "每单次获取达到 20 层蓄势时，获取 1 层混元。",
+                    "triggeredEffect": {
+                      "trigger": "onBuffGain",
+                      "eventBuffId": "heavy",
+                      "minEventBuffGain": 20,
+                      "type": "applyBuff",
+                      "buffId": "com.tomori77.shenyipin.core:hunyuan",
+                      "countPerEventBuffStack": 0.05,
+                      "support": "common"
+                    }
+                  },
+                  {
+                    "id": "syp-190006-L1-lunyin-damage",
+                    "kind": "triggered",
+                    "label": "敌方获得轮印时，受到「轮印层数 × 4 × 自身储物袋道具数」的伤害。",
+                    "triggeredEffect": {
+                      "trigger": "onBuffGain",
+                      "eventBuffId": "com.tomori77.shenyipin.core:lunyin",
+                      "eventActor": "enemy",
+                      "type": "battleDamageHealth",
+                      "amount": 0,
+                      "targetActor": "enemy",
+                      "amountExpression": {
+                        "constant": 0,
+                        "rounding": "floor",
+                        "terms": [
+                          {
+                            "source": "buffStacks",
+                            "buffId": "com.tomori77.shenyipin.core:lunyin",
+                            "targetActor": "enemy",
+                            "multiplier": 4
+                          }
+                        ]
+                      },
+                      "scaling": {
+                        "mode": "count",
+                        "source": "bagItems"
+                      },
+                      "support": "battleOnly"
+                    }
+                  }
+                ]
+              },
+              "breakthroughCooldownSec": 15
+            },
+            {
+              "requirements": {
+                "requiredCultivation": 1000
+              },
+              "effects": {
+                "effectList": [
+                  {
+                    "id": "syp-190006-L2-e1",
+                    "kind": "triggered",
+                    "label": "每获取 1 层混元，获得 80 点修为",
+                    "triggeredEffect": {
+                      "trigger": "onBuffGain",
+                      "eventBuffId": "com.tomori77.shenyipin.core:hunyuan",
+                      "type": "gainCultivation",
+                      "amount": 0,
+                      "amountPerEventBuffStack": 80
+                    }
+                  },
+                  {
+                    "id": "syp-190006-L2-e2",
+                    "kind": "passive",
+                    "label": "混元层数上限 +30",
+                    "passiveEffect": {
+                      "type": "buffStackCapBonus",
+                      "buffId": "com.tomori77.shenyipin.core:hunyuan",
+                      "value": 30
+                    }
+                  },
+                  {
+                    "id": "syp-190006-L2-e5",
+                    "kind": "triggered",
+                    "label": "每累计获取 30 层混元，恢复 30 点精血。",
+                    "triggeredEffect": {
+                      "trigger": "onBuffGain",
+                      "eventBuffId": "com.tomori77.shenyipin.core:hunyuan",
+                      "type": "modifyPlayerPrimaryStat",
+                      "stat": "bloodEssence",
+                      "delta": 30,
+                      "support": "common",
+                      "charge": {
+                        "threshold": 30,
+                        "countPerEvent": 1
+                      }
+                    }
+                  },
+                  {
+                    "id": "syp-190006-L2-l1",
+                    "kind": "triggered",
+                    "label": "每单次获取达到 20 层凝金时，获取 1 层混元。",
+                    "triggeredEffect": {
+                      "trigger": "onBuffGain",
+                      "eventBuffId": "condensedMetal",
+                      "minEventBuffGain": 20,
+                      "type": "applyBuff",
+                      "buffId": "com.tomori77.shenyipin.core:hunyuan",
+                      "countPerEventBuffStack": 0.05,
+                      "support": "common"
+                    }
+                  },
+                  {
+                    "id": "syp-190006-L2-l2",
+                    "kind": "triggered",
+                    "label": "每单次获取达到 20 层再生时，获取 1 层混元。",
+                    "triggeredEffect": {
+                      "trigger": "onBuffGain",
+                      "eventBuffId": "regeneration",
+                      "minEventBuffGain": 20,
+                      "type": "applyBuff",
+                      "buffId": "com.tomori77.shenyipin.core:hunyuan",
+                      "countPerEventBuffStack": 0.05,
+                      "support": "common"
+                    }
+                  },
+                  {
+                    "id": "syp-190006-L2-l3",
+                    "kind": "triggered",
+                    "label": "每单次获取达到 20 层露水时，获取 1 层混元。",
+                    "triggeredEffect": {
+                      "trigger": "onBuffGain",
+                      "eventBuffId": "dew",
+                      "minEventBuffGain": 20,
+                      "type": "applyBuff",
+                      "buffId": "com.tomori77.shenyipin.core:hunyuan",
+                      "countPerEventBuffStack": 0.05,
+                      "support": "common"
+                    }
+                  },
+                  {
+                    "id": "syp-190006-L2-l4",
+                    "kind": "triggered",
+                    "label": "每单次获取达到 20 层炎热时，获取 1 层混元。",
+                    "triggeredEffect": {
+                      "trigger": "onBuffGain",
+                      "eventBuffId": "heat",
+                      "minEventBuffGain": 20,
+                      "type": "applyBuff",
+                      "buffId": "com.tomori77.shenyipin.core:hunyuan",
+                      "countPerEventBuffStack": 0.05,
+                      "support": "common"
+                    }
+                  },
+                  {
+                    "id": "syp-190006-L2-l5",
+                    "kind": "triggered",
+                    "label": "每单次获取达到 20 层蓄势时，获取 1 层混元。",
+                    "triggeredEffect": {
+                      "trigger": "onBuffGain",
+                      "eventBuffId": "heavy",
+                      "minEventBuffGain": 20,
+                      "type": "applyBuff",
+                      "buffId": "com.tomori77.shenyipin.core:hunyuan",
+                      "countPerEventBuffStack": 0.05,
+                      "support": "common"
+                    }
+                  },
+                  {
+                    "id": "syp-190006-L2-e3",
+                    "kind": "triggered",
+                    "label": "突破至第2层时，混元层数上限永久 +10",
+                    "triggeredEffect": {
+                      "trigger": "onScriptureLayerBreakthrough",
+                      "type": "increaseBuffStackCap",
+                      "buffId": "com.tomori77.shenyipin.core:hunyuan",
+                      "delta": 10,
+                      "eventSource": {
+                        "target": {
+                          "type": "self"
+                        }
+                      },
+                      "support": "cultivationOnly"
+                    }
+                  },
+                  {
+                    "id": "syp-190006-L2-e4",
+                    "kind": "triggered",
+                    "label": "突破至第2层时，守御层数上限永久 +3",
+                    "triggeredEffect": {
+                      "trigger": "onScriptureLayerBreakthrough",
+                      "type": "increaseBuffStackCap",
+                      "buffId": "com.tomori77.shenyipin.core:shouyu",
+                      "delta": 3,
+                      "eventSource": {
+                        "target": {
+                          "type": "self"
+                        }
+                      },
+                      "support": "cultivationOnly"
+                    }
+                  },
+                  {
+                    "id": "syp-190006-L2-lunyin-damage",
+                    "kind": "triggered",
+                    "label": "敌方获得轮印时，受到「轮印层数 × 4 × 自身储物袋道具数」的伤害。",
+                    "triggeredEffect": {
+                      "trigger": "onBuffGain",
+                      "eventBuffId": "com.tomori77.shenyipin.core:lunyin",
+                      "eventActor": "enemy",
+                      "type": "battleDamageHealth",
+                      "amount": 0,
+                      "targetActor": "enemy",
+                      "amountExpression": {
+                        "constant": 0,
+                        "rounding": "floor",
+                        "terms": [
+                          {
+                            "source": "buffStacks",
+                            "buffId": "com.tomori77.shenyipin.core:lunyin",
+                            "targetActor": "enemy",
+                            "multiplier": 4
+                          }
+                        ]
+                      },
+                      "scaling": {
+                        "mode": "count",
+                        "source": "bagItems"
+                      },
+                      "support": "battleOnly"
+                    }
+                  }
+                ]
+              },
+              "breakthroughTargetProgress": 1000,
+              "breakthroughTimeLimitSec": 60,
+              "breakthroughCooldownSec": 60
+            },
+            {
+              "requirements": {
+                "requiredCultivation": 2000
+              },
+              "effects": {
+                "effectList": [
+                  {
+                    "id": "syp-190006-L3-e1",
+                    "kind": "triggered",
+                    "label": "每获取 1 层混元，获得 120 点修为",
+                    "triggeredEffect": {
+                      "trigger": "onBuffGain",
+                      "eventBuffId": "com.tomori77.shenyipin.core:hunyuan",
+                      "type": "gainCultivation",
+                      "amount": 0,
+                      "amountPerEventBuffStack": 120
+                    }
+                  },
+                  {
+                    "id": "syp-190006-L3-e2",
+                    "kind": "passive",
+                    "label": "混元层数上限 +30",
+                    "passiveEffect": {
+                      "type": "buffStackCapBonus",
+                      "buffId": "com.tomori77.shenyipin.core:hunyuan",
+                      "value": 30
+                    }
+                  },
+                  {
+                    "id": "syp-190006-L3-e5",
+                    "kind": "triggered",
+                    "label": "每累计获取 30 层混元，恢复 30 点精血。",
+                    "triggeredEffect": {
+                      "trigger": "onBuffGain",
+                      "eventBuffId": "com.tomori77.shenyipin.core:hunyuan",
+                      "type": "modifyPlayerPrimaryStat",
+                      "stat": "bloodEssence",
+                      "delta": 30,
+                      "support": "common",
+                      "charge": {
+                        "threshold": 30,
+                        "countPerEvent": 1
+                      }
+                    }
+                  },
+                  {
+                    "id": "syp-190006-L3-l1",
+                    "kind": "triggered",
+                    "label": "每单次获取达到 20 层凝金时，获取 1 层混元。",
+                    "triggeredEffect": {
+                      "trigger": "onBuffGain",
+                      "eventBuffId": "condensedMetal",
+                      "minEventBuffGain": 20,
+                      "type": "applyBuff",
+                      "buffId": "com.tomori77.shenyipin.core:hunyuan",
+                      "countPerEventBuffStack": 0.05,
+                      "support": "common"
+                    }
+                  },
+                  {
+                    "id": "syp-190006-L3-l2",
+                    "kind": "triggered",
+                    "label": "每单次获取达到 20 层再生时，获取 1 层混元。",
+                    "triggeredEffect": {
+                      "trigger": "onBuffGain",
+                      "eventBuffId": "regeneration",
+                      "minEventBuffGain": 20,
+                      "type": "applyBuff",
+                      "buffId": "com.tomori77.shenyipin.core:hunyuan",
+                      "countPerEventBuffStack": 0.05,
+                      "support": "common"
+                    }
+                  },
+                  {
+                    "id": "syp-190006-L3-l3",
+                    "kind": "triggered",
+                    "label": "每单次获取达到 20 层露水时，获取 1 层混元。",
+                    "triggeredEffect": {
+                      "trigger": "onBuffGain",
+                      "eventBuffId": "dew",
+                      "minEventBuffGain": 20,
+                      "type": "applyBuff",
+                      "buffId": "com.tomori77.shenyipin.core:hunyuan",
+                      "countPerEventBuffStack": 0.05,
+                      "support": "common"
+                    }
+                  },
+                  {
+                    "id": "syp-190006-L3-l4",
+                    "kind": "triggered",
+                    "label": "每单次获取达到 20 层炎热时，获取 1 层混元。",
+                    "triggeredEffect": {
+                      "trigger": "onBuffGain",
+                      "eventBuffId": "heat",
+                      "minEventBuffGain": 20,
+                      "type": "applyBuff",
+                      "buffId": "com.tomori77.shenyipin.core:hunyuan",
+                      "countPerEventBuffStack": 0.05,
+                      "support": "common"
+                    }
+                  },
+                  {
+                    "id": "syp-190006-L3-l5",
+                    "kind": "triggered",
+                    "label": "每单次获取达到 20 层蓄势时，获取 1 层混元。",
+                    "triggeredEffect": {
+                      "trigger": "onBuffGain",
+                      "eventBuffId": "heavy",
+                      "minEventBuffGain": 20,
+                      "type": "applyBuff",
+                      "buffId": "com.tomori77.shenyipin.core:hunyuan",
+                      "countPerEventBuffStack": 0.05,
+                      "support": "common"
+                    }
+                  },
+                  {
+                    "id": "syp-190006-L3-e3",
+                    "kind": "triggered",
+                    "label": "突破至第3层时，混元层数上限永久 +15",
+                    "triggeredEffect": {
+                      "trigger": "onScriptureLayerBreakthrough",
+                      "type": "increaseBuffStackCap",
+                      "buffId": "com.tomori77.shenyipin.core:hunyuan",
+                      "delta": 15,
+                      "eventSource": {
+                        "target": {
+                          "type": "self"
+                        }
+                      },
+                      "support": "cultivationOnly"
+                    }
+                  },
+                  {
+                    "id": "syp-190006-L3-e4",
+                    "kind": "triggered",
+                    "label": "突破至第3层时，守御层数上限永久 +6",
+                    "triggeredEffect": {
+                      "trigger": "onScriptureLayerBreakthrough",
+                      "type": "increaseBuffStackCap",
+                      "buffId": "com.tomori77.shenyipin.core:shouyu",
+                      "delta": 6,
+                      "eventSource": {
+                        "target": {
+                          "type": "self"
+                        }
+                      },
+                      "support": "cultivationOnly"
+                    }
+                  },
+                  {
+                    "id": "syp-190006-L3-lunyin-damage",
+                    "kind": "triggered",
+                    "label": "敌方获得轮印时，受到「轮印层数 × 4 × 自身储物袋道具数」的伤害。",
+                    "triggeredEffect": {
+                      "trigger": "onBuffGain",
+                      "eventBuffId": "com.tomori77.shenyipin.core:lunyin",
+                      "eventActor": "enemy",
+                      "type": "battleDamageHealth",
+                      "amount": 0,
+                      "targetActor": "enemy",
+                      "amountExpression": {
+                        "constant": 0,
+                        "rounding": "floor",
+                        "terms": [
+                          {
+                            "source": "buffStacks",
+                            "buffId": "com.tomori77.shenyipin.core:lunyin",
+                            "targetActor": "enemy",
+                            "multiplier": 4
+                          }
+                        ]
+                      },
+                      "scaling": {
+                        "mode": "count",
+                        "source": "bagItems"
+                      },
+                      "support": "battleOnly"
+                    }
+                  }
+                ]
+              },
+              "breakthroughTargetProgress": 2000,
+              "breakthroughTimeLimitSec": 60,
+              "breakthroughCooldownSec": 60
+            },
+            {
+              "requirements": {
+                "requiredCultivation": 5000
+              },
+              "effects": {
+                "effectList": [
+                  {
+                    "id": "syp-190006-L4-e1",
+                    "kind": "triggered",
+                    "label": "每获取 1 层混元，获得 120 点修为",
+                    "triggeredEffect": {
+                      "trigger": "onBuffGain",
+                      "eventBuffId": "com.tomori77.shenyipin.core:hunyuan",
+                      "type": "gainCultivation",
+                      "amount": 0,
+                      "amountPerEventBuffStack": 120
+                    }
+                  },
+                  {
+                    "id": "syp-190006-L4-e2",
+                    "kind": "passive",
+                    "label": "混元层数上限 +30",
+                    "passiveEffect": {
+                      "type": "buffStackCapBonus",
+                      "buffId": "com.tomori77.shenyipin.core:hunyuan",
+                      "value": 30
+                    }
+                  },
+                  {
+                    "id": "syp-190006-L4-e5",
+                    "kind": "triggered",
+                    "label": "每累计获取 30 层混元，恢复 30 点精血。",
+                    "triggeredEffect": {
+                      "trigger": "onBuffGain",
+                      "eventBuffId": "com.tomori77.shenyipin.core:hunyuan",
+                      "type": "modifyPlayerPrimaryStat",
+                      "stat": "bloodEssence",
+                      "delta": 30,
+                      "support": "common",
+                      "charge": {
+                        "threshold": 30,
+                        "countPerEvent": 1
+                      }
+                    }
+                  },
+                  {
+                    "id": "syp-190006-L4-l1",
+                    "kind": "triggered",
+                    "label": "每单次获取达到 20 层凝金时，获取 1 层混元。",
+                    "triggeredEffect": {
+                      "trigger": "onBuffGain",
+                      "eventBuffId": "condensedMetal",
+                      "minEventBuffGain": 20,
+                      "type": "applyBuff",
+                      "buffId": "com.tomori77.shenyipin.core:hunyuan",
+                      "countPerEventBuffStack": 0.05,
+                      "support": "common"
+                    }
+                  },
+                  {
+                    "id": "syp-190006-L4-l2",
+                    "kind": "triggered",
+                    "label": "每单次获取达到 20 层再生时，获取 1 层混元。",
+                    "triggeredEffect": {
+                      "trigger": "onBuffGain",
+                      "eventBuffId": "regeneration",
+                      "minEventBuffGain": 20,
+                      "type": "applyBuff",
+                      "buffId": "com.tomori77.shenyipin.core:hunyuan",
+                      "countPerEventBuffStack": 0.05,
+                      "support": "common"
+                    }
+                  },
+                  {
+                    "id": "syp-190006-L4-l3",
+                    "kind": "triggered",
+                    "label": "每单次获取达到 20 层露水时，获取 1 层混元。",
+                    "triggeredEffect": {
+                      "trigger": "onBuffGain",
+                      "eventBuffId": "dew",
+                      "minEventBuffGain": 20,
+                      "type": "applyBuff",
+                      "buffId": "com.tomori77.shenyipin.core:hunyuan",
+                      "countPerEventBuffStack": 0.05,
+                      "support": "common"
+                    }
+                  },
+                  {
+                    "id": "syp-190006-L4-l4",
+                    "kind": "triggered",
+                    "label": "每单次获取达到 20 层炎热时，获取 1 层混元。",
+                    "triggeredEffect": {
+                      "trigger": "onBuffGain",
+                      "eventBuffId": "heat",
+                      "minEventBuffGain": 20,
+                      "type": "applyBuff",
+                      "buffId": "com.tomori77.shenyipin.core:hunyuan",
+                      "countPerEventBuffStack": 0.05,
+                      "support": "common"
+                    }
+                  },
+                  {
+                    "id": "syp-190006-L4-l5",
+                    "kind": "triggered",
+                    "label": "每单次获取达到 20 层蓄势时，获取 1 层混元。",
+                    "triggeredEffect": {
+                      "trigger": "onBuffGain",
+                      "eventBuffId": "heavy",
+                      "minEventBuffGain": 20,
+                      "type": "applyBuff",
+                      "buffId": "com.tomori77.shenyipin.core:hunyuan",
+                      "countPerEventBuffStack": 0.05,
+                      "support": "common"
+                    }
+                  },
+                  {
+                    "id": "syp-190006-L4-e3",
+                    "kind": "triggered",
+                    "label": "突破至第4层时，混元层数上限永久 +25",
+                    "triggeredEffect": {
+                      "trigger": "onScriptureLayerBreakthrough",
+                      "type": "increaseBuffStackCap",
+                      "buffId": "com.tomori77.shenyipin.core:hunyuan",
+                      "delta": 25,
+                      "eventSource": {
+                        "target": {
+                          "type": "self"
+                        }
+                      },
+                      "support": "cultivationOnly"
+                    }
+                  },
+                  {
+                    "id": "syp-190006-L4-e4",
+                    "kind": "triggered",
+                    "label": "突破至第4层时，守御层数上限永久 +9",
+                    "triggeredEffect": {
+                      "trigger": "onScriptureLayerBreakthrough",
+                      "type": "increaseBuffStackCap",
+                      "buffId": "com.tomori77.shenyipin.core:shouyu",
+                      "delta": 9,
+                      "eventSource": {
+                        "target": {
+                          "type": "self"
+                        }
+                      },
+                      "support": "cultivationOnly"
+                    }
+                  },
+                  {
+                    "id": "syp-190006-L4-lunyin-damage",
+                    "kind": "triggered",
+                    "label": "敌方获得轮印时，受到「轮印层数 × 4 × 自身储物袋道具数」的伤害。",
+                    "triggeredEffect": {
+                      "trigger": "onBuffGain",
+                      "eventBuffId": "com.tomori77.shenyipin.core:lunyin",
+                      "eventActor": "enemy",
+                      "type": "battleDamageHealth",
+                      "amount": 0,
+                      "targetActor": "enemy",
+                      "amountExpression": {
+                        "constant": 0,
+                        "rounding": "floor",
+                        "terms": [
+                          {
+                            "source": "buffStacks",
+                            "buffId": "com.tomori77.shenyipin.core:lunyin",
+                            "targetActor": "enemy",
+                            "multiplier": 4
+                          }
+                        ]
+                      },
+                      "scaling": {
+                        "mode": "count",
+                        "source": "bagItems"
+                      },
+                      "support": "battleOnly"
+                    }
+                  }
+                ]
+              },
+              "breakthroughTargetProgress": 5000,
+              "breakthroughTimeLimitSec": 60,
+              "breakthroughCooldownSec": 60
+            }
+          ]
+        }
+      }
+    ]
+  }
+}

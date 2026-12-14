@@ -1,0 +1,54 @@
+{
+  "id": "com.tomori77.shenyipin.core:shouyu",
+  "label": "守御",
+  "description": "外御内守之象。护体余势凝为守御，层层驻形；每层守御可抵挡一次伤害（受伤后全额回复该次伤害，并消耗 1 层守御）。",
+  "polarity": "beneficial",
+  "consumeOn": "time",
+  "defaultDurationMs": 10000,
+  "maxStacks": 10000,
+  "defaultStackCap": 2,
+  "color": "#93c5fd",
+  "effectList": [
+    {
+      "id": "shouyu-block",
+      "kind": "eventEffect",
+      "label": "每层守御可抵挡一次伤害：受伤后全额回复该次伤害，并消耗 1 层守御。",
+      "executors": [
+        {
+          "trigger": "onIncomingHealthDamage",
+          "type": "modifyPlayerPrimaryStat",
+          "stat": "health",
+          "delta": 0,
+          "amountExpression": {
+            "constant": 0,
+            "rounding": "floor",
+            "terms": [
+              {
+                "source": "eventAmount",
+                "multiplier": 1
+              }
+            ]
+          },
+          "activationRequirements": {
+            "buffStackThresholds": [
+              {
+                "buffId": "com.tomori77.shenyipin.core:shouyu",
+                "comparator": "atLeast",
+                "count": 1
+              }
+            ]
+          },
+          "support": "common"
+        },
+        {
+          "trigger": "onIncomingHealthDamage",
+          "type": "consumeBuffStacks",
+          "sourceBuffId": "com.tomori77.shenyipin.core:shouyu",
+          "requiredStacks": 1,
+          "maxStacks": 1,
+          "support": "common"
+        }
+      ]
+    }
+  ]
+}

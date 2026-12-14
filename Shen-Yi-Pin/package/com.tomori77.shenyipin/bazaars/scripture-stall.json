@@ -33,6 +33,18 @@
         "type": "spiritStones",
         "amount": 35
       }
+    },
+    {
+      "id": "wuxwei",
+      "label": "五纬轮转典·残章",
+      "templateNumericId": 190006,
+      "count": 1,
+      "stock": 1,
+      "restockable": true,
+      "cost": {
+        "type": "spiritStones",
+        "amount": 150
+      }
     }
   ]
 }

@@ -1,6 +1,11 @@
 # docs 默认本地，不入库（公共文档与 Mod 文档均本地维护）
 /docs/*
 /Shen-Yi-Pin/docs/
+/Shen-Yi-Pin-Core/docs/
+/Shen-Yi-Pin-Core/tools/
+/Shen-Yi-Pin-Core/mod-project.local.json
+/Shen-Yi-Pin-Core/mod-validation-report.json
+/Shen-Yi-Pin/Two_test/SYP261201/
 
 # 本地 Mod 包备份，不入库
 /备份/

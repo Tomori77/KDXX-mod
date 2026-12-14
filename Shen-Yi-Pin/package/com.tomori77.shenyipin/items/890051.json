@@ -1,0 +1,294 @@
+{
+  "mode": "add",
+  "item": {
+    "numericId": 890051,
+    "iconBasename": "shenyipin-zhoutian-nayuan",
+    "name": "周天纳元",
+    "description": "五纬轮转典第三层招式。周天法阵常转，毗邻道具纳元有序：超出部分折为混元与守御。",
+    "isPublished": true,
+    "isObtainable": true,
+    "category": "spell",
+    "grade": "spirit",
+    "element": "none",
+    "baseElements": [
+      "metal",
+      "wood",
+      "water",
+      "fire",
+      "earth"
+    ],
+    "shape": [
+      [
+        1
+      ]
+    ],
+    "tags": [
+      "shenyipin",
+      "fiveelements"
+    ],
+    "distribution": {
+      "channels": [
+        "scriptureSpellReward"
+      ]
+    },
+    "spell": {
+      "sourceScriptureNumericId": 190006,
+      "unlockLayer": 3,
+      "rewardKind": "choice",
+      "triggerMode": "conditional",
+      "role": "support"
+    },
+    "effectList": [
+      {
+        "id": "syp-890051-e1",
+        "kind": "eventEffect",
+        "label": "周围道具每获得超过 20 层凝金时，超出部分每 10 层获取 1 层混元、每 20 层获取 1 层守御，对敌方施加 2 层轮印（近似：按获层总数折算）。",
+        "executors": [
+          {
+            "trigger": "onBuffGain",
+            "eventBuffId": "condensedMetal",
+            "minEventBuffGain": 21,
+            "eventSource": {
+              "target": {
+                "type": "adjacent"
+              }
+            },
+            "type": "applyBuff",
+            "buffId": "com.tomori77.shenyipin.core:hunyuan",
+            "countPerEventBuffStack": 0.1,
+            "support": "common"
+          },
+          {
+            "trigger": "onBuffGain",
+            "eventBuffId": "condensedMetal",
+            "minEventBuffGain": 21,
+            "eventSource": {
+              "target": {
+                "type": "adjacent"
+              }
+            },
+            "type": "applyBuff",
+            "buffId": "com.tomori77.shenyipin.core:shouyu",
+            "countPerEventBuffStack": 0.05,
+            "support": "common"
+          },
+          {
+            "trigger": "onBuffGain",
+            "eventBuffId": "condensedMetal",
+            "minEventBuffGain": 21,
+            "eventSource": {
+              "target": {
+                "type": "adjacent"
+              }
+            },
+            "type": "applyBuff",
+            "buffId": "com.tomori77.shenyipin.core:lunyin",
+            "count": 2,
+            "targetActor": "enemy",
+            "support": "battleOnly"
+          }
+        ]
+      },
+      {
+        "id": "syp-890051-e2",
+        "kind": "eventEffect",
+        "label": "周围道具每获得超过 20 层再生时，超出部分每 10 层获取 1 层混元、每 20 层获取 1 层守御，对敌方施加 2 层轮印（近似：按获层总数折算）。",
+        "executors": [
+          {
+            "trigger": "onBuffGain",
+            "eventBuffId": "regeneration",
+            "minEventBuffGain": 21,
+            "eventSource": {
+              "target": {
+                "type": "adjacent"
+              }
+            },
+            "type": "applyBuff",
+            "buffId": "com.tomori77.shenyipin.core:hunyuan",
+            "countPerEventBuffStack": 0.1,
+            "support": "common"
+          },
+          {
+            "trigger": "onBuffGain",
+            "eventBuffId": "regeneration",
+            "minEventBuffGain": 21,
+            "eventSource": {
+              "target": {
+                "type": "adjacent"
+              }
+            },
+            "type": "applyBuff",
+            "buffId": "com.tomori77.shenyipin.core:shouyu",
+            "countPerEventBuffStack": 0.05,
+            "support": "common"
+          },
+          {
+            "trigger": "onBuffGain",
+            "eventBuffId": "regeneration",
+            "minEventBuffGain": 21,
+            "eventSource": {
+              "target": {
+                "type": "adjacent"
+              }
+            },
+            "type": "applyBuff",
+            "buffId": "com.tomori77.shenyipin.core:lunyin",
+            "count": 2,
+            "targetActor": "enemy",
+            "support": "battleOnly"
+          }
+        ]
+      },
+      {
+        "id": "syp-890051-e3",
+        "kind": "eventEffect",
+        "label": "周围道具每获得超过 20 层露水时，超出部分每 10 层获取 1 层混元、每 20 层获取 1 层守御，对敌方施加 2 层轮印（近似：按获层总数折算）。",
+        "executors": [
+          {
+            "trigger": "onBuffGain",
+            "eventBuffId": "dew",
+            "minEventBuffGain": 21,
+            "eventSource": {
+              "target": {
+                "type": "adjacent"
+              }
+            },
+            "type": "applyBuff",
+            "buffId": "com.tomori77.shenyipin.core:hunyuan",
+            "countPerEventBuffStack": 0.1,
+            "support": "common"
+          },
+          {
+            "trigger": "onBuffGain",
+            "eventBuffId": "dew",
+            "minEventBuffGain": 21,
+            "eventSource": {
+              "target": {
+                "type": "adjacent"
+              }
+            },
+            "type": "applyBuff",
+            "buffId": "com.tomori77.shenyipin.core:shouyu",
+            "countPerEventBuffStack": 0.05,
+            "support": "common"
+          },
+          {
+            "trigger": "onBuffGain",
+            "eventBuffId": "dew",
+            "minEventBuffGain": 21,
+            "eventSource": {
+              "target": {
+                "type": "adjacent"
+              }
+            },
+            "type": "applyBuff",
+            "buffId": "com.tomori77.shenyipin.core:lunyin",
+            "count": 2,
+            "targetActor": "enemy",
+            "support": "battleOnly"
+          }
+        ]
+      },
+      {
+        "id": "syp-890051-e4",
+        "kind": "eventEffect",
+        "label": "周围道具每获得超过 20 层炎热时，超出部分每 10 层获取 1 层混元、每 20 层获取 1 层守御，对敌方施加 2 层轮印（近似：按获层总数折算）。",
+        "executors": [
+          {
+            "trigger": "onBuffGain",
+            "eventBuffId": "heat",
+            "minEventBuffGain": 21,
+            "eventSource": {
+              "target": {
+                "type": "adjacent"
+              }
+            },
+            "type": "applyBuff",
+            "buffId": "com.tomori77.shenyipin.core:hunyuan",
+            "countPerEventBuffStack": 0.1,
+            "support": "common"
+          },
+          {
+            "trigger": "onBuffGain",
+            "eventBuffId": "heat",
+            "minEventBuffGain": 21,
+            "eventSource": {
+              "target": {
+                "type": "adjacent"
+              }
+            },
+            "type": "applyBuff",
+            "buffId": "com.tomori77.shenyipin.core:shouyu",
+            "countPerEventBuffStack": 0.05,
+            "support": "common"
+          },
+          {
+            "trigger": "onBuffGain",
+            "eventBuffId": "heat",
+            "minEventBuffGain": 21,
+            "eventSource": {
+              "target": {
+                "type": "adjacent"
+              }
+            },
+            "type": "applyBuff",
+            "buffId": "com.tomori77.shenyipin.core:lunyin",
+            "count": 2,
+            "targetActor": "enemy",
+            "support": "battleOnly"
+          }
+        ]
+      },
+      {
+        "id": "syp-890051-e5",
+        "kind": "eventEffect",
+        "label": "周围道具每获得超过 20 层蓄势时，超出部分每 10 层获取 1 层混元、每 20 层获取 1 层守御，对敌方施加 2 层轮印（近似：按获层总数折算）。",
+        "executors": [
+          {
+            "trigger": "onBuffGain",
+            "eventBuffId": "heavy",
+            "minEventBuffGain": 21,
+            "eventSource": {
+              "target": {
+                "type": "adjacent"
+              }
+            },
+            "type": "applyBuff",
+            "buffId": "com.tomori77.shenyipin.core:hunyuan",
+            "countPerEventBuffStack": 0.1,
+            "support": "common"
+          },
+          {
+            "trigger": "onBuffGain",
+            "eventBuffId": "heavy",
+            "minEventBuffGain": 21,
+            "eventSource": {
+              "target": {
+                "type": "adjacent"
+              }
+            },
+            "type": "applyBuff",
+            "buffId": "com.tomori77.shenyipin.core:shouyu",
+            "countPerEventBuffStack": 0.05,
+            "support": "common"
+          },
+          {
+            "trigger": "onBuffGain",
+            "eventBuffId": "heavy",
+            "minEventBuffGain": 21,
+            "eventSource": {
+              "target": {
+                "type": "adjacent"
+              }
+            },
+            "type": "applyBuff",
+            "buffId": "com.tomori77.shenyipin.core:lunyin",
+            "count": 2,
+            "targetActor": "enemy",
+            "support": "battleOnly"
+          }
+        ]
+      }
+    ]
+  }
+}

@@ -1,0 +1,68 @@
+{
+  "mode": "add",
+  "item": {
+    "numericId": 890049,
+    "iconBasename": "shenyipin-wuqi-chaoyuan",
+    "name": "五气朝元",
+    "description": "五纬轮转典第二层招式。五气归元充盈印枢，蓄满则化守御加身。",
+    "isPublished": true,
+    "isObtainable": true,
+    "category": "spell",
+    "grade": "spirit",
+    "element": "none",
+    "baseElements": [
+      "metal",
+      "wood",
+      "water",
+      "fire",
+      "earth"
+    ],
+    "shape": [
+      [
+        1
+      ]
+    ],
+    "tags": [
+      "shenyipin",
+      "fiveelements"
+    ],
+    "distribution": {
+      "channels": [
+        "scriptureSpellReward"
+      ]
+    },
+    "spell": {
+      "sourceScriptureNumericId": 190006,
+      "unlockLayer": 2,
+      "rewardKind": "choice",
+      "triggerMode": "conditional",
+      "role": "support"
+    },
+    "effectList": [
+      {
+        "id": "syp-890049-e1",
+        "kind": "eventEffect",
+        "label": "累计 5 层混元时自身获得 2 层守御。",
+        "executors": [
+          {
+            "trigger": "onBuffGain",
+            "eventBuffId": "com.tomori77.shenyipin.core:hunyuan",
+            "eventActor": "self",
+            "type": "applyBuff",
+            "buffId": "com.tomori77.shenyipin.core:shouyu",
+            "count": 2,
+            "support": "common",
+            "charge": {
+              "threshold": 5,
+              "countPerEvent": 1,
+              "source": {
+                "trigger": "onBuffGain",
+                "buffIds": [ "com.tomori77.shenyipin.core:hunyuan" ]
+              }
+            }
+          }
+        ]
+      }
+    ]
+  }
+}

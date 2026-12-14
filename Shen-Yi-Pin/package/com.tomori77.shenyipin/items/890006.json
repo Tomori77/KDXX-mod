@@ -34,37 +34,25 @@
     "effectList": [
       {
         "id": "syp-890006-e1",
-        "kind": "triggered",
-        "label": "单次获得超过 30 层露水时，自身露水层数上限 +2，并对敌方造成其露水层数×2 的伤害。",
-        "triggeredEffect": {
-          "trigger": "onBuffGain",
-          "eventBuffId": "dew",
-          "minEventBuffGain": 31,
-          "type": "battleDamageHealth",
-          "amount": 0,
-          "amountExpression": {
-            "terms": [
-              {
-                "buffId": "dew",
-                "source": "buffStacks",
-                "targetActor": "enemy",
-                "multiplier": 2
-              }
-            ],
-            "rounding": "floor"
-          },
-          "targetActor": "enemy",
-          "support": "battleOnly"
-        },
+        "kind": "eventEffect",
+        "label": "单次获得超过 30 层露水时，对敌方造成自身露水层数×2 的伤害。",
         "executors": [
           {
             "trigger": "onBuffGain",
             "eventBuffId": "dew",
             "minEventBuffGain": 31,
-            "type": "increaseBuffStackCap",
-            "buffId": "dew",
-            "delta": 2,
-            "support": "common"
+            "eventActor": "self",
+            "type": "battleDamageHealth",
+            "amount": 0,
+            "targetActor": "enemy",
+            "support": "battleOnly",
+            "amountExpression": {
+              "constant": 0,
+              "rounding": "floor",
+              "terms": [
+                { "source": "buffStacks", "buffId": "dew", "targetActor": "self", "multiplier": 2 }
+              ]
+            }
           }
         ]
       }

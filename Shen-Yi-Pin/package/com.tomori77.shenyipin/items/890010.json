@@ -35,16 +35,16 @@
       {
         "id": "syp-890010-e1",
         "kind": "periodicPulse",
-        "label": "轮转时：再生少于 20 层时，增加 20 层炎热。",
+        "label": "轮转时：炎热少于 30 层时，增加 20 层炎热。",
         "periodicPulse": {
           "intervalSec": 6,
-          "label": "轮转时：再生少于 20 层时，增加 20 层炎热。",
+          "label": "轮转时：炎热少于 30 层时，增加 20 层炎热。",
           "activationRequirements": {
             "buffStackThresholds": [
               {
-                "buffId": "regeneration",
+                "buffId": "heat",
                 "comparator": "atMost",
-                "count": 19
+                "count": 29
               }
             ]
           }
@@ -61,16 +61,16 @@
       {
         "id": "syp-890010-e2",
         "kind": "periodicPulse",
-        "label": "轮转时：再生超过 80 层时，增加 40 层炎热，对敌方施加 15 层灼烧。",
+        "label": "轮转时：炎热 30 层以上时，增加 40 层炎热，对敌方施加 15 层灼烧。",
         "periodicPulse": {
           "intervalSec": 6,
-          "label": "轮转时：再生超过 80 层时，增加 40 层炎热，对敌方施加 15 层灼烧。",
+          "label": "轮转时：炎热 30 层以上时，增加 40 层炎热，对敌方施加 15 层灼烧。",
           "activationRequirements": {
             "buffStackThresholds": [
               {
-                "buffId": "regeneration",
+                "buffId": "heat",
                 "comparator": "atLeast",
-                "count": 81
+                "count": 30
               }
             ]
           }
@@ -78,6 +78,7 @@
         "executors": [
           {
             "trigger": "onPeriodicPulse",
+            "executionStage": "rootSettlement",
             "type": "applyBuff",
             "buffId": "heat",
             "count": 40

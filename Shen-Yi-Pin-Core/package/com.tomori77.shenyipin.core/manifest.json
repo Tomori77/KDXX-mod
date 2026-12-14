@@ -1,0 +1,21 @@
+{
+  "id": "com.tomori77.shenyipin.core",
+  "name": "神一品·前置",
+  "version": "1.0.8",
+  "modApiVersion": 1,
+  "enabled": true,
+  "author": "Tomori77",
+  "description": "神一品前置：提供混元、守御、轮印三类衍生 Buff，供神一品系列功法获取与消耗。",
+  "domains": {
+    "buffs": {
+      "schemaVersion": 2,
+      "path": "buffs"
+    }
+  },
+  "compatibility": {
+    "contentEditions": [
+      "playtest",
+      "full"
+    ]
+  }
+}
