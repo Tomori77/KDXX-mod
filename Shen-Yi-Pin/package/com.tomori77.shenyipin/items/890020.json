@@ -1,0 +1,74 @@
+{
+  "mode": "add",
+  "item": {
+    "numericId": 890020,
+    "iconBasename": "shenyipin-wood-qingteng-fu",
+    "name": "青藤缚",
+    "description": "岁星青萌录第二层招式。青藤如蛇，循气缠身，缚敌手足而渗其毒。",
+    "isPublished": true,
+    "isObtainable": true,
+    "category": "spell",
+    "grade": "common",
+    "element": "wood",
+    "shape": [
+      [
+        1
+      ]
+    ],
+    "tags": [
+      "shenyipin",
+      "wood"
+    ],
+    "distribution": {
+      "channels": [
+        "scriptureSpellReward"
+      ]
+    },
+    "spell": {
+      "sourceScriptureNumericId": 190003,
+      "unlockLayer": 2,
+      "rewardKind": "choice",
+      "triggerMode": "active",
+      "role": "control"
+    },
+    "effectList": [
+      {
+        "id": "syp-890020-e1",
+        "kind": "eventEffect",
+        "label": "长按释放：自身露水至少 3 层时，<battle>给予敌方 12 层中毒，并使敌方全部道具减速 4 秒</battle>。",
+        "active": {
+          "cooldownSec": 6
+        },
+        "activationRequirements": {
+          "buffStackThresholds": [
+            {
+              "buffId": "dew",
+              "comparator": "atLeast",
+              "count": 3
+            }
+          ]
+        },
+        "executors": [
+          {
+            "trigger": "onActiveSpellCast",
+            "type": "buffGain",
+            "buffId": "poison",
+            "amount": 12,
+            "targetActor": "enemy",
+            "support": "battleOnly"
+          },
+          {
+            "trigger": "onActiveSpellCast",
+            "type": "itemRuntimeStatus",
+            "itemRuntimeStatus": "slow",
+            "amount": 9007199254740991,
+            "targetActor": "enemy",
+            "targetSelection": "all",
+            "durationSec": 4,
+            "support": "battleOnly"
+          }
+        ]
+      }
+    ]
+  }
+}

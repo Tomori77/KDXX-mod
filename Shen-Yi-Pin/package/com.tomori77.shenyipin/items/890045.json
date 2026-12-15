@@ -1,0 +1,116 @@
+{
+  "mode": "add",
+  "item": {
+    "numericId": 890045,
+    "iconBasename": "shenyipin-metal-gengjin-huasha",
+    "name": "庚金化煞",
+    "description": "太白裂锋录第五层招式。太白星芒尽化为煞，凝金离体而锋芒毕露；此一剑，斩尽世间坚甲。",
+    "isPublished": true,
+    "isObtainable": true,
+    "category": "spell",
+    "grade": "common",
+    "element": "metal",
+    "spiritPower": {
+      "lifecycle": "singleGame",
+      "maximum": 1,
+      "initial": 1
+    },
+    "shape": [
+      [
+        1
+      ]
+    ],
+    "tags": [
+      "shenyipin",
+      "metal"
+    ],
+    "distribution": {
+      "channels": [
+        "scriptureSpellReward"
+      ]
+    },
+    "spell": {
+      "sourceScriptureNumericId": 190005,
+      "unlockLayer": 5,
+      "rewardKind": "choice",
+      "triggerMode": "active",
+      "role": "offense"
+    },
+    "effectList": [
+      {
+        "id": "syp-890045-e1",
+        "kind": "eventEffect",
+        "label": "长按释放：消耗 1 点灵力，自身凝金至少 10 层时，清空全部凝金，<battle>对敌方造成自身凝金层数 ×2 的伤害，目标每有 1 层护甲额外造成 10 点伤害，并给予敌方 30 层麻痹</battle>；自身气血在此次战斗中变为上限的一半。",
+        "active": {
+          "cooldownSec": 20
+        },
+        "spiritPowerCost": 1,
+        "activationRequirements": {
+          "buffStackThresholds": [
+            {
+              "buffId": "condensedMetal",
+              "comparator": "atLeast",
+              "count": 10
+            }
+          ]
+        },
+        "executors": [
+          {
+            "trigger": "onActiveSpellCast",
+            "type": "damageHealth",
+            "amount": 0,
+            "targetActor": "enemy",
+            "support": "battleOnly",
+            "amountExpression": {
+              "constant": 0,
+              "rounding": "floor",
+              "terms": [
+                {
+                  "source": "buffStacks",
+                  "buffId": "condensedMetal",
+                  "targetActor": "self",
+                  "multiplier": 2
+                }
+              ]
+            }
+          },
+          {
+            "trigger": "onActiveSpellCast",
+            "type": "damageHealth",
+            "amount": 0,
+            "targetActor": "enemy",
+            "support": "battleOnly",
+            "amountPerTargetBuffStack": {
+              "buffId": "armor",
+              "valuePerStack": 10
+            }
+          },
+          {
+            "trigger": "onActiveSpellCast",
+            "type": "buffGain",
+            "buffId": "paralysis",
+            "amount": 30,
+            "targetActor": "enemy",
+            "support": "battleOnly"
+          },
+          {
+            "trigger": "onActiveSpellCast",
+            "type": "healthFormChange",
+            "operation": "consumeHealth",
+            "amount": 0,
+            "amountCurrentRatio": 0.5,
+            "support": "battleOnly"
+          },
+          {
+            "trigger": "onActiveSpellCast",
+            "type": "removeBuffStacks",
+            "targetActor": "self",
+            "buffId": "condensedMetal",
+            "amount": 18000,
+            "support": "common"
+          }
+        ]
+      }
+    ]
+  }
+}

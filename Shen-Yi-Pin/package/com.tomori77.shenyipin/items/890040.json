@@ -1,0 +1,74 @@
+{
+  "mode": "add",
+  "item": {
+    "numericId": 890040,
+    "iconBasename": "shenyipin-metal-jinge-tiema",
+    "name": "金戈铁马",
+    "description": "太白裂锋录第三层招式。金戈交鸣，铁马踏阵；凝金流转，养精蓄锐。",
+    "isPublished": true,
+    "isObtainable": true,
+    "category": "spell",
+    "grade": "common",
+    "element": "metal",
+    "shape": [
+      [
+        1
+      ]
+    ],
+    "tags": [
+      "shenyipin",
+      "metal"
+    ],
+    "distribution": {
+      "channels": [
+        "scriptureSpellReward"
+      ]
+    },
+    "spell": {
+      "sourceScriptureNumericId": 190005,
+      "unlockLayer": 3,
+      "rewardKind": "choice",
+      "triggerMode": "rotation",
+      "role": "support"
+    },
+    "effectList": [
+      {
+        "id": "syp-890040-e1",
+        "kind": "periodicPulse",
+        "label": "轮转时：每有 3 层凝金，回复 1 点体力与 1 点法力（不消耗凝金）。",
+        "periodicPulse": {
+          "intervalSec": 6,
+          "label": "轮转时：每有 3 层凝金，回复 1 点体力与 1 点法力（不消耗凝金）。",
+          "scaling": {
+            "mode": "count",
+            "source": "buffStacks",
+            "buffId": "condensedMetal",
+            "countDivisor": 3
+          }
+        },
+        "executors": [
+          {
+            "trigger": "onPeriodicPulse",
+            "type": "modifyPlayerPrimaryStat",
+            "stat": "stamina",
+            "support": "common",
+            "amountExpression": {
+              "constant": 1,
+              "rounding": "floor"
+            }
+          },
+          {
+            "trigger": "onPeriodicPulse",
+            "type": "modifyPlayerPrimaryStat",
+            "stat": "mana",
+            "support": "common",
+            "amountExpression": {
+              "constant": 1,
+              "rounding": "floor"
+            }
+          }
+        ]
+      }
+    ]
+  }
+}

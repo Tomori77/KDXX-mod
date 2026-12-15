@@ -1,0 +1,106 @@
+{
+  "mode": "add",
+  "item": {
+    "numericId": 890027,
+    "iconBasename": "shenyipin-wood-qingmu-huasheng",
+    "name": "青木化生",
+    "description": "岁星青萌录第五层招式。青木承岁星之息，生生不息；化雨露为生机，亦化生机为杀伐。",
+    "isPublished": true,
+    "isObtainable": true,
+    "category": "spell",
+    "grade": "common",
+    "element": "wood",
+    "shape": [
+      [
+        1
+      ]
+    ],
+    "tags": [
+      "shenyipin",
+      "wood"
+    ],
+    "distribution": {
+      "channels": [
+        "scriptureSpellReward"
+      ]
+    },
+    "spell": {
+      "sourceScriptureNumericId": 190003,
+      "unlockLayer": 5,
+      "rewardKind": "choice",
+      "triggerMode": "conditional",
+      "role": "offense"
+    },
+    "effectList": [
+      {
+        "id": "syp-890027-e1",
+        "kind": "eventEffect",
+        "label": "单次获得至少 10 层再生时，按自身再生层数 ×3 <battle>对敌方造成伤害</battle>，本次获得再生超过 10 层的部分每层回复 2 点气血并获得 2 层坚硬。",
+        "executors": [
+          {
+            "trigger": "onBuffGain",
+            "eventBuffId": "regeneration",
+            "minEventBuffGain": 10,
+            "eventActor": "self",
+            "type": "battleDamageHealth",
+            "amount": 0,
+            "targetActor": "enemy",
+            "support": "battleOnly",
+            "amountExpression": {
+              "constant": 0,
+              "rounding": "floor",
+              "terms": [
+                {
+                  "source": "buffStacks",
+                  "buffId": "regeneration",
+                  "targetActor": "self",
+                  "multiplier": 3
+                }
+              ]
+            }
+          },
+          {
+            "trigger": "onBuffGain",
+            "eventBuffId": "regeneration",
+            "minEventBuffGain": 10,
+            "eventActor": "self",
+            "type": "modifyPlayerPrimaryStat",
+            "stat": "health",
+            "delta": 0,
+            "support": "common",
+            "amountExpression": {
+              "constant": -20,
+              "rounding": "floor",
+              "terms": [
+                {
+                  "source": "eventAmount",
+                  "multiplier": 2
+                }
+              ]
+            }
+          },
+          {
+            "trigger": "onBuffGain",
+            "eventBuffId": "regeneration",
+            "minEventBuffGain": 10,
+            "eventActor": "self",
+            "type": "applyBuff",
+            "buffId": "sturdy",
+            "amountExpression": {
+              "constant": -20,
+              "rounding": "floor",
+              "terms": [
+                {
+                  "source": "eventAmount",
+                  "multiplier": 2
+                }
+              ]
+            },
+            "targetActor": "self",
+            "support": "common"
+          }
+        ]
+      }
+    ]
+  }
+}

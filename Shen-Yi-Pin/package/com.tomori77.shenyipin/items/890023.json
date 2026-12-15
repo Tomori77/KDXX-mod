@@ -1,0 +1,91 @@
+{
+  "mode": "add",
+  "item": {
+    "numericId": 890023,
+    "iconBasename": "shenyipin-wood-tenglong-jiao",
+    "name": "藤龙绞",
+    "description": "岁星青萌录第四层招式。藤蔓化龙，缠绞成丝；敌身中毒愈深，绞杀愈烈。",
+    "isPublished": true,
+    "isObtainable": true,
+    "category": "spell",
+    "grade": "common",
+    "element": "wood",
+    "shape": [
+      [
+        1
+      ]
+    ],
+    "tags": [
+      "shenyipin",
+      "wood"
+    ],
+    "distribution": {
+      "channels": [
+        "scriptureSpellReward"
+      ]
+    },
+    "spell": {
+      "sourceScriptureNumericId": 190003,
+      "unlockLayer": 4,
+      "rewardKind": "choice",
+      "triggerMode": "rotation",
+      "role": "offense"
+    },
+    "effectList": [
+      {
+        "id": "syp-890023-e1",
+        "kind": "periodicPulse",
+        "label": "轮转时：消耗自身 30% 再生（向上取整），随后自身每有 1 层露水或再生造成 1 点额外伤害；消耗目标全部中毒，每层中毒额外造成 8 点伤害。",
+        "periodicPulse": {
+          "intervalSec": 10,
+          "label": "轮转时：消耗自身 30% 再生（向上取整），随后自身每有 1 层露水或再生造成 1 点额外伤害；消耗目标全部中毒，每层中毒额外造成 8 点伤害。"
+        },
+        "executors": [
+          {
+            "trigger": "onPeriodicPulse",
+            "type": "consumeBuffStacks",
+            "sourceBuffId": "regeneration",
+            "consumeRatio": 0.3,
+            "consumeRounding": "ceil",
+            "support": "common"
+          },
+          {
+            "trigger": "onPeriodicPulse",
+            "type": "battleDamageHealth",
+            "amount": 0,
+            "targetActor": "enemy",
+            "support": "battleOnly",
+            "amountExpression": {
+              "constant": 0,
+              "rounding": "floor",
+              "terms": [
+                {
+                  "source": "buffStacks",
+                  "buffId": "dew",
+                  "targetActor": "self",
+                  "multiplier": 1
+                },
+                {
+                  "source": "buffStacks",
+                  "buffId": "regeneration",
+                  "targetActor": "self",
+                  "multiplier": 1
+                }
+              ]
+            }
+          },
+          {
+            "trigger": "onPeriodicPulse",
+            "type": "consumeBuffStacks",
+            "sourceBuffId": "poison",
+            "consumeTargetActor": "enemy",
+            "consumeRatio": 1,
+            "consumeRounding": "floor",
+            "battleDamageHealthPerStack": 8,
+            "support": "battleOnly"
+          }
+        ]
+      }
+    ]
+  }
+}

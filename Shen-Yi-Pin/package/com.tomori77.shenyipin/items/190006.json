@@ -36,6 +36,7 @@
         "bazaar"
       ]
     },
+    "price": 150,
     "effectList": [
       {
         "id": "syp-190006-root-gain",

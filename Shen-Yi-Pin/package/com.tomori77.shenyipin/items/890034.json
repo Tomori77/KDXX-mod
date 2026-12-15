@@ -1,0 +1,106 @@
+{
+  "mode": "add",
+  "item": {
+    "numericId": 890034,
+    "iconBasename": "shenyipin-earth-wantu-chengshan",
+    "name": "万土成山",
+    "description": "镇星厚载篇第五层招式。万土归聚，垒石成山；周围厚土皆为我用，层叠成不可撼动之岳。",
+    "isPublished": true,
+    "isObtainable": true,
+    "category": "spell",
+    "grade": "common",
+    "element": "earth",
+    "shape": [
+      [
+        1
+      ]
+    ],
+    "tags": [
+      "shenyipin",
+      "earth"
+    ],
+    "distribution": {
+      "channels": [
+        "scriptureSpellReward"
+      ]
+    },
+    "spell": {
+      "sourceScriptureNumericId": 190004,
+      "unlockLayer": 5,
+      "rewardKind": "choice",
+      "triggerMode": "conditional",
+      "role": "defense"
+    },
+    "effectList": [
+      {
+        "id": "syp-890034-e1",
+        "kind": "triggered",
+        "label": "相邻土属性道具使用时，获得 3 层护甲。",
+        "triggeredEffect": {
+          "trigger": "onItemUse",
+          "type": "applyBuff",
+          "buffId": "armor",
+          "count": 3,
+          "targetActor": "self",
+          "support": "common",
+          "eventSource": {
+            "target": {
+              "type": "adjacent"
+            },
+            "filter": {
+              "elements": [
+                "earth"
+              ]
+            }
+          }
+        }
+      },
+      {
+        "id": "syp-890034-e2",
+        "kind": "triggered",
+        "label": "相邻土属性道具使用时，获得 2 层蓄势。",
+        "triggeredEffect": {
+          "trigger": "onItemUse",
+          "type": "applyBuff",
+          "buffId": "heavy",
+          "count": 2,
+          "targetActor": "self",
+          "support": "common",
+          "eventSource": {
+            "target": {
+              "type": "adjacent"
+            },
+            "filter": {
+              "elements": [
+                "earth"
+              ]
+            }
+          }
+        }
+      },
+      {
+        "id": "syp-890034-e3",
+        "kind": "triggered",
+        "label": "相邻土属性道具使用时，获得 1 层坚硬。",
+        "triggeredEffect": {
+          "trigger": "onItemUse",
+          "type": "applyBuff",
+          "buffId": "sturdy",
+          "count": 1,
+          "targetActor": "self",
+          "support": "common",
+          "eventSource": {
+            "target": {
+              "type": "adjacent"
+            },
+            "filter": {
+              "elements": [
+                "earth"
+              ]
+            }
+          }
+        }
+      }
+    ]
+  }
+}

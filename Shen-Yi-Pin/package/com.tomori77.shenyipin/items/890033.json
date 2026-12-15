@@ -1,0 +1,62 @@
+{
+  "mode": "add",
+  "item": {
+    "numericId": 890033,
+    "iconBasename": "shenyipin-earth-panshi-jue",
+    "name": "磐石诀",
+    "description": "镇星厚载篇第四层招式。重甲如磐石生根，护体之甲层层压实，化伤为无。",
+    "isPublished": true,
+    "isObtainable": true,
+    "category": "spell",
+    "grade": "common",
+    "element": "earth",
+    "shape": [
+      [
+        1
+      ]
+    ],
+    "tags": [
+      "shenyipin",
+      "earth"
+    ],
+    "distribution": {
+      "channels": [
+        "scriptureSpellReward"
+      ]
+    },
+    "spell": {
+      "sourceScriptureNumericId": 190004,
+      "unlockLayer": 4,
+      "rewardKind": "choice",
+      "triggerMode": "rotation",
+      "role": "defense"
+    },
+    "effectList": [
+      {
+        "id": "syp-890033-e1",
+        "kind": "periodicPulse",
+        "label": "轮转时：每有 2 层护甲，获得 1 层坚硬（不消耗护甲）。",
+        "periodicPulse": {
+          "intervalSec": 10,
+          "label": "轮转时：每有 2 层护甲，获得 1 层坚硬（不消耗护甲）。",
+          "scaling": {
+            "mode": "count",
+            "source": "buffStacks",
+            "buffId": "armor",
+            "countDivisor": 2
+          }
+        },
+        "executors": [
+          {
+            "trigger": "onPeriodicPulse",
+            "executionStage": "rootSettlement",
+            "type": "applyBuff",
+            "buffId": "sturdy",
+            "count": 1,
+            "support": "common"
+          }
+        ]
+      }
+    ]
+  }
+}

@@ -1,0 +1,73 @@
+{
+  "mode": "add",
+  "item": {
+    "numericId": 890032,
+    "iconBasename": "shenyipin-earth-zhenyue-xiao",
+    "name": "镇岳啸",
+    "description": "镇星厚载篇第四层招式。一声长啸如岳震，土气凝身如岳，重压之下敌阵僵滞难动。",
+    "isPublished": true,
+    "isObtainable": true,
+    "category": "spell",
+    "grade": "common",
+    "element": "earth",
+    "shape": [
+      [
+        1
+      ]
+    ],
+    "tags": [
+      "shenyipin",
+      "earth"
+    ],
+    "distribution": {
+      "channels": [
+        "scriptureSpellReward"
+      ]
+    },
+    "spell": {
+      "sourceScriptureNumericId": 190004,
+      "unlockLayer": 4,
+      "rewardKind": "choice",
+      "triggerMode": "active",
+      "role": "support"
+    },
+    "effectList": [
+      {
+        "id": "syp-890032-e1",
+        "kind": "eventEffect",
+        "label": "长按释放：获得 30 层蓄势与 30 层坚硬，<battle>使敌方全部道具冻结 5 秒</battle>。",
+        "active": {
+          "cooldownSec": 12
+        },
+        "executors": [
+          {
+            "trigger": "onActiveSpellCast",
+            "type": "buffGain",
+            "buffId": "heavy",
+            "amount": 30,
+            "targetActor": "self",
+            "support": "common"
+          },
+          {
+            "trigger": "onActiveSpellCast",
+            "type": "buffGain",
+            "buffId": "sturdy",
+            "amount": 30,
+            "targetActor": "self",
+            "support": "common"
+          },
+          {
+            "trigger": "onActiveSpellCast",
+            "type": "itemRuntimeStatus",
+            "itemRuntimeStatus": "freeze",
+            "amount": 9007199254740991,
+            "targetActor": "enemy",
+            "targetSelection": "all",
+            "durationSec": 5,
+            "support": "battleOnly"
+          }
+        ]
+      }
+    ]
+  }
+}

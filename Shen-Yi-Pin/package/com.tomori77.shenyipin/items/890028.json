@@ -1,0 +1,105 @@
+{
+  "mode": "add",
+  "item": {
+    "numericId": 890028,
+    "iconBasename": "shenyipin-earth-juchen",
+    "name": "聚尘",
+    "description": "镇星厚载篇第二层招式。厚土聚尘，积微成山；守势渐成，坚不可摧。",
+    "isPublished": true,
+    "isObtainable": true,
+    "category": "spell",
+    "grade": "common",
+    "element": "earth",
+    "shape": [
+      [
+        1
+      ]
+    ],
+    "tags": [
+      "shenyipin",
+      "earth"
+    ],
+    "distribution": {
+      "channels": [
+        "scriptureSpellReward"
+      ]
+    },
+    "spell": {
+      "sourceScriptureNumericId": 190004,
+      "unlockLayer": 2,
+      "rewardKind": "choice",
+      "triggerMode": "rotation",
+      "role": "support"
+    },
+    "effectList": [
+      {
+        "id": "syp-890028-e1",
+        "kind": "periodicPulse",
+        "label": "轮转时：蓄势至多 15 层时，获得 20 层蓄势。",
+        "periodicPulse": {
+          "intervalSec": 6,
+          "label": "轮转时：蓄势至多 15 层时，获得 20 层蓄势。",
+          "activationRequirements": {
+            "buffStackThresholds": [
+              {
+                "buffId": "heavy",
+                "comparator": "atMost",
+                "count": 15
+              }
+            ]
+          }
+        },
+        "executors": [
+          {
+            "trigger": "onPeriodicPulse",
+            "type": "applyBuff",
+            "buffId": "heavy",
+            "count": 20,
+            "support": "common"
+          }
+        ]
+      },
+      {
+        "id": "syp-890028-e2",
+        "kind": "periodicPulse",
+        "label": "轮转时：蓄势至少 16 层时，获得 10 层蓄势、20 层护甲与 6 层坚硬。",
+        "periodicPulse": {
+          "intervalSec": 6,
+          "label": "轮转时：蓄势至少 16 层时，获得 10 层蓄势、20 层护甲与 6 层坚硬。",
+          "activationRequirements": {
+            "buffStackThresholds": [
+              {
+                "buffId": "heavy",
+                "comparator": "atLeast",
+                "count": 16
+              }
+            ]
+          }
+        },
+        "executors": [
+          {
+            "trigger": "onPeriodicPulse",
+            "type": "applyBuff",
+            "buffId": "heavy",
+            "count": 10,
+            "support": "common"
+          },
+          {
+            "trigger": "onPeriodicPulse",
+            "type": "applyBuff",
+            "buffId": "armor",
+            "count": 20,
+            "support": "common"
+          },
+          {
+            "trigger": "onPeriodicPulse",
+            "type": "applyBuff",
+            "buffId": "sturdy",
+            "count": 6,
+            "support": "common"
+          }
+        ]
+      }
+    ]
+  }
+}

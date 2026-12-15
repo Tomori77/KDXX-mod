@@ -1,0 +1,85 @@
+{
+  "mode": "add",
+  "item": {
+    "numericId": 890036,
+    "iconBasename": "shenyipin-earth-houtu-huayue",
+    "name": "厚土化岳",
+    "description": "镇星厚载篇第五层招式。厚土化岳，巍然镇世；一息之间，大地为盾，万敌难越。",
+    "isPublished": true,
+    "isObtainable": true,
+    "category": "spell",
+    "grade": "common",
+    "element": "earth",
+    "spiritPower": {
+      "lifecycle": "singleGame",
+      "maximum": 1,
+      "initial": 1
+    },
+    "shape": [
+      [
+        1
+      ]
+    ],
+    "tags": [
+      "shenyipin",
+      "earth"
+    ],
+    "distribution": {
+      "channels": [
+        "scriptureSpellReward"
+      ]
+    },
+    "spell": {
+      "sourceScriptureNumericId": 190004,
+      "unlockLayer": 5,
+      "rewardKind": "choice",
+      "triggerMode": "active",
+      "role": "defense"
+    },
+    "effectList": [
+      {
+        "id": "syp-890036-e1",
+        "kind": "eventEffect",
+        "label": "长按释放：消耗 1 点灵力，消耗自身全部坚硬与护甲，获得 10 秒无敌，并使己方全部道具的轮转进度推进 3 秒。",
+        "active": {
+          "cooldownSec": 40
+        },
+        "spiritPowerCost": 1,
+        "executors": [
+          {
+            "trigger": "onActiveSpellCast",
+            "type": "removeBuffStacks",
+            "targetActor": "self",
+            "buffId": "sturdy",
+            "amount": 18000,
+            "support": "common"
+          },
+          {
+            "trigger": "onActiveSpellCast",
+            "type": "removeBuffStacks",
+            "targetActor": "self",
+            "buffId": "armor",
+            "amount": 18000,
+            "support": "common"
+          },
+          {
+            "trigger": "onActiveSpellCast",
+            "type": "temporaryInvulnerability",
+            "amount": 1,
+            "durationSec": 10,
+            "support": "battleOnly"
+          },
+          {
+            "trigger": "onActiveSpellCast",
+            "type": "advanceRotationProgress",
+            "target": {
+              "type": "all"
+            },
+            "deltaMs": 3000,
+            "support": "common"
+          }
+        ]
+      }
+    ]
+  }
+}

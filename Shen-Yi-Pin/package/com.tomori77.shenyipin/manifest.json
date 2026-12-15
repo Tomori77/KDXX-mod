@@ -1,18 +1,18 @@
 {
   "id": "com.tomori77.shenyipin",
   "name": "神一品",
-  "version": "2.4.1",
+  "version": "2.5.0",
   "modApiVersion": 2,
   "saveCompatibility": {
     "compatibleFrom": ">=1.4.0 <2.0.0",
-    "contentRevision": 20
+    "contentRevision": 21
   },
   "dependencies": {
     "com.tomori77.shenyipin.core": ">=1.0.0 <2.0.0"
   },
   "enabled": true,
   "author": "Tomori77",
-  "description": "神一品·功法系列：水、火两部功法各 5 层共 16 式；灵品五行功法《五纬轮转典·残章》4 层 6 式（混元/守御/轮印体系，需前置 Mod：神一品·前置）。",
+  "description": "神一品·功法系列：水、火、木、土、金五部功法各 5 层共 40 式；灵品五行功法《五纬轮转典·残章》4 层 6 式（混元/守御/轮印体系，需前置 Mod：神一品·前置）。",
   "domains": {
     "items": {
       "schemaVersion": 10,

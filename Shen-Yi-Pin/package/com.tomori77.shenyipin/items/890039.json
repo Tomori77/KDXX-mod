@@ -1,0 +1,63 @@
+{
+  "mode": "add",
+  "item": {
+    "numericId": 890039,
+    "iconBasename": "shenyipin-metal-baihu-xiao",
+    "name": "白虎啸",
+    "description": "太白裂锋录第三层招式。白虎长啸，金煞冲霄；啸声过处，敌之生机凝滞，伤口难愈。",
+    "isPublished": true,
+    "isObtainable": true,
+    "category": "spell",
+    "grade": "common",
+    "element": "metal",
+    "shape": [
+      [
+        1
+      ]
+    ],
+    "tags": [
+      "shenyipin",
+      "metal"
+    ],
+    "distribution": {
+      "channels": [
+        "scriptureSpellReward"
+      ]
+    },
+    "spell": {
+      "sourceScriptureNumericId": 190005,
+      "unlockLayer": 3,
+      "rewardKind": "choice",
+      "triggerMode": "active",
+      "role": "support"
+    },
+    "effectList": [
+      {
+        "id": "syp-890039-e1",
+        "kind": "eventEffect",
+        "label": "长按释放：获得 12 层蓄势，<battle>给予敌方 20 层禁疗</battle>。",
+        "active": {
+          "cooldownSec": 8
+        },
+        "executors": [
+          {
+            "trigger": "onActiveSpellCast",
+            "type": "buffGain",
+            "buffId": "heavy",
+            "amount": 12,
+            "targetActor": "self",
+            "support": "common"
+          },
+          {
+            "trigger": "onActiveSpellCast",
+            "type": "buffGain",
+            "buffId": "antiHeal",
+            "amount": 20,
+            "targetActor": "enemy",
+            "support": "battleOnly"
+          }
+        ]
+      }
+    ]
+  }
+}

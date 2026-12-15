@@ -1,0 +1,86 @@
+{
+  "mode": "add",
+  "item": {
+    "numericId": 890042,
+    "iconBasename": "shenyipin-metal-lietian-zhan",
+    "name": "裂天斩",
+    "description": "太白裂锋录第四层招式。一剑裂天，锋芒无匹；纵有重甲护身，亦在这一斩下土崩瓦解。",
+    "isPublished": true,
+    "isObtainable": true,
+    "category": "spell",
+    "grade": "common",
+    "element": "metal",
+    "shape": [
+      [
+        1
+      ]
+    ],
+    "tags": [
+      "shenyipin",
+      "metal"
+    ],
+    "distribution": {
+      "channels": [
+        "scriptureSpellReward"
+      ]
+    },
+    "spell": {
+      "sourceScriptureNumericId": 190005,
+      "unlockLayer": 4,
+      "rewardKind": "choice",
+      "triggerMode": "active",
+      "role": "offense"
+    },
+    "effectList": [
+      {
+        "id": "syp-890042-e1",
+        "kind": "eventEffect",
+        "label": "长按释放：自身凝金至少 5 层时，消耗 20% 凝金（向上取整），<battle>对敌方造成 35 点伤害，目标每有 1 层护甲额外造成 10 点伤害，目标每有 1 层坚硬额外造成 15 点伤害</battle>。",
+        "active": {
+          "cooldownSec": 14
+        },
+        "activationRequirements": {
+          "buffStackThresholds": [
+            {
+              "buffId": "condensedMetal",
+              "comparator": "atLeast",
+              "count": 5
+            }
+          ]
+        },
+        "executors": [
+          {
+            "trigger": "onActiveSpellCast",
+            "type": "damageHealth",
+            "amount": 35,
+            "targetActor": "enemy",
+            "support": "battleOnly",
+            "amountPerTargetBuffStack": {
+              "buffId": "armor",
+              "valuePerStack": 10
+            },
+            "consumeBuffStacks": [
+              {
+                "targetActor": "self",
+                "buffId": "condensedMetal",
+                "consumeRatio": 0.2,
+                "consumeRounding": "ceil"
+              }
+            ]
+          },
+          {
+            "trigger": "onActiveSpellCast",
+            "type": "damageHealth",
+            "amount": 0,
+            "targetActor": "enemy",
+            "support": "battleOnly",
+            "amountPerTargetBuffStack": {
+              "buffId": "sturdy",
+              "valuePerStack": 15
+            }
+          }
+        ]
+      }
+    ]
+  }
+}

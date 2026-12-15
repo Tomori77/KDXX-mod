@@ -7,7 +7,7 @@
   },
   "name": "神一品·功法铺",
   "npcName": "神一品掌柜",
-  "description": "专售神一品水火两部功法残卷，货源由本铺长期备下。",
+  "description": "专售神一品诸部功法残卷，货源由本铺长期备下。",
   "refreshDays": 30,
   "offers": [
     {
@@ -44,6 +44,42 @@
       "cost": {
         "type": "spiritStones",
         "amount": 150
+      }
+    },
+    {
+      "id": "suixing",
+      "label": "岁星青萌录·残卷",
+      "templateNumericId": 190003,
+      "count": 1,
+      "stock": 1,
+      "restockable": true,
+      "cost": {
+        "type": "spiritStones",
+        "amount": 35
+      }
+    },
+    {
+      "id": "zhenxing",
+      "label": "镇星厚载篇·残卷",
+      "templateNumericId": 190004,
+      "count": 1,
+      "stock": 1,
+      "restockable": true,
+      "cost": {
+        "type": "spiritStones",
+        "amount": 35
+      }
+    },
+    {
+      "id": "taibai",
+      "label": "太白裂锋录·残卷",
+      "templateNumericId": 190005,
+      "count": 1,
+      "stock": 1,
+      "restockable": true,
+      "cost": {
+        "type": "spiritStones",
+        "amount": 35
       }
     }
   ]

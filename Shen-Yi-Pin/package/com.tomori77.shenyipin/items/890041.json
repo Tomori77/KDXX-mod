@@ -1,0 +1,61 @@
+{
+  "mode": "add",
+  "item": {
+    "numericId": 890041,
+    "iconBasename": "shenyipin-metal-wanren-guizong",
+    "name": "万刃归宗",
+    "description": "太白裂锋录第四层招式。万刃听令，齐齐归宗；储物袋中诸宝皆化剑光，斩向敌阵。",
+    "isPublished": true,
+    "isObtainable": true,
+    "category": "spell",
+    "grade": "common",
+    "element": "metal",
+    "shape": [
+      [
+        1
+      ]
+    ],
+    "tags": [
+      "shenyipin",
+      "metal"
+    ],
+    "distribution": {
+      "channels": [
+        "scriptureSpellReward"
+      ]
+    },
+    "spell": {
+      "sourceScriptureNumericId": 190005,
+      "unlockLayer": 4,
+      "rewardKind": "choice",
+      "triggerMode": "rotation",
+      "role": "offense"
+    },
+    "effectList": [
+      {
+        "id": "syp-890041-e1",
+        "kind": "periodicPulse",
+        "label": "轮转时：每有 2 件背包道具，对敌方造成 20 点伤害。",
+        "periodicPulse": {
+          "intervalSec": 10,
+          "label": "轮转时：每有 2 件背包道具，对敌方造成 20 点伤害。",
+          "scaling": {
+            "mode": "count",
+            "source": "bagItems",
+            "countDivisor": 2
+          }
+        },
+        "executors": [
+          {
+            "trigger": "onPeriodicPulse",
+            "executionStage": "rootSettlement",
+            "type": "battleDamageHealth",
+            "amount": 20,
+            "targetActor": "enemy",
+            "support": "battleOnly"
+          }
+        ]
+      }
+    ]
+  }
+}

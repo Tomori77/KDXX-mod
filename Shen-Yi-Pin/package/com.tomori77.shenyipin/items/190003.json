@@ -1,0 +1,362 @@
+{
+  "mode": "add",
+  "item": {
+    "numericId": 190003,
+    "iconBasename": "shenyipin-scripture-wood",
+    "name": "神一品·岁星青萌录·残卷",
+    "description": "凡品木属性功法残卷。五层功法，入门即需炼气三层；第二层起每层授予两式，引露化生、以毒滋杀。",
+    "isPublished": true,
+    "isObtainable": true,
+    "category": "scripture",
+    "grade": "common",
+    "element": "wood",
+    "shape": [
+      [
+        1
+      ]
+    ],
+    "tags": [
+      "shenyipin",
+      "wood"
+    ],
+    "distribution": {
+      "channels": [
+        "bazaar"
+      ]
+    },
+    "price": 35,
+    "effectList": [
+      {
+        "id": "syp-190003-root-gain",
+        "kind": "triggered",
+        "label": "每获得 1 层再生，获得 4 点修为，再生满层时不再获得修为",
+        "triggeredEffect": {
+          "trigger": "onBuffGain",
+          "eventBuffId": "regeneration",
+          "type": "gainCultivation",
+          "amount": 0,
+          "amountPerEventBuffStack": 4
+        }
+      },
+      {
+        "id": "syp-190003-prog",
+        "kind": "scriptureProgression",
+        "scriptureProgression": {
+          "layers": [
+            {
+              "effects": {
+                "effectList": [
+                  {
+                    "id": "syp-190003-L1-e1",
+                    "kind": "triggered",
+                    "label": "每获得 1 层再生，获得 4 点修为，再生满层时不再获得修为",
+                    "triggeredEffect": {
+                      "trigger": "onBuffGain",
+                      "eventBuffId": "regeneration",
+                      "type": "gainCultivation",
+                      "amount": 0,
+                      "amountPerEventBuffStack": 4
+                    }
+                  },
+                  {
+                    "id": "syp-190003-L1-e2",
+                    "kind": "triggered",
+                    "label": "每消耗 1 层再生，获得 4 点修为",
+                    "triggeredEffect": {
+                      "trigger": "onBuffConsumed",
+                      "eventBuffId": "regeneration",
+                      "type": "gainCultivation",
+                      "amount": 0,
+                      "amountPerEventBuffStack": 4
+                    }
+                  }
+                ]
+              },
+              "breakthroughCooldownSec": 15
+            },
+            {
+              "effects": {
+                "effectList": [
+                  {
+                    "id": "syp-190003-L2-e1",
+                    "kind": "triggered",
+                    "label": "每获得 1 层再生，获得 8 点修为，再生满层时不再获得修为",
+                    "triggeredEffect": {
+                      "trigger": "onBuffGain",
+                      "eventBuffId": "regeneration",
+                      "type": "gainCultivation",
+                      "amount": 0,
+                      "amountPerEventBuffStack": 8
+                    }
+                  },
+                  {
+                    "id": "syp-190003-L2-e2",
+                    "kind": "triggered",
+                    "label": "每消耗 1 层再生，获得 8 点修为",
+                    "triggeredEffect": {
+                      "trigger": "onBuffConsumed",
+                      "eventBuffId": "regeneration",
+                      "type": "gainCultivation",
+                      "amount": 0,
+                      "amountPerEventBuffStack": 8
+                    }
+                  },
+                  {
+                    "id": "syp-190003-L2-e3",
+                    "kind": "triggered",
+                    "label": "突破至第2层时，再生层数上限永久 +5",
+                    "triggeredEffect": {
+                      "trigger": "onScriptureLayerBreakthrough",
+                      "type": "increaseBuffStackCap",
+                      "buffId": "regeneration",
+                      "delta": 5,
+                      "eventSource": {
+                        "target": {
+                          "type": "self"
+                        }
+                      },
+                      "support": "cultivationOnly"
+                    }
+                  },
+                  {
+                    "id": "syp-190003-L2-e4",
+                    "kind": "triggered",
+                    "label": "突破至第2层时，露水层数上限永久 +5",
+                    "triggeredEffect": {
+                      "trigger": "onScriptureLayerBreakthrough",
+                      "type": "increaseBuffStackCap",
+                      "buffId": "dew",
+                      "delta": 5,
+                      "eventSource": {
+                        "target": {
+                          "type": "self"
+                        }
+                      },
+                      "support": "cultivationOnly"
+                    }
+                  }
+                ]
+              },
+              "breakthroughTargetProgress": 1000,
+              "breakthroughTimeLimitSec": 60,
+              "breakthroughCooldownSec": 60,
+              "requirements": {
+                "requiredCultivation": 1000
+              }
+            },
+            {
+              "effects": {
+                "effectList": [
+                  {
+                    "id": "syp-190003-L3-e1",
+                    "kind": "triggered",
+                    "label": "每获得 1 层再生，获得 16 点修为，再生满层时不再获得修为",
+                    "triggeredEffect": {
+                      "trigger": "onBuffGain",
+                      "eventBuffId": "regeneration",
+                      "type": "gainCultivation",
+                      "amount": 0,
+                      "amountPerEventBuffStack": 16
+                    }
+                  },
+                  {
+                    "id": "syp-190003-L3-e2",
+                    "kind": "triggered",
+                    "label": "每消耗 1 层再生，获得 16 点修为",
+                    "triggeredEffect": {
+                      "trigger": "onBuffConsumed",
+                      "eventBuffId": "regeneration",
+                      "type": "gainCultivation",
+                      "amount": 0,
+                      "amountPerEventBuffStack": 16
+                    }
+                  },
+                  {
+                    "id": "syp-190003-L3-e3",
+                    "kind": "triggered",
+                    "label": "突破至第3层时，再生层数上限永久 +10",
+                    "triggeredEffect": {
+                      "trigger": "onScriptureLayerBreakthrough",
+                      "type": "increaseBuffStackCap",
+                      "buffId": "regeneration",
+                      "delta": 10,
+                      "eventSource": {
+                        "target": {
+                          "type": "self"
+                        }
+                      },
+                      "support": "cultivationOnly"
+                    }
+                  },
+                  {
+                    "id": "syp-190003-L3-e4",
+                    "kind": "triggered",
+                    "label": "突破至第3层时，露水层数上限永久 +10",
+                    "triggeredEffect": {
+                      "trigger": "onScriptureLayerBreakthrough",
+                      "type": "increaseBuffStackCap",
+                      "buffId": "dew",
+                      "delta": 10,
+                      "eventSource": {
+                        "target": {
+                          "type": "self"
+                        }
+                      },
+                      "support": "cultivationOnly"
+                    }
+                  }
+                ]
+              },
+              "breakthroughTargetProgress": 2000,
+              "breakthroughTimeLimitSec": 60,
+              "breakthroughCooldownSec": 60,
+              "requirements": {
+                "requiredCultivation": 2000
+              }
+            },
+            {
+              "effects": {
+                "effectList": [
+                  {
+                    "id": "syp-190003-L4-e1",
+                    "kind": "triggered",
+                    "label": "每获得 1 层再生，获得 20 点修为，再生满层时不再获得修为",
+                    "triggeredEffect": {
+                      "trigger": "onBuffGain",
+                      "eventBuffId": "regeneration",
+                      "type": "gainCultivation",
+                      "amount": 0,
+                      "amountPerEventBuffStack": 20
+                    }
+                  },
+                  {
+                    "id": "syp-190003-L4-e2",
+                    "kind": "triggered",
+                    "label": "每消耗 1 层再生，获得 20 点修为",
+                    "triggeredEffect": {
+                      "trigger": "onBuffConsumed",
+                      "eventBuffId": "regeneration",
+                      "type": "gainCultivation",
+                      "amount": 0,
+                      "amountPerEventBuffStack": 20
+                    }
+                  },
+                  {
+                    "id": "syp-190003-L4-e3",
+                    "kind": "triggered",
+                    "label": "突破至第4层时，再生层数上限永久 +20",
+                    "triggeredEffect": {
+                      "trigger": "onScriptureLayerBreakthrough",
+                      "type": "increaseBuffStackCap",
+                      "buffId": "regeneration",
+                      "delta": 20,
+                      "eventSource": {
+                        "target": {
+                          "type": "self"
+                        }
+                      },
+                      "support": "cultivationOnly"
+                    }
+                  },
+                  {
+                    "id": "syp-190003-L4-e4",
+                    "kind": "triggered",
+                    "label": "突破至第4层时，露水层数上限永久 +15",
+                    "triggeredEffect": {
+                      "trigger": "onScriptureLayerBreakthrough",
+                      "type": "increaseBuffStackCap",
+                      "buffId": "dew",
+                      "delta": 15,
+                      "eventSource": {
+                        "target": {
+                          "type": "self"
+                        }
+                      },
+                      "support": "cultivationOnly"
+                    }
+                  }
+                ]
+              },
+              "breakthroughTargetProgress": 5000,
+              "breakthroughTimeLimitSec": 60,
+              "breakthroughCooldownSec": 60,
+              "requirements": {
+                "requiredCultivation": 5000
+              }
+            },
+            {
+              "effects": {
+                "effectList": [
+                  {
+                    "id": "syp-190003-L5-e1",
+                    "kind": "triggered",
+                    "label": "每获得 1 层再生，获得 20 点修为，再生满层时不再获得修为",
+                    "triggeredEffect": {
+                      "trigger": "onBuffGain",
+                      "eventBuffId": "regeneration",
+                      "type": "gainCultivation",
+                      "amount": 0,
+                      "amountPerEventBuffStack": 20
+                    }
+                  },
+                  {
+                    "id": "syp-190003-L5-e2",
+                    "kind": "triggered",
+                    "label": "每消耗 1 层再生，获得 20 点修为",
+                    "triggeredEffect": {
+                      "trigger": "onBuffConsumed",
+                      "eventBuffId": "regeneration",
+                      "type": "gainCultivation",
+                      "amount": 0,
+                      "amountPerEventBuffStack": 20
+                    }
+                  },
+                  {
+                    "id": "syp-190003-L5-e3",
+                    "kind": "triggered",
+                    "label": "突破至第5层时，再生层数上限永久 +30",
+                    "triggeredEffect": {
+                      "trigger": "onScriptureLayerBreakthrough",
+                      "type": "increaseBuffStackCap",
+                      "buffId": "regeneration",
+                      "delta": 30,
+                      "eventSource": {
+                        "target": {
+                          "type": "self"
+                        }
+                      },
+                      "support": "cultivationOnly"
+                    }
+                  },
+                  {
+                    "id": "syp-190003-L5-e4",
+                    "kind": "triggered",
+                    "label": "突破至第5层时，露水层数上限永久 +20",
+                    "triggeredEffect": {
+                      "trigger": "onScriptureLayerBreakthrough",
+                      "type": "increaseBuffStackCap",
+                      "buffId": "dew",
+                      "delta": 20,
+                      "eventSource": {
+                        "target": {
+                          "type": "self"
+                        }
+                      },
+                      "support": "cultivationOnly"
+                    }
+                  }
+                ]
+              },
+              "breakthroughTargetProgress": 10000,
+              "breakthroughTimeLimitSec": 60,
+              "breakthroughCooldownSec": 60,
+              "requirements": {
+                "requiredCultivation": 10000
+              }
+            }
+          ]
+        }
+      }
+    ]
+  }
+}

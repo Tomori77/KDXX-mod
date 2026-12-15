@@ -1,0 +1,105 @@
+{
+  "mode": "add",
+  "item": {
+    "numericId": 890019,
+    "iconBasename": "shenyipin-wood-chouya",
+    "name": "抽芽",
+    "description": "岁星青萌录第二层招式。春气初动，雨露润根，新芽自枯枝间悄然抽出。",
+    "isPublished": true,
+    "isObtainable": true,
+    "category": "spell",
+    "grade": "common",
+    "element": "wood",
+    "shape": [
+      [
+        1
+      ]
+    ],
+    "tags": [
+      "shenyipin",
+      "wood"
+    ],
+    "distribution": {
+      "channels": [
+        "scriptureSpellReward"
+      ]
+    },
+    "spell": {
+      "sourceScriptureNumericId": 190003,
+      "unlockLayer": 2,
+      "rewardKind": "choice",
+      "triggerMode": "rotation",
+      "role": "support"
+    },
+    "effectList": [
+      {
+        "id": "syp-890019-e1",
+        "kind": "periodicPulse",
+        "label": "轮转时：再生至多 15 层时，获得 20 层再生与 5 层露水。",
+        "periodicPulse": {
+          "intervalSec": 6,
+          "label": "轮转时：再生至多 15 层时，获得 20 层再生与 5 层露水。",
+          "activationRequirements": {
+            "buffStackThresholds": [
+              {
+                "buffId": "regeneration",
+                "comparator": "atMost",
+                "count": 15
+              }
+            ]
+          }
+        },
+        "executors": [
+          {
+            "trigger": "onPeriodicPulse",
+            "type": "applyBuff",
+            "buffId": "regeneration",
+            "count": 20,
+            "support": "common"
+          },
+          {
+            "trigger": "onPeriodicPulse",
+            "type": "applyBuff",
+            "buffId": "dew",
+            "count": 5,
+            "support": "common"
+          }
+        ]
+      },
+      {
+        "id": "syp-890019-e2",
+        "kind": "periodicPulse",
+        "label": "轮转时：再生至少 16 层时，获得 25 层再生与 10 层露水。",
+        "periodicPulse": {
+          "intervalSec": 6,
+          "label": "轮转时：再生至少 16 层时，获得 25 层再生与 10 层露水。",
+          "activationRequirements": {
+            "buffStackThresholds": [
+              {
+                "buffId": "regeneration",
+                "comparator": "atLeast",
+                "count": 16
+              }
+            ]
+          }
+        },
+        "executors": [
+          {
+            "trigger": "onPeriodicPulse",
+            "type": "applyBuff",
+            "buffId": "regeneration",
+            "count": 25,
+            "support": "common"
+          },
+          {
+            "trigger": "onPeriodicPulse",
+            "type": "applyBuff",
+            "buffId": "dew",
+            "count": 10,
+            "support": "common"
+          }
+        ]
+      }
+    ]
+  }
+}

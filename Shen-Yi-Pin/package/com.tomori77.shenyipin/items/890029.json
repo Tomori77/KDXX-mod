@@ -1,0 +1,76 @@
+{
+  "mode": "add",
+  "item": {
+    "numericId": 890029,
+    "iconBasename": "shenyipin-earth-houtu-zhi",
+    "name": "厚土指",
+    "description": "镇星厚载篇第二层招式。并指如峰，厚土凝于一指，重压之下敌人筋骨欲裂。",
+    "isPublished": true,
+    "isObtainable": true,
+    "category": "spell",
+    "grade": "common",
+    "element": "earth",
+    "shape": [
+      [
+        1
+      ]
+    ],
+    "tags": [
+      "shenyipin",
+      "earth"
+    ],
+    "distribution": {
+      "channels": [
+        "scriptureSpellReward"
+      ]
+    },
+    "spell": {
+      "sourceScriptureNumericId": 190004,
+      "unlockLayer": 2,
+      "rewardKind": "choice",
+      "triggerMode": "active",
+      "role": "offense"
+    },
+    "effectList": [
+      {
+        "id": "syp-890029-e1",
+        "kind": "eventEffect",
+        "label": "长按释放：自身蓄势至少 3 层时，消耗 3 层蓄势，<battle>对敌方造成 20 点伤害；每有 1 件相邻土属性道具，额外释放 1 次</battle>。",
+        "active": {
+          "cooldownSec": 5
+        },
+        "activationRequirements": {
+          "buffStackThresholds": [
+            {
+              "buffId": "heavy",
+              "comparator": "atLeast",
+              "count": 3
+            }
+          ]
+        },
+        "executors": [
+          {
+            "trigger": "onActiveSpellCast",
+            "type": "damageHealth",
+            "amount": 20,
+            "targetActor": "enemy",
+            "support": "battleOnly",
+            "additionalExecutionsPerAdjacentMatchingItem": {
+              "elements": [
+                "earth"
+              ]
+            }
+          },
+          {
+            "trigger": "onActiveSpellCast",
+            "type": "removeBuffStacks",
+            "targetActor": "self",
+            "buffId": "heavy",
+            "amount": 3,
+            "support": "common"
+          }
+        ]
+      }
+    ]
+  }
+}

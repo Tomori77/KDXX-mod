@@ -1,0 +1,75 @@
+{
+  "mode": "add",
+  "item": {
+    "numericId": 890021,
+    "iconBasename": "shenyipin-wood-muling-zhi",
+    "name": "木灵指",
+    "description": "岁星青萌录第三层招式。指尖青芒如芽，引一缕生机点向敌身，草木之毒随指力炸开。",
+    "isPublished": true,
+    "isObtainable": true,
+    "category": "spell",
+    "grade": "common",
+    "element": "wood",
+    "shape": [
+      [
+        1
+      ]
+    ],
+    "tags": [
+      "shenyipin",
+      "wood"
+    ],
+    "distribution": {
+      "channels": [
+        "scriptureSpellReward"
+      ]
+    },
+    "spell": {
+      "sourceScriptureNumericId": 190003,
+      "unlockLayer": 3,
+      "rewardKind": "choice",
+      "triggerMode": "active",
+      "role": "offense"
+    },
+    "effectList": [
+      {
+        "id": "syp-890021-e1",
+        "kind": "eventEffect",
+        "label": "长按释放：自身再生至少 10 层时，消耗 10 层再生，<battle>对敌方造成 25 点伤害，目标每有 1 层中毒额外造成 8 点伤害（不消耗中毒）</battle>。",
+        "active": {
+          "cooldownSec": 8
+        },
+        "activationRequirements": {
+          "buffStackThresholds": [
+            {
+              "buffId": "regeneration",
+              "comparator": "atLeast",
+              "count": 10
+            }
+          ]
+        },
+        "executors": [
+          {
+            "trigger": "onActiveSpellCast",
+            "type": "damageHealth",
+            "amount": 25,
+            "targetActor": "enemy",
+            "support": "battleOnly",
+            "amountPerTargetBuffStack": {
+              "buffId": "poison",
+              "valuePerStack": 8
+            }
+          },
+          {
+            "trigger": "onActiveSpellCast",
+            "type": "removeBuffStacks",
+            "targetActor": "self",
+            "buffId": "regeneration",
+            "amount": 10,
+            "support": "common"
+          }
+        ]
+      }
+    ]
+  }
+}

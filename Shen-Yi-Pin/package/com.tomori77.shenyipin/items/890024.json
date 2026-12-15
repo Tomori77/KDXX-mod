@@ -1,0 +1,95 @@
+{
+  "mode": "add",
+  "item": {
+    "numericId": 890024,
+    "iconBasename": "shenyipin-wood-chunlei-sheng",
+    "name": "春雷生",
+    "description": "岁星青萌录第四层招式。春雷一震，蛰伏草木破土而出，雷光引动生机化雨。",
+    "isPublished": true,
+    "isObtainable": true,
+    "category": "spell",
+    "grade": "common",
+    "element": "wood",
+    "shape": [
+      [
+        1
+      ]
+    ],
+    "tags": [
+      "shenyipin",
+      "wood"
+    ],
+    "distribution": {
+      "channels": [
+        "scriptureSpellReward"
+      ]
+    },
+    "spell": {
+      "sourceScriptureNumericId": 190003,
+      "unlockLayer": 4,
+      "rewardKind": "choice",
+      "triggerMode": "active",
+      "role": "offense"
+    },
+    "effectList": [
+      {
+        "id": "syp-890024-e1",
+        "kind": "eventEffect",
+        "label": "长按释放：消耗自身 50% 再生（向上取整），获得与消耗层数相同的引雷与露水。",
+        "active": {
+          "cooldownSec": 12
+        },
+        "executors": [
+          {
+            "trigger": "onActiveSpellCast",
+            "type": "buffGain",
+            "buffId": "lightningCharge",
+            "amount": 0,
+            "targetActor": "self",
+            "amountExpression": {
+              "constant": 0,
+              "rounding": "ceil",
+              "terms": [
+                {
+                  "source": "buffStacks",
+                  "buffId": "regeneration",
+                  "targetActor": "self",
+                  "multiplier": 0.5
+                }
+              ]
+            },
+            "support": "common"
+          },
+          {
+            "trigger": "onActiveSpellCast",
+            "type": "buffGain",
+            "buffId": "dew",
+            "amount": 0,
+            "targetActor": "self",
+            "amountExpression": {
+              "constant": 0,
+              "rounding": "ceil",
+              "terms": [
+                {
+                  "source": "buffStacks",
+                  "buffId": "regeneration",
+                  "targetActor": "self",
+                  "multiplier": 0.5
+                }
+              ]
+            },
+            "support": "common"
+          },
+          {
+            "trigger": "onActiveSpellCast",
+            "type": "consumeBuffStacks",
+            "sourceBuffId": "regeneration",
+            "consumeRatio": 0.5,
+            "consumeRounding": "ceil",
+            "support": "common"
+          }
+        ]
+      }
+    ]
+  }
+}

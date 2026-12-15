@@ -1,0 +1,65 @@
+{
+  "mode": "add",
+  "item": {
+    "numericId": 890030,
+    "iconBasename": "shenyipin-earth-shanyue-zhen",
+    "name": "山岳镇",
+    "description": "镇星厚载篇第三层招式。山岳沉落，万钧之势镇压四方，敌人如负千钧，举步维艰。",
+    "isPublished": true,
+    "isObtainable": true,
+    "category": "spell",
+    "grade": "common",
+    "element": "earth",
+    "shape": [
+      [
+        1
+      ]
+    ],
+    "tags": [
+      "shenyipin",
+      "earth"
+    ],
+    "distribution": {
+      "channels": [
+        "scriptureSpellReward"
+      ]
+    },
+    "spell": {
+      "sourceScriptureNumericId": 190004,
+      "unlockLayer": 3,
+      "rewardKind": "choice",
+      "triggerMode": "active",
+      "role": "control"
+    },
+    "effectList": [
+      {
+        "id": "syp-890030-e1",
+        "kind": "eventEffect",
+        "label": "长按释放：<battle>给予敌方 20 层麻痹，并使敌方全部道具减速 5 秒</battle>。",
+        "active": {
+          "cooldownSec": 10
+        },
+        "executors": [
+          {
+            "trigger": "onActiveSpellCast",
+            "type": "buffGain",
+            "buffId": "paralysis",
+            "amount": 20,
+            "targetActor": "enemy",
+            "support": "battleOnly"
+          },
+          {
+            "trigger": "onActiveSpellCast",
+            "type": "itemRuntimeStatus",
+            "itemRuntimeStatus": "slow",
+            "amount": 9007199254740991,
+            "targetActor": "enemy",
+            "targetSelection": "all",
+            "durationSec": 5,
+            "support": "battleOnly"
+          }
+        ]
+      }
+    ]
+  }
+}

@@ -1,0 +1,73 @@
+{
+  "mode": "add",
+  "item": {
+    "numericId": 890022,
+    "iconBasename": "shenyipin-wood-kurong-yin",
+    "name": "枯荣印",
+    "description": "岁星青萌录第三层招式。荣极则枯，枯而复荣；以一方凋零换取另一方萌发。",
+    "isPublished": true,
+    "isObtainable": true,
+    "category": "spell",
+    "grade": "common",
+    "element": "wood",
+    "shape": [
+      [
+        1
+      ]
+    ],
+    "tags": [
+      "shenyipin",
+      "wood"
+    ],
+    "distribution": {
+      "channels": [
+        "scriptureSpellReward"
+      ]
+    },
+    "spell": {
+      "sourceScriptureNumericId": 190003,
+      "unlockLayer": 3,
+      "rewardKind": "choice",
+      "triggerMode": "rotation",
+      "role": "support"
+    },
+    "effectList": [
+      {
+        "id": "syp-890022-e1",
+        "kind": "periodicPulse",
+        "label": "轮转时：消耗自身 50% 露水（向下取整），每消耗 1 层获得 5 层再生并回复 5 点气血。",
+        "periodicPulse": {
+          "intervalSec": 10,
+          "label": "轮转时：消耗自身 50% 露水（向下取整），每消耗 1 层获得 5 层再生并回复 5 点气血。",
+          "activationRequirements": {
+            "buffStackThresholds": [
+              {
+                "buffId": "dew",
+                "comparator": "atLeast",
+                "count": 1
+              }
+            ]
+          }
+        },
+        "executors": [
+          {
+            "trigger": "onPeriodicPulse",
+            "type": "consumeBuffStacks",
+            "sourceBuffId": "dew",
+            "consumeRatio": 0.5,
+            "consumeRounding": "floor",
+            "selfBuffGainPerStack": {
+              "buffId": "regeneration",
+              "countPerStack": 5
+            },
+            "primaryStatGainPerStack": {
+              "stat": "health",
+              "amount": 5
+            },
+            "support": "common"
+          }
+        ]
+      }
+    ]
+  }
+}
