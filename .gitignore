@@ -9,6 +9,11 @@
 
 # 本地 Mod 包备份，不入库
 /备份/
+/Mod-Editor-备份/
+
+# Python 缓存
+__pycache__/
+*.pyc
 
 # 公共工具中的大体积缓存 / 模型 / 虚拟环境，不入库
 /tools/Upload/

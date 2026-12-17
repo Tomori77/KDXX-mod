@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>口袋修仙 · Mod 编辑台</title>
+  <link rel="stylesheet" href="assets/style.css" />
+</head>
+<body>
+  <div id="app">
+    <header class="topbar">
+      <div class="brand">
+        <div class="brand-seal">改</div>
+        <div class="brand-text">
+          <h1>口袋修仙 · Mod 编辑台</h1>
+          <p class="brand-sub">读取现有 Mod · 修改效果与数值 · 自动备份</p>
+        </div>
+      </div>
+      <div class="topbar-actions">
+        <button class="mod-badge" id="mod-badge" type="button" hidden title="返回 Mod 总览"></button>
+        <button class="btn ghost" id="btn-open" type="button">打开 Mod 文件夹</button>
+        <button class="btn gold" id="btn-save" type="button" disabled title="把所有修改写回原 Mod 文件夹">保存修改 <span id="dirty-count" class="dirty-pill" hidden>0</span></button>
+        <button class="btn ghost backup-btn" id="btn-backup" type="button" hidden title="查看备份记录">备份</button>
+        <button class="btn ghost" id="btn-help" type="button">使用说明</button>
+      </div>
+    </header>
+
+    <main id="main">
+      <section id="welcome" class="welcome">
+        <div class="welcome-card">
+          <div class="welcome-seal">改</div>
+          <h2>Mod 编辑台</h2>
+          <p class="welcome-desc">专为 Mod 作者准备：打开现成的 Mod 包，直接修改道具、功法层数、招式效果、数值与坊市货签；改动写回原文件夹，并在首次打开时自动备份。</p>
+          <div class="welcome-actions">
+            <button class="btn gold big" id="btn-open-welcome" type="button">打开 Mod 文件夹</button>
+            <button class="btn big" id="btn-resume" type="button" hidden>继续上次的 Mod</button>
+          </div>
+          <div id="welcome-env" class="env-note"></div>
+          <ul class="welcome-points">
+            <li><b>自动读取全部内容</b>：manifest、全部道具、功法/招式、坊市货签、图标与其它 JSON 文件。</li>
+            <li><b>中文准确翻译</b>：已知类别、属性、效果、执行器、状态与字段均有中文名；遇到没见过的写法会保留原值并明确标注。</li>
+            <li><b>安全备份</b>：首次打开 Mod 时在与编辑器同级的 <code>Mod-Editor-备份</code> 文件夹按 Mod 建目录并带时间戳备份一次；之后每次进入都会提醒。</li>
+            <li><b>直接写回</b>：修改保存在内存中，点「保存修改」前可确认差异文件，写回原 Mod 文件夹。</li>
+          </ul>
+        </div>
+      </section>
+
+      <div id="workspace" class="workspace" hidden>
+        <aside id="sidebar" class="sidebar"></aside>
+        <section id="list-pane" class="list-pane"></section>
+        <section id="detail-pane" class="detail-pane"></section>
+      </div>
+    </main>
+  </div>
+
+  <input type="file" id="cover-input" accept="image/*" hidden />
+  <div id="toasts" class="toasts"></div>
+  <div id="modal-root"></div>
+  <div id="loading" class="loading-overlay" hidden>
+    <div class="loading-box">
+      <div class="spinner"></div>
+      <div id="loading-text">正在读取 Mod 包…</div>
+    </div>
+  </div>
+
+  <script src="js/translate.js"></script>
+  <script src="js/scanner.js"></script>
+  <script src="js/backup.js"></script>
+  <script src="js/fields.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
