@@ -10,6 +10,13 @@
 
 > 不要直接双击 `index.html`：那样没有本地备份服务，只能回退到浏览器 IndexedDB 备份，也无法写入与编辑器同级的备份文件夹。
 
+### 启动失败排查
+
+- 若窗口提示找不到 Python：安装 Python 3 并勾选 "Add Python to PATH"，然后重新运行 `启动.bat`。
+- 若端口被占用：`server.py` 会自动尝试后续端口，以窗口里打印的地址为准。
+- `启动.bat` 使用纯 ASCII + CRLF，避免中文 Windows 下 cmd 解析 UTF-8 批处理时出现乱码或截断。
+- 浏览器提示不支持 `showDirectoryPicker` 时，请改用 Edge / Chrome，并通过 `启动.bat` 打开的地址访问。
+
 ## 使用流程
 
 1. 点「打开 Mod 文件夹」，选择包含 `manifest.json` 的 Mod 包根目录（例如 `Shen-Yi-Pin\package\com.tomori77.shenyipin`），允许读写权限。
